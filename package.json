@@ -1,0 +1,39 @@
+{
+  "name": "shortlist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Debashish Kumar Bora",
+  "description": "Shortlist, Phase 1: Job Radar finds jobs across thousands of company career sites every hour, and an ATS check reads your CV the way strict, standard and smart parsers do. Free on GitHub Actions and GitHub Pages.",
+  "homepage": "https://debashishkumarbora.github.io/shortlist/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/debashishkumarbora/shortlist.git"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "kb": "node scripts/gen-kb.mjs",
+    "build": "node scripts/build-app.mjs",
+    "sample": "node scripts/gen-kb.mjs && tsx scripts/make-sample.ts dist/site/data",
+    "radar": "node scripts/gen-kb.mjs && tsx src/crawler/run.ts --out dist/site/data --state .radar/state.json.gz",
+    "dev": "npm run build && npm run sample && node scripts/serve.mjs",
+    "test": "node scripts/gen-kb.mjs && node scripts/run-tests.mjs",
+    "e2e": "node test/e2e/app.e2e.mjs",
+    "eval": "node scripts/gen-kb.mjs && tsx scripts/ats-eval.ts",
+    "test:cvs": "node scripts/make-test-cvs.mjs",
+    "typecheck": "node scripts/gen-kb.mjs && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}

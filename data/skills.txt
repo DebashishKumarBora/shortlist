@@ -1,0 +1,804 @@
+# Shortlist skills taxonomy. One skill per line:  Name|alias|alias;category
+# Prefix "=" on a name or alias: match case-sensitively (React, Go, Excel).
+# Prefix "~": only count it inside a list (a skills section, or a line with other skills),
+# because the word is common in normal sentences (Sketch, Chef, Word).
+# Categories: lang web backend mobile data db bi ml cloud devops security qa design product pm
+#             marketing sales cs finance hr ops health legal edu eng office soft
+# ---------- programming languages ----------
+Python|Python3|Python 3;lang
+Java|Java 8|Java 11|Java 17|Core Java|Advanced Java;lang
+JavaScript|JS|ECMAScript|ES6|Vanilla JS|Vanilla JavaScript;lang
+TypeScript|TS;lang
+~=C|C Programming|C language;lang
+C++|CPP|C plus plus;lang
+C#|C Sharp|CSharp;lang
+~=Go|Golang|Go language|Go lang;lang
+=Rust|Rust language;lang
+Kotlin;lang
+=Swift|Swift 5|Swift language;lang
+Objective-C|ObjC|Objective C;lang
+=Ruby;lang
+PHP|PHP7|PHP 8;lang
+Scala;lang
+~=R|R programming|R language|RStudio|R Studio;lang
+MATLAB;lang
+Perl;lang
+~=Dart|Dart language;lang
+Elixir;lang
+Erlang;lang
+Haskell;lang
+Clojure;lang
+=Lua;lang
+~=Julia|Julia language;lang
+Groovy;lang
+Bash|Bash scripting|Shell scripting|Shell script|Unix shell|Zsh;lang
+PowerShell;lang
+SQL|Structured Query Language;lang
+PL/SQL|PLSQL;lang
+T-SQL|TSQL|Transact-SQL;lang
+VBA|Excel VBA|VBA macros|Macros;lang
+COBOL;lang
+Fortran;lang
+Assembly|Assembly language|x86 assembly|ARM assembly;lang
+Solidity;lang
+F#|F Sharp;lang
+OCaml;lang
+Visual Basic|VB.NET|VB6;lang
+ABAP|SAP ABAP;lang
+=Apex|Salesforce Apex;lang
+HTML|HTML5;web
+CSS|CSS3;web
+Sass|SCSS|Less CSS;web
+GraphQL;backend
+WebAssembly|Wasm;web
+# ---------- web front end ----------
+=React|React.js|ReactJS|React JS|React Hooks;web
+Angular|AngularJS|Angular.js|Angular 2+;web
+Vue.js|Vue|VueJS|Vue 3|Vuex|Pinia;web
+Svelte|SvelteKit;web
+Next.js|NextJS|Next JS;web
+Nuxt|Nuxt.js|NuxtJS;web
+Redux|Redux Toolkit|RTK;web
+jQuery;web
+Tailwind CSS|Tailwind|TailwindCSS;web
+Bootstrap;web
+Material UI|MUI|Material-UI;web
+Webpack;web
+Vite;web
+Babel;web
+Storybook;web
+Three.js|ThreeJS|WebGL;web
+D3.js|D3|D3js;web
+Chart.js|ChartJS;web
+Ember.js|EmberJS;web
+Gatsby;web
+~=Remix;web
+htmx;web
+Web Components;web
+Responsive Design|Responsive web design|Mobile-first design;web
+Web Accessibility|Accessibility|WCAG|a11y|ARIA;web
+Progressive Web Apps|PWA|Service Workers;web
+Frontend Development|Front-end development|Front end development|Frontend|Front-end;web
+Web Performance|Core Web Vitals|Lighthouse;web
+Browser Extensions|Chrome Extensions;web
+# ---------- back end ----------
+Node.js|NodeJS|Node JS|~=Node;backend
+Express.js|ExpressJS|~=Express;backend
+NestJS|Nest.js;backend
+Django|Django REST Framework|DRF;backend
+Flask;backend
+FastAPI;backend
+Spring Boot|Spring Framework|Spring MVC|~=Spring|Spring Cloud;backend
+Hibernate|JPA;backend
+.NET|.NET Core|dotnet|.NET Framework|.NET 6;backend
+ASP.NET|ASP.NET Core|ASP.NET MVC;backend
+Entity Framework|EF Core;backend
+Ruby on Rails|=Rails|RoR;backend
+Laravel;backend
+Symfony;backend
+CodeIgniter;backend
+~=Gin|Gin framework;backend
+Phoenix Framework;backend
+Quarkus;backend
+Micronaut;backend
+gRPC|Protocol Buffers|Protobuf;backend
+REST APIs|REST|RESTful|RESTful APIs|REST API|API development|API design|Web services|RESTful services;backend
+Microservices|Microservice architecture|Service-oriented architecture|SOA;backend
+WebSockets|WebSocket|Socket.IO;backend
+OAuth|OAuth 2.0|OpenID Connect|OIDC|SSO|Single sign-on|SAML;security
+JWT|JSON Web Tokens;security
+Apache Kafka|Kafka|Kafka Streams;backend
+RabbitMQ;backend
+ActiveMQ;backend
+Celery;backend
+Redis;db
+Memcached;db
+Elasticsearch|Elastic Search|ELK|Elastic Stack|OpenSearch;db
+Nginx;devops
+Apache HTTP Server|Apache Tomcat|Tomcat;devops
+System Design|Distributed systems|Scalable systems|High availability|Low latency;backend
+Event-driven architecture|Event sourcing|CQRS;backend
+Serverless|Serverless architecture;cloud
+Backend Development|Back-end development|Back end development|Backend|Back-end|Server-side development;backend
+Full Stack Development|Full stack|Full-stack|Fullstack|MERN|MEAN stack|MERN stack;backend
+Object-Oriented Programming|OOP|OOPS|Object oriented programming|OOAD;backend
+Data Structures|Data structures and algorithms|DSA|Algorithms;backend
+Design Patterns|SOLID principles|Clean code|Clean architecture;backend
+Multithreading|Concurrency|Parallel programming|Asynchronous programming;backend
+Unit Testing|Unit tests|Integration testing;qa
+# ---------- mobile ----------
+Android|Android development|Android SDK|Android Studio;mobile
+iOS|iOS development|iOS SDK|Xcode;mobile
+React Native;mobile
+Flutter;mobile
+SwiftUI;mobile
+UIKit;mobile
+Jetpack Compose|Jetpack;mobile
+Xamarin|.NET MAUI;mobile
+Ionic|Capacitor|Cordova;mobile
+Kotlin Multiplatform|KMP;mobile
+Mobile App Development|Mobile development|Mobile apps|App development;mobile
+App Store Optimization|ASO;marketing
+# ---------- databases ----------
+PostgreSQL|Postgres|PostGIS;db
+MySQL|MariaDB;db
+Microsoft SQL Server|SQL Server|MS SQL|MSSQL|SSMS;db
+Oracle Database|Oracle DB|Oracle SQL|Oracle 19c|Oracle 12c;db
+MongoDB|Mongo|Mongoose;db
+Cassandra|Apache Cassandra|ScyllaDB;db
+DynamoDB|Amazon DynamoDB;db
+SQLite;db
+Firebase|Firestore|Firebase Realtime Database;db
+Supabase;db
+Neo4j|Graph databases|Cypher;db
+CouchDB|Couchbase;db
+Snowflake|Snowflake Data Cloud|Snowpark;data
+BigQuery|Google BigQuery;data
+Amazon Redshift|Redshift;data
+Databricks|Delta Lake|Unity Catalog;data
+ClickHouse;db
+Vector Databases|Vector database|Vector DB|Pinecone|Weaviate|Milvus|Chroma|ChromaDB|pgvector|Qdrant;ml
+Database Design|Database management|Database administration|DBA|Query optimization;db
+Data Modeling|Data modelling|Dimensional modeling|Star schema|Kimball;data
+# ---------- data engineering and analytics ----------
+Apache Spark|=Spark|PySpark|Spark SQL|Spark Streaming;data
+Hadoop|HDFS|MapReduce|YARN|Hadoop ecosystem;data
+Hive|Apache Hive|HiveQL;data
+Apache Airflow|Airflow;data
+=dbt|dbt Core|dbt Cloud|data build tool;data
+Apache Flink|Flink;data
+Apache Beam|Dataflow|Google Dataflow;data
+AWS Glue|~=Glue;data
+Azure Data Factory|ADF;data
+Informatica|Informatica PowerCenter|IICS;data
+Talend;data
+SSIS|SQL Server Integration Services;data
+SSRS|SQL Server Reporting Services;bi
+SSAS;bi
+Fivetran|Stitch|Airbyte;data
+ETL|ELT|ETL pipelines|Data pipelines|Data pipeline|Data integration|Data ingestion;data
+Data Warehousing|Data warehouse|Data warehouses|DWH|Data lake|Data lakehouse|Lakehouse;data
+Data Engineering;data
+Data Analysis|Data analytics|Data analyst skills|Analyzing data|Analytical reporting;data
+Data Visualization|Data visualisation|Dashboards|Dashboarding|Dashboard development|Reporting dashboards;bi
+Data Cleaning|Data cleansing|Data wrangling|Data preparation|Data quality;data
+Data Governance|Data stewardship|Master data management|MDM|Data catalog|Data lineage;data
+Big Data;data
+Streaming data|Real-time data|Stream processing;data
+Pandas;data
+NumPy;data
+SciPy;data
+Matplotlib;data
+Seaborn;data
+Plotly|~=Dash;data
+Jupyter|Jupyter Notebook|JupyterLab|Google Colab|Colab;data
+Statistics|Statistical analysis|Descriptive statistics|Inferential statistics|Hypothesis testing|Regression analysis|Probability;data
+A/B Testing|AB testing|A/B tests|Split testing|Experimentation|Multivariate testing;data
+SAS|SAS programming|Base SAS;data
+SPSS|IBM SPSS;data
+Stata;data
+Alteryx;data
+KNIME;data
+Excel Modeling|Excel modelling|Financial modelling in Excel;finance
+Tableau|Tableau Desktop|Tableau Server|Tableau Prep;bi
+Power BI|PowerBI|Power BI Desktop|DAX|Power Query|M language;bi
+Looker|LookML;bi
+Looker Studio|Google Data Studio|Data Studio;bi
+Qlik|QlikView|Qlik Sense;bi
+Metabase|Superset|Apache Superset|Redash;bi
+Domo;bi
+MicroStrategy;bi
+Business Intelligence|BI|BI reporting|BI tools;bi
+KPI Reporting|KPIs|KPI tracking|KPI dashboards|Performance reporting;bi
+Product Analytics|Amplitude|Mixpanel|~=Heap|PostHog|Pendo;product
+Web Analytics|Adobe Analytics|Omniture|Matomo|Piwik;marketing
+=Excel|=Excel|MS Excel|Microsoft Excel|Advanced Excel|Excel formulas|Spreadsheets;office
+Pivot Tables|Pivot tables|PivotTables|Pivot charts;office
+VLOOKUP|XLOOKUP|HLOOKUP|INDEX MATCH|Index/Match;office
+Google Sheets|GSheets|Google Spreadsheets;office
+Forecasting|Demand forecasting|Time series forecasting|Sales forecasting;data
+# ---------- machine learning and AI ----------
+Machine Learning|=ML|Machine-learning|Supervised learning|Unsupervised learning|Predictive modeling|Predictive modelling;ml
+Deep Learning|Neural networks|Neural Networks|CNN|RNN|LSTM|ANN;ml
+Natural Language Processing|NLP|Text mining|Text analytics|Natural language understanding|NLU;ml
+Computer Vision|Image processing|Image recognition|Object detection|Image segmentation|OCR;ml
+TensorFlow|Tensorflow|TF2|TensorFlow Lite|TFLite;ml
+PyTorch|PyTorch Lightning;ml
+Keras;ml
+scikit-learn|sklearn|Scikit learn|Scikit-Learn;ml
+XGBoost|LightGBM|CatBoost|Gradient boosting;ml
+Hugging Face|HuggingFace|Hugging Face Transformers|Transformers library;ml
+Large Language Models|LLMs|LLM|Large language model|Foundation models;ml
+Generative AI|GenAI|Gen AI|Generative artificial intelligence;ml
+Artificial Intelligence|=AI|AI/ML|AI-ML;ml
+Prompt Engineering|Prompt design|Prompting;ml
+Retrieval-Augmented Generation|RAG|Retrieval augmented generation;ml
+AI Agents|Agentic AI|AI agent|LLM agents|Agent frameworks|Multi-agent systems;ml
+Model Context Protocol|MCP server|MCP servers;ml
+LangChain|LangGraph;ml
+LlamaIndex;ml
+OpenAI API|ChatGPT API|GPT-4|GPT-4o|OpenAI;ml
+Claude API|Anthropic API|Anthropic Claude|Claude;ml
+Gemini API|Google Gemini|Vertex AI Gemini;ml
+Fine-tuning|Fine tuning|LoRA|PEFT|RLHF|Instruction tuning;ml
+Embeddings|Text embeddings|Semantic search;ml
+MLOps|ML Ops|Model deployment|Model serving|Model monitoring;ml
+MLflow;ml
+Kubeflow;ml
+Amazon SageMaker|SageMaker;ml
+Vertex AI|Google Vertex AI;ml
+Azure Machine Learning|Azure ML|Azure OpenAI;ml
+Reinforcement Learning|~=RL;ml
+Time Series Analysis|Time series|Time-series analysis|ARIMA|~=Prophet;ml
+Recommendation Systems|Recommender systems|Recommendation engines|Collaborative filtering;ml
+OpenCV;ml
+spaCy;ml
+NLTK;ml
+Feature Engineering|Feature selection;ml
+Model Evaluation|Cross-validation|Hyperparameter tuning;ml
+Data Science|Data scientist skills;ml
+Speech Recognition|ASR|Text to speech|TTS;ml
+YOLO;ml
+ONNX|TensorRT|CUDA;ml
+# ---------- cloud ----------
+Amazon Web Services|AWS|Amazon AWS|AWS Cloud;cloud
+Microsoft Azure|Azure|Azure Cloud;cloud
+Google Cloud Platform|GCP|Google Cloud;cloud
+AWS EC2|EC2|Amazon EC2;cloud
+AWS S3|Amazon S3|S3;cloud
+AWS Lambda|Lambda functions|~=Lambda;cloud
+AWS ECS|ECS|Fargate|AWS Fargate;cloud
+AWS EKS|EKS|Amazon EKS;cloud
+AWS CloudFormation|CloudFormation;cloud
+AWS IAM|IAM|Identity and Access Management;security
+AWS CloudWatch|CloudWatch;cloud
+AWS RDS|RDS|Amazon RDS|Aurora|Amazon Aurora;cloud
+AWS API Gateway|API Gateway;cloud
+AWS SQS|SQS|SNS|AWS SNS|EventBridge;cloud
+AWS CDK|CDK;cloud
+Azure DevOps|Azure Pipelines|VSTS|TFS;devops
+Azure Functions;cloud
+AKS|Azure Kubernetes Service;cloud
+Google Kubernetes Engine|GKE;cloud
+Cloud Run|Google Cloud Run|Cloud Functions;cloud
+Cloudflare|Cloudflare Workers;cloud
+Vercel;cloud
+Netlify;cloud
+Heroku;cloud
+DigitalOcean;cloud
+Oracle Cloud|OCI|Oracle Cloud Infrastructure;cloud
+IBM Cloud;cloud
+Cloud Computing|Cloud infrastructure|Cloud architecture|Cloud services|Cloud platforms|Cloud migration|Cloud-native;cloud
+Multi-cloud|Hybrid cloud;cloud
+VPC|Virtual Private Cloud|Subnets;cloud
+# ---------- devops and infrastructure ----------
+Docker|Docker Compose|Containers|Containerization|Dockerfile;devops
+Kubernetes|K8s|Kubectl|OpenShift;devops
+=Helm|Helm charts;devops
+Terraform|Terragrunt|OpenTofu;devops
+Ansible;devops
+~=Chef|Chef Infra;devops
+~=Puppet|Puppet Enterprise;devops
+Jenkins|Jenkins pipelines;devops
+GitHub Actions;devops
+GitLab CI|GitLab CI/CD|GitLab;devops
+CircleCI;devops
+Travis CI;devops
+Argo CD|ArgoCD|Argo Workflows;devops
+CI/CD|CI CD|CICD|Continuous integration|Continuous delivery|Continuous deployment|Build pipelines|Release pipelines;devops
+Infrastructure as Code|IaC|Infrastructure-as-code;devops
+Linux|Ubuntu|CentOS|RHEL|Red Hat Linux|Debian|Linux administration|Linux system administration;devops
+Unix|Unix administration|Solaris|AIX;devops
+Windows Server|Active Directory|Group Policy|Windows administration;devops
+Prometheus;devops
+Grafana;devops
+Datadog;devops
+New Relic;devops
+Splunk;devops
+Dynatrace|AppDynamics;devops
+PagerDuty|Opsgenie;devops
+Observability|Monitoring|Logging|Alerting|Distributed tracing|OpenTelemetry;devops
+Site Reliability Engineering|SRE|SLOs|SLIs|Error budgets|Incident management;devops
+DevOps|Dev Ops|DevSecOps;devops
+Git|Version control|Source control|Git flow;devops
+GitHub;devops
+Bitbucket;devops
+SVN|Subversion;devops
+Networking|TCP/IP|DNS|DHCP|HTTP|Load balancing|Load balancers|VLAN|LAN|WAN|SD-WAN|Network administration;devops
+Cisco|CCNA|CCNP|Cisco IOS;devops
+VMware|vSphere|ESXi|Virtualization|Hyper-V;devops
+Service Mesh|Istio|Envoy|Linkerd;devops
+Packer|Vagrant;devops
+Bash Automation|Automation scripts|Scripting;devops
+IT Support|Help desk|Helpdesk|Desktop support|Technical support|L1 support|L2 support;cs
+ITIL|ITSM|IT service management;devops
+ServiceNow;devops
+# ---------- security ----------
+Cybersecurity|Cyber security|Information security|InfoSec|IT security;security
+Network Security|Firewalls|Firewall|IDS|IPS|IDS/IPS|VPN;security
+Penetration Testing|Pen testing|Pentesting|Ethical hacking|Red teaming|Bug bounty;security
+Vulnerability Management|Vulnerability assessment|Vulnerability scanning|Nessus|Qualys|VAPT;security
+SIEM|Security Information and Event Management|QRadar|Microsoft Sentinel|ArcSight;security
+SOC|Security Operations Center|Security operations|Threat detection|Threat hunting;security
+Incident Response|DFIR|Digital forensics|Forensics;security
+OWASP|OWASP Top 10|Application security|AppSec|Secure coding|SAST|DAST;security
+Cloud Security|CSPM|Cloud security posture;security
+Identity Management|IAM governance|Okta|Azure AD|Entra ID|Privileged access management|PAM|CyberArk;security
+Cryptography|Encryption|PKI|TLS|SSL certificates;security
+Threat Modeling|Risk assessment (security)|STRIDE;security
+Zero Trust|Zero trust architecture;security
+Endpoint Security|EDR|CrowdStrike|SentinelOne|Antivirus|XDR;security
+Burp Suite;security
+Wireshark;security
+Metasploit|Kali Linux|Nmap;security
+ISO 27001|ISO/IEC 27001|ISMS;security
+SOC 2|SOC2|SOC 2 Type II;security
+NIST|NIST CSF|NIST 800-53;security
+PCI DSS|PCI-DSS|PCI compliance;security
+GDPR|General Data Protection Regulation|Data privacy|Data protection|Privacy compliance|CCPA|DPDP;legal
+HIPAA|HIPAA compliance;health
+CISSP;security
+CEH|Certified Ethical Hacker;security
+CompTIA Security+|Security+|CompTIA A+|CompTIA Network+;security
+OSCP;security
+CISM|CISA;security
+# ---------- testing and QA ----------
+Selenium|Selenium WebDriver|Selenium Grid;qa
+Cypress;qa
+Playwright;qa
+Puppeteer;qa
+Jest|Vitest;qa
+Mocha|Chai|Jasmine|Karma;qa
+JUnit|Mockito;qa
+pytest|PyTest|unittest;qa
+TestNG;qa
+Appium;qa
+Postman|Newman;qa
+SoapUI|ReadyAPI;qa
+REST Assured|RestAssured;qa
+Manual Testing|Manual QA|Functional testing|Regression testing|Smoke testing|Sanity testing|UAT|User acceptance testing|Test cases|Test planning|Test execution;qa
+Automation Testing|Test automation|Automated testing|QA automation|Automation framework;qa
+Performance Testing|Load testing|Stress testing|JMeter|Apache JMeter|LoadRunner|Gatling|k6;qa
+TDD|Test-driven development|Test driven development;qa
+BDD|Behavior-driven development|Cucumber|Gherkin|SpecFlow;qa
+API Testing;qa
+Mobile Testing;qa
+Quality Assurance|QA|Software testing|Software quality assurance|SQA|STLC;qa
+Bug Tracking|Defect tracking|Bugzilla|Defect management;qa
+ISTQB;qa
+# ---------- design ----------
+Figma|FigJam;design
+~=Sketch|Sketch app;design
+Adobe XD|~=XD;design
+InVision;design
+Adobe Photoshop|Photoshop;design
+Adobe Illustrator|Illustrator;design
+Adobe InDesign|InDesign;design
+Adobe After Effects|After Effects;design
+Adobe Premiere Pro|Premiere Pro|~=Premiere;design
+Adobe Lightroom|Lightroom;design
+Adobe Creative Suite|Adobe Creative Cloud|Adobe CC;design
+CorelDRAW|Corel Draw;design
+Canva;design
+Final Cut Pro|DaVinci Resolve;design
+Blender;design
+Cinema 4D|C4D;design
+~=Maya|Autodesk Maya|3ds Max;design
+UI Design|User interface design|UI designer skills|Visual design|Interface design;design
+UX Design|User experience design|User experience|UX;design
+UI/UX|UI UX|UX/UI|UI-UX;design
+Product Design;design
+User Research|UX research|User interviews|Usability research|Contextual inquiry;design
+Usability Testing|User testing;design
+Wireframing|Wireframes|Low-fidelity;design
+Prototyping|Prototypes|High-fidelity prototypes|Interactive prototypes;design
+Design Systems|Design system|Component libraries;design
+Interaction Design|IxD|Microinteractions;design
+Information Architecture|Card sorting;design
+Graphic Design|Graphic designing|Visual communication;design
+Motion Design|Motion graphics|Animation;design
+Typography;design
+Branding Design|Brand identity|Logo design|Visual identity;design
+Illustration|Digital illustration;design
+Video Editing|Video production;design
+Photography;design
+3D Modeling|3D modelling|3D design;design
+Design Thinking|Human-centered design|Human centred design;design
+Accessibility Design|Inclusive design;design
+# ---------- product ----------
+Product Management|Product manager skills|Product ownership;product
+Product Strategy|Product vision;product
+Product Roadmap|Roadmapping|Roadmaps|Roadmap planning;product
+Product Discovery|Customer discovery|Jobs to be done|JTBD;product
+User Stories|Acceptance criteria|Backlog grooming|Backlog management|Product backlog;product
+Requirements Gathering|Requirement gathering|Requirements analysis|BRD|FRD|PRD|Business requirements|Functional requirements|Requirements documentation;product
+Go-to-Market Strategy|Go-to-market|GTM|GTM strategy|Product launch|Product launches;product
+Market Research|Market analysis|Market sizing|Customer research|Consumer research;marketing
+Competitive Analysis|Competitor analysis|Competitive intelligence|Competitive research;marketing
+OKRs|Objectives and key results|Goal setting;product
+Product Lifecycle Management|PLM|Product lifecycle;product
+Pricing Strategy|Pricing|Monetization;product
+Customer Journey Mapping|Customer journey|Journey mapping|User journeys|Personas;design
+Business Analysis|Business analyst skills|Gap analysis|Process mapping|BPMN|Use cases;product
+Stakeholder Management|Stakeholder engagement|Stakeholder communication|Managing stakeholders;soft
+# ---------- project and delivery ----------
+Project Management|Project manager skills|Project planning|Project delivery|Project coordination;pm
+Program Management|Programme management|PMO;pm
+Agile|Agile methodologies|Agile methodology|Agile development|Agile delivery;pm
+Scrum|Scrum framework|Sprint planning|Sprints|Daily standups|Retrospectives;pm
+Kanban;pm
+SAFe|Scaled Agile|Scaled Agile Framework;pm
+Waterfall|SDLC|Software development life cycle;pm
+Jira|JIRA|Atlassian Jira|Jira Software;pm
+Confluence|Atlassian Confluence;pm
+Asana;pm
+Trello;pm
+Monday.com;pm
+ClickUp;pm
+~=Notion|Notion workspace;office
+Smartsheet;pm
+Microsoft Project|MS Project;pm
+Primavera P6|Primavera;pm
+PMP|Project Management Professional;pm
+PRINCE2;pm
+CSM|Certified ScrumMaster|Certified Scrum Master|PSM|Professional Scrum Master;pm
+Risk Management|Risk assessment|Risk mitigation|Risk analysis;pm
+Change Management|Organizational change|Change control;pm
+Resource Planning|Resource management|Capacity planning;pm
+Budget Management|Budgeting|Budget planning|Cost control|Cost management;finance
+Vendor Management|Vendor relations|Supplier management|Vendor negotiation;ops
+Process Improvement|Continuous improvement|Process optimization|Business process improvement|Workflow optimization;ops
+Six Sigma|Lean Six Sigma|Six Sigma Green Belt|Six Sigma Black Belt|DMAIC;ops
+=Lean|Lean methodology|Lean principles|Kaizen|5S|Value stream mapping;ops
+# ---------- marketing ----------
+Digital Marketing|Online marketing|Internet marketing|Digital marketing strategy;marketing
+Search Engine Optimization|SEO|On-page SEO|Off-page SEO|Technical SEO|SEO strategy|Keyword research|Link building;marketing
+Search Engine Marketing|SEM|Paid search|Search ads;marketing
+Pay-Per-Click|PPC|Pay per click|PPC campaigns|CPC;marketing
+Google Ads|Google AdWords|AdWords|Google Ads Editor|Performance Max|PMax;marketing
+Microsoft Advertising|Bing Ads|Microsoft Ads;marketing
+Meta Ads|Facebook Ads|Facebook Advertising|Instagram Ads|Meta Business Suite|Facebook Business Manager|Meta Ads Manager|Ads Manager;marketing
+LinkedIn Ads|LinkedIn Campaign Manager|LinkedIn advertising;marketing
+TikTok Ads;marketing
+YouTube Ads|Video ads;marketing
+Twitter Ads|X Ads;marketing
+Programmatic Advertising|Programmatic|Display & Video 360|DV360|The Trade Desk|Display advertising|Display ads;marketing
+Google Analytics|GA4|Google Analytics 4|Universal Analytics|~=GA;marketing
+Google Tag Manager|GTM container|Tag management|Tagging;marketing
+Google Search Console|Search Console|Webmaster Tools;marketing
+Google Business Profile|Google My Business|GMB|~=GBP|Local SEO;marketing
+Google Merchant Center|Shopping ads|Google Shopping;marketing
+Conversion Rate Optimization|CRO|Conversion optimization|Landing page optimization;marketing
+Landing Pages|Landing page design|Unbounce|Instapage;marketing
+Content Marketing|Content strategy|Content creation|Content planning|Content calendar;marketing
+Copywriting|Ad copy|Copy writing|Copyediting|Copy editing;marketing
+Content Writing|Blog writing|Article writing|Web content writing|Technical writing|Creative writing;marketing
+Email Marketing|Email campaigns|Newsletters|Drip campaigns|Email automation|Lifecycle marketing|CRM marketing;marketing
+Marketing Automation|Automation workflows|Nurture campaigns|Lead nurturing;marketing
+HubSpot|HubSpot CRM|HubSpot Marketing Hub;marketing
+Marketo|Adobe Marketo;marketing
+Mailchimp;marketing
+Klaviyo;marketing
+Salesforce Marketing Cloud|SFMC|ExactTarget|Pardot|Marketing Cloud;marketing
+Braze|Iterable|CleverTap|MoEngage|WebEngage;marketing
+Social Media Marketing|SMM|Social media management|Social media strategy|Social media|Organic social;marketing
+Social Media Advertising|Paid social|Social ads;marketing
+Influencer Marketing|Creator partnerships|Influencer outreach;marketing
+Affiliate Marketing|Partner marketing|Affiliate programs;marketing
+Performance Marketing|Growth marketing|User acquisition|~=UA|Paid acquisition|Paid media|Paid marketing|Media buying;marketing
+Demand Generation|Lead generation|Demand gen|Pipeline generation|MQLs|SQLs;marketing
+Account-Based Marketing|ABM|Account based marketing;marketing
+Product Marketing|Product positioning|Positioning|Messaging|Sales enablement;marketing
+Brand Management|Brand strategy|Branding|Brand building|Brand marketing|Brand awareness;marketing
+Public Relations|Media relations|Press releases|Communications|Corporate communications;marketing
+Event Marketing|Event management|Trade shows|Webinars;marketing
+Community Management|Community building|Community engagement;marketing
+Video Marketing|YouTube marketing|Video content;marketing
+Marketing Analytics|Marketing attribution|Attribution modeling|Multi-touch attribution|Marketing mix modeling|MMM|ROAS|ROI analysis|CAC|LTV;marketing
+Campaign Management|Campaign planning|Campaign optimization|Multichannel campaigns|Omnichannel marketing|Integrated campaigns;marketing
+Media Planning|Media buying and planning|Media strategy;marketing
+SEMrush|Semrush;marketing
+Ahrefs;marketing
+Moz;marketing
+Screaming Frog;marketing
+Hootsuite|Sprout Social|~=Buffer;marketing
+WordPress|WooCommerce|Elementor;web
+Shopify|Shopify Plus;web
+Webflow|Wix|Squarespace;web
+E-commerce|Ecommerce|E-commerce management|Online retail|Marketplace management|Amazon Seller Central|Flipkart Seller Hub;marketing
+CMS|Content management systems|Drupal|Joomla|Contentful|Strapi|Sanity;web
+Marketing Strategy|Marketing plans|Marketing planning|Integrated marketing;marketing
+Customer Segmentation|Segmentation|Audience targeting|Targeting|Retargeting|Remarketing;marketing
+Customer Retention|Retention marketing|Churn reduction|Loyalty programs;marketing
+Growth Hacking|Viral marketing|Referral programs;marketing
+Mobile Marketing|SMS marketing|Push notifications|WhatsApp marketing;marketing
+Trade Marketing|Channel marketing|Retail marketing|Shopper marketing|Merchandising|Visual merchandising;marketing
+UTM Tracking|UTM parameters|Conversion tracking|Pixel tracking|Meta Pixel|Server-side tracking|Conversions API;marketing
+Call Tracking|CallRail|DNI;marketing
+Marketing Operations|MOps|Marketing ops;marketing
+# ---------- sales and customer ----------
+B2B Sales|B2B|Enterprise sales|Business-to-business;sales
+B2C Sales|B2C|Retail sales|Consumer sales;sales
+Inside Sales|Tele sales|Telesales|Telemarketing;sales
+Field Sales|Outside sales|Territory sales|Territory management;sales
+SaaS Sales|Software sales|Solution selling|Consultative selling|Value selling|SPIN selling|MEDDIC|MEDDPICC|Challenger sale;sales
+Business Development|BD|New business development|Partnerships|Strategic partnerships|Alliances;sales
+Account Management|Key account management|KAM|Client relationship management|Strategic accounts;sales
+Lead Qualification|Prospecting|Cold calling|Cold emailing|Outbound sales|Outbound prospecting|Sales prospecting;sales
+Sales Pipeline|Pipeline management|Deal management|Sales cycle|Closing deals;sales
+Negotiation|Negotiation skills|Contract negotiation|Commercial negotiation;soft
+Salesforce|SFDC|Salesforce CRM|Sales Cloud|Service Cloud|Salesforce.com;sales
+CRM|CRM software|Customer relationship management|CRM systems;sales
+Zoho CRM|Zoho;sales
+Pipedrive;sales
+Freshsales|Freshworks CRM;sales
+Microsoft Dynamics|Dynamics 365|Dynamics CRM|Dynamics 365 CRM;sales
+Sales Operations|Sales ops|Revenue operations|RevOps|Sales enablement tools|Outreach.io|Salesloft|Gong|Apollo.io|ZoomInfo|LinkedIn Sales Navigator|Sales Navigator;sales
+Channel Sales|Channel partners|Distributor management|Dealer management|Distribution management;sales
+Upselling|Cross-selling|Upsell|Cross-sell|Expansion revenue;sales
+Revenue Growth|Revenue targets|Quota attainment|Sales targets|Target achievement;sales
+Pre-sales|Presales|Solutions engineering|Sales engineering|Technical sales|Demos|Product demos|RFP|RFPs|Proposals|Proposal writing;sales
+Customer Success|Client success|Customer onboarding|Adoption|Renewals|Churn management|Net revenue retention|NRR;cs
+Customer Service|Customer support|Customer care|Client service|Customer experience|CX|Customer satisfaction|CSAT|NPS;cs
+Zendesk;cs
+Freshdesk;cs
+Intercom;cs
+Call Center|Contact center|BPO|Voice process|Non-voice process|Chat support|Email support;cs
+Ticketing Systems|Ticketing|Ticket management|SLA management;cs
+Retail Management|Store management|Store operations|Point of sale|POS;ops
+Hospitality|Hotel management|Front office|Guest relations|Food and beverage|F&B;ops
+Real Estate|Property management|Leasing|Real estate sales;sales
+Insurance|Insurance sales|Underwriting|Claims processing|Claims management;finance
+Banking|Retail banking|Branch banking|Relationship management|Wealth management|Private banking;finance
+# ---------- finance and accounting ----------
+Financial Analysis|Financial analytics|Financial reporting|Financial statements|Variance analysis|Ratio analysis;finance
+Financial Modeling|Financial modelling|Three-statement model|3-statement modeling|LBO|LBO modeling;finance
+FP&A|Financial planning and analysis|Financial planning|Corporate finance;finance
+Accounting|Financial accounting|Management accounting|Cost accounting|Accountancy;finance
+Bookkeeping|Book keeping|Journal entries|Ledger maintenance;finance
+Accounts Payable|~=AP|Invoice processing|Vendor payments|P2P|Procure to pay;finance
+Accounts Receivable|~=AR|Collections|Billing|Invoicing|O2C|Order to cash|Credit control;finance
+General Ledger|~=GL|GL accounting|Month-end close|Month end closing|Year-end close;finance
+Reconciliation|Bank reconciliation|Account reconciliation|Reconciliations|Intercompany reconciliation;finance
+Taxation|Tax|Tax compliance|Tax planning|Tax returns|Direct tax|Indirect tax|Corporate tax;finance
+GST|GST returns|GST compliance|Goods and Services Tax|GSTR;finance
+TDS|TDS returns|Tax deducted at source;finance
+Income Tax|ITR filing|Income tax returns;finance
+VAT|Sales tax;finance
+Audit|Auditing|Internal audit|Statutory audit|External audit|Tax audit|Audit planning;finance
+IFRS|International Financial Reporting Standards;finance
+GAAP|US GAAP|GAAP accounting;finance
+Ind AS|Indian Accounting Standards;finance
+=Tally|Tally ERP|Tally ERP 9|TallyPrime|Tally Prime;finance
+QuickBooks|QuickBooks Online|QBO;finance
+Xero;finance
+Zoho Books;finance
+SAP FICO|SAP FI|SAP CO|SAP FI/CO|SAP S/4HANA Finance;finance
+SAP|SAP ERP|SAP S/4HANA|S/4HANA|SAP HANA|SAP ECC;ops
+Oracle Financials|Oracle EBS|Oracle E-Business Suite|Oracle Fusion|Oracle ERP;finance
+NetSuite|Oracle NetSuite;finance
+ERP|ERP systems|Enterprise resource planning;ops
+Payroll|Payroll processing|Payroll management;hr
+Treasury|Treasury management|Cash management|Cash flow management|Cash flow forecasting|Working capital;finance
+Valuation|Business valuation|Equity valuation|Company valuation;finance
+DCF|Discounted cash flow|DCF modeling;finance
+Mergers and Acquisitions|M&A|Due diligence (financial)|Deal execution;finance
+Investment Banking|Capital markets|ECM|DCM;finance
+Equity Research|Investment research|Stock analysis|Sector research;finance
+Portfolio Management|Asset management|Investment management|Fund management;finance
+Private Equity|Venture capital|~=VC;finance
+Credit Analysis|Credit risk|Credit appraisal|Credit underwriting|Lending;finance
+Financial Risk Management|Market risk|Operational risk|Liquidity risk|Basel;finance
+Compliance|Regulatory compliance|Compliance management|Policy compliance;legal
+AML|Anti-money laundering|KYC|Know your customer|CDD|EDD|Transaction monitoring|Sanctions screening;finance
+Bloomberg Terminal|Bloomberg;finance
+Capital IQ|S&P Capital IQ|FactSet|PitchBook|Refinitiv|Eikon;finance
+Chartered Accountant|CA Final|CA Inter|CA Intermediate|ICAI;finance
+CPA|Certified Public Accountant;finance
+CFA|Chartered Financial Analyst|CFA Level 1|CFA Level I|CFA Level 2|CFA Level II|CFA Level 3;finance
+ACCA;finance
+CMA|Certified Management Accountant|CMA USA;finance
+FRM|Financial Risk Manager;finance
+Cost Analysis|Costing|Cost reduction|Cost optimization|Unit economics;finance
+Revenue Recognition|ASC 606|IFRS 15;finance
+Fixed Assets|Fixed asset accounting|Depreciation;finance
+Expense Management|Expense reports|T&E;finance
+Financial Planning (personal)|Personal finance|Wealth planning|Mutual funds|Stock market|Equity markets|Derivatives|Options trading|Futures;finance
+Fintech|Payments|Digital payments|UPI|Payment gateways|Stripe|Razorpay|PayPal;finance
+Blockchain|Web3|Smart contracts|Ethereum|Cryptocurrency|Crypto|DeFi|NFT;backend
+# ---------- human resources ----------
+Recruitment|Recruiting|End-to-end recruitment|Full-cycle recruiting|Full cycle recruitment|Talent acquisition;hr
+Sourcing|Candidate sourcing|Talent sourcing|Boolean search|Headhunting|Executive search;hr
+Technical Recruiting|Tech recruitment|IT recruitment;hr
+Campus Recruitment|Campus hiring|University recruiting|Graduate recruitment;hr
+Interviewing|Interview scheduling|Candidate screening|Phone screening|Structured interviews;hr
+Employee Onboarding|Employee onboarding|Onboarding|Induction|Offboarding;hr
+Applicant Tracking Systems|ATS|Greenhouse ATS|Lever ATS|iCIMS|Taleo|SmartRecruiters|=Workable;hr
+HRIS|HRMS|HR systems|Human resource information system;hr
+Workday HCM|=Workday|Workday HR;hr
+SAP SuccessFactors|SuccessFactors;hr
+BambooHR;hr
+Darwinbox|Keka|greytHR|Zoho People;hr
+Employee Relations|Employee grievances|Grievance handling|Disciplinary procedures|Industrial relations;hr
+Performance Management|Performance appraisals|Performance reviews|Appraisals|KRA|KPI setting;hr
+Compensation and Benefits|C&B|Compensation|Benefits administration|Total rewards|Salary benchmarking;hr
+Learning and Development|L&D|Training and development|Training programs|Corporate training|Learning management;hr
+HR Policies|HR policy|Employee handbook|Policy development;hr
+Labour Law|Labor law|Employment law|Labour laws|Statutory compliance|~=PF|ESIC|Gratuity|Shops and Establishments;hr
+Employee Engagement|Engagement surveys|Culture building|Employee experience;hr
+HR Analytics|People analytics|Workforce analytics|HR metrics|Attrition analysis;hr
+HR Business Partnering|HRBP|HR business partner;hr
+HR Operations|HR ops|HR administration|Employee lifecycle|Personnel administration;hr
+Talent Management|Succession planning|Career development|Talent development|Workforce planning;hr
+Diversity and Inclusion|DEI|D&I|Diversity equity and inclusion;hr
+Employer Branding|Recruitment marketing|Candidate experience;hr
+SHRM-CP|SHRM-SCP|PHR|SPHR|CIPD;hr
+# ---------- operations and supply chain ----------
+Supply Chain Management|Supply chain|SCM|End-to-end supply chain;ops
+Logistics|Logistics management|Transportation management|Freight|Last-mile delivery|Last mile;ops
+Procurement|Purchasing|Strategic sourcing|Sourcing (procurement)|Category management|Spend analysis;ops
+Inventory Management|Inventory control|Stock management|Inventory planning|Stock control|Cycle counting;ops
+Warehouse Management|Warehousing|WMS|Warehouse operations|Fulfillment|Fulfilment|Order fulfillment|Picking and packing;ops
+Demand Planning|Supply planning|S&OP|Sales and operations planning|Material requirements planning|MRP|Production planning|Master scheduling;ops
+SAP MM|SAP Materials Management;ops
+SAP SD|SAP Sales and Distribution;ops
+SAP PP|SAP Production Planning;ops
+SAP WM|SAP EWM;ops
+Oracle SCM;ops
+Operations Management|Business operations|Day-to-day operations|Operational excellence;ops
+Quality Control|QC|Quality inspection|Inspection;ops
+Quality Management|QMS|Quality management system|Total quality management|TQM|Quality assurance (manufacturing)|CAPA|Root cause analysis|RCA|8D|FMEA;ops
+ISO 9001|ISO 14001|ISO 45001|ISO standards;ops
+Manufacturing|Production management|Shop floor|Assembly line|Plant operations;ops
+Lean Manufacturing|TPM|Total productive maintenance|OEE|JIT|Just in time;ops
+Import Export|EXIM|Import/export|International trade|Foreign trade|Incoterms|Letter of credit;ops
+Customs|Customs clearance|Customs compliance|HS codes;ops
+Fleet Management|Transport operations|Route planning|Route optimization;ops
+Facility Management|Facilities management|Admin and facilities|Office management|Maintenance management;ops
+Health and Safety|EHS|HSE|Occupational health and safety|OSHA|Workplace safety|Safety management;ops
+Contract Management|Contract administration;legal
+Order Management|Order processing|Sales order processing;ops
+Data Entry|Typing|Back office|Back-office operations|MIS|MIS reporting;office
+# ---------- healthcare and life sciences ----------
+Patient Care|Patient management|Patient safety|Bedside care;health
+Nursing|Registered nurse|~=RN|Critical care|ICU|Emergency nursing|Clinical nursing;health
+Clinical Research|Clinical trials|CRA|Clinical data management|CDM|Clinical operations;health
+Good Clinical Practice|ICH-GCP|ICH GCP;health
+Pharmacovigilance|Drug safety|Adverse event reporting;health
+Regulatory Affairs|Regulatory submissions|FDA submissions|CDSCO|EMA submissions;health
+Medical Coding|ICD-10|ICD-10-CM|CPT coding|CPT|HCPCS|CPC certification;health
+Medical Billing|Revenue cycle management|RCM|AR calling|Denial management;health
+EHR|EMR|Electronic health records|Electronic medical records|Epic|Epic Systems|Cerner|Meditech;health
+Healthcare Administration|Hospital administration|Healthcare management|Health administration;health
+Pharmacy|Pharmacist|Dispensing|Pharmaceutical sales|Medical representative;health
+Laboratory Skills|Lab techniques|PCR|ELISA|Western blot|Cell culture|Microbiology|Molecular biology|Biochemistry|Chromatography|HPLC|Spectroscopy;health
+Bioinformatics|Genomics|NGS|Sequence analysis;health
+BLS|ACLS|PALS|CPR|First aid;health
+Phlebotomy;health
+Physiotherapy|Physical therapy|Rehabilitation;health
+Public Health|Epidemiology|Biostatistics;health
+Medical Devices|ISO 13485|Medical device regulation|MDR;health
+GMP|Good Manufacturing Practice|cGMP|GLP|Good Laboratory Practice;health
+# ---------- legal ----------
+Legal Research|Case law research|Legal analysis;legal
+Contract Drafting|Legal drafting|Contract review;legal
+Litigation|Dispute resolution|Arbitration|Court proceedings|Civil litigation;legal
+Corporate Law|Company law|Corporate governance|Company secretarial|Secretarial compliance;legal
+Intellectual Property|IP law|Trademarks|Patents|Copyright|Patent prosecution|Trademark filing;legal
+Legal Due Diligence|Due diligence;legal
+Employment Litigation|Labour disputes;legal
+Paralegal|Legal assistance|Legal documentation;legal
+Company Secretary|ICSI;legal
+Banking Law|Securities law|SEBI regulations|RBI regulations|FEMA;legal
+# ---------- education ----------
+Teaching|Lecturing|Classroom teaching;edu
+Curriculum Development|Curriculum design|Syllabus design|Course design;edu
+Lesson Planning|Lesson plans;edu
+Classroom Management;edu
+Instructional Design|ADDIE|~=Storyline|Articulate Storyline|Articulate 360|Captivate|eLearning development|E-learning;edu
+Learning Management Systems|LMS|Moodle|Canvas LMS|Blackboard|Google Classroom|TalentLMS;edu
+Tutoring|Mentoring students|Academic coaching;edu
+Educational Technology|EdTech;edu
+Student Counseling|Career counseling|Admissions counseling;edu
+Research|Academic research|Research methodology|Literature review|Qualitative research|Quantitative research|Survey design|Thesis;edu
+Grant Writing|Fundraising|Donor relations|Nonprofit management;edu
+# ---------- engineering (non-software) ----------
+AutoCAD|AutoCAD 2D|AutoCAD 3D|AutoCAD Civil 3D|Civil 3D;eng
+SolidWorks|SolidWorks CAD;eng
+CATIA|CATIA V5;eng
+Creo|PTC Creo|Pro/E|Pro Engineer;eng
+Siemens NX|Unigraphics|NX CAD;eng
+Fusion 360|Autodesk Fusion 360|~=Inventor|Autodesk Inventor;eng
+ANSYS|ANSYS Fluent|FEA|Finite element analysis|CFD|Computational fluid dynamics|Abaqus;eng
+Simulink;eng
+GD&T|Geometric dimensioning and tolerancing;eng
+CAD|CAD design|CAD modeling|CAD/CAM|CAM;eng
+PLC|PLC programming|Siemens PLC|Allen-Bradley|Ladder logic;eng
+SCADA|HMI|DCS;eng
+Embedded Systems|Embedded C|Embedded software|Firmware|Firmware development|RTOS|FreeRTOS|Microcontrollers|ARM Cortex|STM32|AVR|8051;eng
+PCB Design|PCB layout|Altium|Altium Designer|KiCad|Eagle PCB|OrCAD;eng
+VLSI|ASIC design|RTL design|Physical design|Static timing analysis|~=STA|~=DFT;eng
+Verilog|SystemVerilog|UVM;eng
+VHDL;eng
+FPGA|Xilinx|Vivado|Intel FPGA|Quartus;eng
+Arduino;eng
+Raspberry Pi;eng
+Internet of Things|IoT|IIoT|MQTT|Zigbee|LoRaWAN;eng
+Robotics|ROS|Robot Operating System|Motion planning|Industrial robotics;eng
+CNC|CNC programming|CNC machining|G-code;eng
+HVAC|HVAC design|MEP|Mechanical electrical plumbing;eng
+Structural Analysis|Structural engineering|Structural design|STAAD Pro|STAAD.Pro|ETABS|SAP2000|Tekla;eng
+Revit|BIM|Building information modeling|Navisworks;eng
+Civil Engineering|Construction management|Site engineering|Quantity surveying|Cost estimation|BOQ;eng
+Electrical Engineering|Electrical design|Power systems|Switchgear|Substation|Transformers|ETAP|Load flow;eng
+Electronics|Analog circuits|Digital circuits|Circuit design|Signal processing|RF design|Antenna design;eng
+Mechanical Engineering|Machine design|Product development (mechanical)|Thermodynamics|Heat transfer|Fluid mechanics;eng
+Automotive Engineering|Vehicle dynamics|Powertrain|AUTOSAR|CAN bus|ADAS|EV|Electric vehicles|Battery management systems|BMS;eng
+Chemical Engineering|Process engineering|Process design|Aspen Plus|Aspen HYSYS|HAZOP|P&ID;eng
+Renewable Energy|Solar energy|Solar PV|Wind energy|Energy management;eng
+Oil and Gas|Petroleum engineering|Drilling|Reservoir engineering;eng
+Aerospace Engineering|Avionics|Aerodynamics|Flight systems;eng
+Telecommunications|Telecom|5G|4G LTE|LTE|~=RAN|Network planning|Optical fiber|OSS/BSS;eng
+Surveying|Land surveying|GIS|ArcGIS|QGIS|Remote sensing;eng
+Metrology|Calibration|Instrumentation|Control systems;eng
+# ---------- office and general tools ----------
+Microsoft Office|MS Office|Microsoft Office Suite|Office 365|Microsoft 365|M365;office
+Microsoft Word|MS Word|~=Word;office
+Microsoft PowerPoint|PowerPoint|MS PowerPoint|PPT|Presentations (PowerPoint);office
+Microsoft Outlook|Outlook|MS Outlook;office
+Microsoft Access|MS Access|~=Access;office
+Microsoft Teams|MS Teams;office
+SharePoint|SharePoint Online;office
+Power Automate|Microsoft Flow|Power Apps|Power Platform;office
+Google Workspace|G Suite|GSuite|Google Docs|Google Slides|Google Drive;office
+~=Slack;office
+Zapier|Make.com|Integromat|n8n|Workflow automation|No-code automation|IFTTT;office
+Airtable;office
+Google Apps Script|Apps Script;lang
+RPA|Robotic process automation|UiPath|Automation Anywhere|Blue Prism;office
+Documentation|Technical documentation|Process documentation|SOPs|Standard operating procedures|Report writing;office
+Calendar Management|Scheduling|Travel arrangements|Diary management|Executive support|Administrative support;office
+Bookkeeping Software|Billing software;office
+Transcription|Proofreading|Editing;office
+Translation|Interpretation|Localization|Localisation;office
+# ---------- soft skills ----------
+Communication|Communication skills|Verbal communication|Written communication|Excellent communication|Interpersonal skills|Interpersonal communication;soft
+Leadership|Team leadership|People management|Team management|Leading teams|Managing teams|Line management;soft
+Teamwork|Team player|Collaboration|Collaborative|Cross-functional collaboration|Cross-functional teams|Working in teams;soft
+Problem Solving|Problem-solving|Troubleshooting|Debugging|Analytical problem solving;soft
+Critical Thinking|Analytical thinking|Analytical skills|Logical reasoning|Analytical mindset;soft
+Time Management|Prioritization|Prioritisation|Multitasking|Organizational skills|Organisational skills|Meeting deadlines;soft
+Presentation Skills|Presentations|Public speaking|Storytelling|Executive presentations|Data storytelling;soft
+Mentoring|Coaching|Mentorship|Training others|Peer mentoring;soft
+Adaptability|Flexibility|Learning agility|Fast learner|Quick learner;soft
+Attention to Detail|Detail-oriented|Detail oriented;soft
+Decision Making|Decision-making|Judgment|Judgement;soft
+Conflict Resolution|Conflict management|Mediation;soft
+Strategic Thinking|Strategic planning|Business strategy|Strategy development;soft
+Creativity|Creative thinking|Innovation|Ideation;soft
+Emotional Intelligence|Empathy|Relationship building;soft
+Ownership|Accountability|Self-starter|Proactive|Self-motivated;soft
+Customer Focus|Client focus|Customer-centric|Customer obsession;soft
+Business Acumen|Commercial awareness|Commercial acumen;soft
+Remote Collaboration|Remote work|Distributed teams;soft
+English|Fluent English|English proficiency|Business English;soft

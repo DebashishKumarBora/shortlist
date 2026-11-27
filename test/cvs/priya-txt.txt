@@ -1,0 +1,28 @@
+Priya Sharma
+Data Analyst
+Bengaluru, India | +91 98765 43210 | priya.sharma@example.com
+
+SUMMARY
+Data analyst with 4 years of experience turning product and marketing data into clear decisions. Strong in SQL, Python and Tableau.
+
+EXPERIENCE
+Senior Data Analyst, Northwind Analytics, Bengaluru (Mar 2023 - Present)
+- Built 14 Tableau dashboards used by 120 people across product and marketing
+- Cut weekly reporting time by 60% by automating SQL pipelines in Python
+- Ran 25 A/B tests and shared results with leadership every month
+
+Data Analyst, Kestrel Pay Pvt Ltd, Pune (Jul 2021 - Feb 2023)
+- Analyzed 2 million monthly transactions to find drop-off points in checkout
+- Designed KPI reporting in Power BI for the payments team
+
+Business Analyst Intern, Saffron Systems, Hyderabad (Jan 2021 - Jun 2021)
+- Cleaned survey data in Excel and presented findings to the sales head
+
+EDUCATION
+B.Tech in Computer Science, National Institute of Technology, Surathkal, 2021
+
+SKILLS
+SQL, Python, Tableau, Power BI, Excel, Pandas, Statistics, A/B Testing, Looker Studio, Data Visualization
+
+LANGUAGES
+English, Hindi, Kannada

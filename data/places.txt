@@ -1,0 +1,503 @@
+# Shortlist places. [countries] CC|Name|aliases;area   [states] CODE|Name|aliases;CC   [cities] Name|aliases;CC;STATE
+# Areas: in us ca uk eu apac mea latam
+[countries]
+IN|India|Bharat|IND;in
+US|United States|USA|U.S.|U.S.A.|United States of America|America|US;us
+CA|Canada|CAN;ca
+GB|United Kingdom|UK|U.K.|Great Britain|Britain|England|Scotland|Wales|Northern Ireland|GBR;uk
+IE|Ireland|Republic of Ireland;eu
+DE|Germany|Deutschland|DEU;eu
+FR|France|FRA;eu
+NL|Netherlands|The Netherlands|Holland|NLD;eu
+BE|Belgium;eu
+LU|Luxembourg;eu
+CH|Switzerland|Schweiz|Suisse;eu
+AT|Austria|Österreich;eu
+ES|Spain|España;eu
+PT|Portugal;eu
+IT|Italy|Italia;eu
+SE|Sweden|Sverige;eu
+NO|Norway|Norge;eu
+DK|Denmark|Danmark;eu
+FI|Finland|Suomi;eu
+IS|Iceland;eu
+PL|Poland|Polska;eu
+CZ|Czech Republic|Czechia;eu
+SK|Slovakia;eu
+HU|Hungary;eu
+RO|Romania;eu
+BG|Bulgaria;eu
+GR|Greece;eu
+HR|Croatia;eu
+SI|Slovenia;eu
+RS|Serbia;eu
+BA|Bosnia and Herzegovina|Bosnia;eu
+MK|North Macedonia|Macedonia;eu
+AL|Albania;eu
+ME|Montenegro;eu
+EE|Estonia;eu
+LV|Latvia;eu
+LT|Lithuania;eu
+UA|Ukraine;eu
+MD|Moldova;eu
+BY|Belarus;eu
+CY|Cyprus;eu
+MT|Malta;eu
+TR|Turkey|Türkiye|Turkiye;eu
+GE|Georgia (country)|Tbilisi Georgia;eu
+AM|Armenia;eu
+AZ|Azerbaijan;eu
+CN|China|PRC|Mainland China;apac
+HK|Hong Kong|Hong Kong SAR;apac
+TW|Taiwan;apac
+JP|Japan;apac
+KR|South Korea|Korea|Republic of Korea;apac
+SG|Singapore;apac
+MY|Malaysia;apac
+TH|Thailand;apac
+VN|Vietnam|Viet Nam;apac
+PH|Philippines;apac
+ID|Indonesia;apac
+AU|Australia;apac
+NZ|New Zealand;apac
+BD|Bangladesh;apac
+LK|Sri Lanka;apac
+PK|Pakistan;apac
+NP|Nepal;apac
+BT|Bhutan;apac
+MV|Maldives;apac
+MM|Myanmar;apac
+KH|Cambodia;apac
+MN|Mongolia;apac
+KZ|Kazakhstan;apac
+UZ|Uzbekistan;apac
+AE|United Arab Emirates|UAE|U.A.E.|Emirates;mea
+SA|Saudi Arabia|KSA;mea
+QA|Qatar;mea
+KW|Kuwait;mea
+BH|Bahrain;mea
+OM|Oman;mea
+IL|Israel;mea
+EG|Egypt;mea
+JO|Jordan;mea
+LB|Lebanon;mea
+MA|Morocco;mea
+TN|Tunisia;mea
+DZ|Algeria;mea
+NG|Nigeria;mea
+KE|Kenya;mea
+ZA|South Africa|RSA;mea
+GH|Ghana;mea
+ET|Ethiopia;mea
+UG|Uganda;mea
+TZ|Tanzania;mea
+RW|Rwanda;mea
+CI|Ivory Coast|Côte d'Ivoire;mea
+SN|Senegal;mea
+CM|Cameroon;mea
+ZW|Zimbabwe;mea
+ZM|Zambia;mea
+MU|Mauritius;mea
+IQ|Iraq;mea
+MX|Mexico|México;latam
+BR|Brazil|Brasil;latam
+AR|Argentina;latam
+CL|Chile;latam
+CO|Colombia;latam
+PE|Peru|Perú;latam
+UY|Uruguay;latam
+PY|Paraguay;latam
+BO|Bolivia;latam
+EC|Ecuador;latam
+VE|Venezuela;latam
+CR|Costa Rica;latam
+PA|Panama;latam
+GT|Guatemala;latam
+DO|Dominican Republic;latam
+SV|El Salvador;latam
+HN|Honduras;latam
+NI|Nicaragua;latam
+JM|Jamaica;latam
+PR|Puerto Rico;us
+[states]
+AL|Alabama;US
+AK|Alaska;US
+AZ|Arizona;US
+AR|Arkansas;US
+CA|California;US
+CO|Colorado;US
+CT|Connecticut;US
+DE|Delaware;US
+DC|District of Columbia|Washington DC|Washington D.C.;US
+FL|Florida;US
+GA|Georgia;US
+HI|Hawaii;US
+ID|Idaho;US
+IL|Illinois;US
+IN|Indiana;US
+IA|Iowa;US
+KS|Kansas;US
+KY|Kentucky;US
+LA|Louisiana;US
+ME|Maine;US
+MD|Maryland;US
+MA|Massachusetts;US
+MI|Michigan;US
+MN|Minnesota;US
+MS|Mississippi;US
+MO|Missouri;US
+MT|Montana;US
+NE|Nebraska;US
+NV|Nevada;US
+NH|New Hampshire;US
+NJ|New Jersey;US
+NM|New Mexico;US
+NY|New York State;US
+NC|North Carolina;US
+ND|North Dakota;US
+OH|Ohio;US
+OK|Oklahoma;US
+OR|Oregon;US
+PA|Pennsylvania;US
+RI|Rhode Island;US
+SC|South Carolina;US
+SD|South Dakota;US
+TN|Tennessee;US
+TX|Texas;US
+UT|Utah;US
+VT|Vermont;US
+VA|Virginia;US
+WA|Washington State|Washington;US
+WV|West Virginia;US
+WI|Wisconsin;US
+WY|Wyoming;US
+ON|Ontario;CA
+QC|Quebec|Québec;CA
+BC|British Columbia;CA
+AB|Alberta;CA
+MB|Manitoba;CA
+SK|Saskatchewan;CA
+NS|Nova Scotia;CA
+NB|New Brunswick;CA
+NL|Newfoundland and Labrador|Newfoundland;CA
+KA|Karnataka;IN
+MH|Maharashtra;IN
+TS|Telangana;IN
+TN|Tamil Nadu;IN
+DL|Delhi NCR|NCR|Delhi National Capital Region;IN
+HR|Haryana;IN
+UP|Uttar Pradesh;IN
+WB|West Bengal;IN
+GJ|Gujarat;IN
+KL|Kerala;IN
+RJ|Rajasthan;IN
+AS|Assam;IN
+OD|Odisha|Orissa;IN
+PB|Punjab;IN
+MP|Madhya Pradesh;IN
+AP|Andhra Pradesh;IN
+BR|Bihar;IN
+JH|Jharkhand;IN
+CG|Chhattisgarh;IN
+GA|Goa;IN
+UK|Uttarakhand;IN
+HP|Himachal Pradesh;IN
+JK|Jammu and Kashmir;IN
+NSW|New South Wales;AU
+VIC|Victoria;AU
+QLD|Queensland;AU
+WA|Western Australia;AU
+SA|South Australia;AU
+ACT|Australian Capital Territory;AU
+[cities]
+Bengaluru|Bangalore|Bengalore|Banglore;IN;KA
+Mumbai|Bombay|Navi Mumbai|Thane;IN;MH
+Delhi|New Delhi;IN;DL
+Gurugram|Gurgaon;IN;HR
+Noida|Greater Noida;IN;UP
+Hyderabad|Secunderabad;IN;TS
+Chennai|Madras;IN;TN
+Pune;IN;MH
+Kolkata|Calcutta;IN;WB
+Ahmedabad|Gandhinagar;IN;GJ
+Jaipur;IN;RJ
+Kochi|Cochin|Ernakulam;IN;KL
+Thiruvananthapuram|Trivandrum|Technopark;IN;KL
+Coimbatore;IN;TN
+Indore;IN;MP
+Chandigarh|Mohali|Panchkula;IN;PB
+Guwahati;IN;AS
+Bhubaneswar;IN;OD
+Nagpur;IN;MH
+Lucknow;IN;UP
+Vadodara|Baroda;IN;GJ
+Surat;IN;GJ
+Mysuru|Mysore;IN;KA
+Mangaluru|Mangalore;IN;KA
+Visakhapatnam|Vizag;IN;AP
+Vijayawada;IN;AP
+Madurai;IN;TN
+Bhopal;IN;MP
+Patna;IN;BR
+Ranchi;IN;JH
+Raipur;IN;CG
+Dehradun;IN;UK
+Nashik;IN;MH
+Aurangabad;IN;MH
+Goa|Panaji;IN;GA
+Ludhiana;IN;PB
+Amritsar;IN;PB
+Kanpur;IN;UP
+Varanasi;IN;UP
+Agra;IN;UP
+Faridabad;IN;HR
+Ghaziabad;IN;UP
+Hubli|Hubballi;IN;KA
+Trichy|Tiruchirappalli;IN;TN
+Salem;IN;TN
+Jodhpur;IN;RJ
+Udaipur;IN;RJ
+Shillong;IN;
+Dibrugarh;IN;AS
+Jorhat;IN;AS
+Silchar;IN;AS
+Tezpur;IN;AS
+Imphal;IN;
+Agartala;IN;
+Siliguri;IN;WB
+Jamshedpur;IN;JH
+Cuttack;IN;OD
+New York|New York City|NYC|Manhattan|Brooklyn;US;NY
+San Francisco|SF|San Francisco Bay Area|Bay Area|SF Bay Area;US;CA
+San Jose;US;CA
+Palo Alto;US;CA
+Mountain View;US;CA
+Sunnyvale;US;CA
+Menlo Park;US;CA
+Santa Clara;US;CA
+Redwood City;US;CA
+Cupertino;US;CA
+San Mateo;US;CA
+Oakland;US;CA
+Berkeley;US;CA
+Los Angeles|LA;US;CA
+Santa Monica;US;CA
+Irvine;US;CA
+San Diego;US;CA
+Sacramento;US;CA
+Seattle;US;WA
+Bellevue;US;WA
+Redmond;US;WA
+Kirkland;US;WA
+Austin;US;TX
+Dallas;US;TX
+Houston;US;TX
+San Antonio;US;TX
+Fort Worth;US;TX
+Plano;US;TX
+Boston;US;MA
+Cambridge MA;US;MA
+Chicago;US;IL
+Denver;US;CO
+Boulder;US;CO
+Atlanta;US;GA
+Miami;US;FL
+Orlando;US;FL
+Tampa;US;FL
+Jacksonville;US;FL
+Washington|Washington DC;US;DC
+Arlington;US;VA
+Reston;US;VA
+McLean;US;VA
+Baltimore;US;MD
+Philadelphia;US;PA
+Pittsburgh;US;PA
+Phoenix;US;AZ
+Scottsdale;US;AZ
+Tempe;US;AZ
+Salt Lake City|Lehi;US;UT
+Portland;US;OR
+Minneapolis;US;MN
+Detroit;US;MI
+Ann Arbor;US;MI
+Columbus;US;OH
+Cleveland;US;OH
+Cincinnati;US;OH
+Nashville;US;TN
+Charlotte;US;NC
+Raleigh|Durham|Research Triangle;US;NC
+Las Vegas;US;NV
+St. Louis|Saint Louis;US;MO
+Kansas City;US;MO
+Indianapolis;US;IN
+Milwaukee;US;WI
+New Orleans;US;LA
+Newark;US;NJ
+Jersey City;US;NJ
+Princeton;US;NJ
+Hoboken;US;NJ
+Stamford;US;CT
+Huntsville;US;AL
+Toronto;CA;ON
+Ottawa;CA;ON
+Waterloo|Kitchener;CA;ON
+Mississauga;CA;ON
+Vancouver;CA;BC
+Montreal|Montréal;CA;QC
+Calgary;CA;AB
+Edmonton;CA;AB
+Winnipeg;CA;MB
+Halifax;CA;NS
+Quebec City;CA;QC
+London;GB;
+Manchester;GB;
+Birmingham;GB;
+Edinburgh;GB;
+Glasgow;GB;
+Bristol;GB;
+Leeds;GB;
+Cambridge;GB;
+Oxford;GB;
+Belfast;GB;
+Cardiff;GB;
+Reading;GB;
+Newcastle;GB;
+Sheffield;GB;
+Nottingham;GB;
+Liverpool;GB;
+Brighton;GB;
+Dublin;IE;
+Cork;IE;
+Galway;IE;
+Berlin;DE;
+Munich|München;DE;
+Hamburg;DE;
+Frankfurt|Frankfurt am Main;DE;
+Cologne|Köln;DE;
+Stuttgart;DE;
+Düsseldorf|Dusseldorf;DE;
+Leipzig;DE;
+Paris;FR;
+Lyon;FR;
+Toulouse;FR;
+Marseille;FR;
+Nice;FR;
+Amsterdam;NL;
+Rotterdam;NL;
+Utrecht;NL;
+Eindhoven;NL;
+The Hague|Den Haag;NL;
+Brussels|Bruxelles;BE;
+Antwerp;BE;
+Zurich|Zürich;CH;
+Geneva|Genève;CH;
+Basel;CH;
+Lausanne;CH;
+Vienna|Wien;AT;
+Madrid;ES;
+Barcelona;ES;
+Valencia;ES;
+Málaga|Malaga;ES;
+Lisbon|Lisboa;PT;
+Porto;PT;
+Milan|Milano;IT;
+Rome|Roma;IT;
+Turin|Torino;IT;
+Stockholm;SE;
+Gothenburg|Göteborg;SE;
+Malmö|Malmo;SE;
+Oslo;NO;
+Copenhagen|København;DK;
+Helsinki;FI;
+Warsaw|Warszawa;PL;
+Kraków|Krakow;PL;
+Wrocław|Wroclaw;PL;
+Gdańsk|Gdansk;PL;
+Prague|Praha;CZ;
+Brno;CZ;
+Budapest;HU;
+Bucharest|București;RO;
+Cluj-Napoca|Cluj;RO;
+Sofia;BG;
+Athens;GR;
+Zagreb;HR;
+Belgrade;RS;
+Tallinn;EE;
+Riga;LV;
+Vilnius;LT;
+Kyiv|Kiev;UA;
+Lviv;UA;
+Istanbul;TR;
+Ankara;TR;
+Limassol;CY;
+Valletta;MT;
+Luxembourg City;LU;
+Singapore City;SG;
+Tokyo;JP;
+Osaka;JP;
+Seoul;KR;
+Beijing;CN;
+Shanghai;CN;
+Shenzhen;CN;
+Hangzhou;CN;
+Guangzhou;CN;
+Taipei;TW;
+Kuala Lumpur;MY;
+Penang;MY;
+Bangkok;TH;
+Ho Chi Minh City|Saigon;VN;
+Hanoi;VN;
+Manila|Makati|Taguig;PH;
+Cebu;PH;
+Jakarta;ID;
+Bali;ID;
+Sydney;AU;NSW
+Melbourne;AU;VIC
+Brisbane;AU;QLD
+Perth;AU;WA
+Adelaide;AU;SA
+Canberra;AU;ACT
+Auckland;NZ;
+Wellington;NZ;
+Dhaka;BD;
+Colombo;LK;
+Karachi;PK;
+Lahore;PK;
+Islamabad;PK;
+Kathmandu;NP;
+Dubai;AE;
+Abu Dhabi;AE;
+Sharjah;AE;
+Riyadh;SA;
+Jeddah;SA;
+Doha;QA;
+Kuwait City;KW;
+Manama;BH;
+Muscat;OM;
+Tel Aviv|Tel Aviv-Yafo;IL;
+Jerusalem;IL;
+Haifa;IL;
+Cairo;EG;
+Amman;JO;
+Casablanca;MA;
+Lagos;NG;
+Abuja;NG;
+Nairobi;KE;
+Cape Town;ZA;
+Johannesburg;ZA;
+Accra;GH;
+Kigali;RW;
+Mexico City|CDMX|Ciudad de México;MX;
+Guadalajara;MX;
+Monterrey;MX;
+São Paulo|Sao Paulo;BR;
+Rio de Janeiro;BR;
+Belo Horizonte;BR;
+Buenos Aires;AR;
+Santiago;CL;
+Bogotá|Bogota;CO;
+Medellín|Medellin;CO;
+Lima;PE;
+Montevideo;UY;
+San José Costa Rica;CR;
+Panama City;PA;

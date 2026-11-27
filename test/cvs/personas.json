@@ -1,0 +1,112 @@
+[
+  {
+    "id": "priya",
+    "name": "Priya Sharma",
+    "headline": "Data Analyst",
+    "email": "priya.sharma@example.com",
+    "phone": "+91 98765 43210",
+    "location": "Bengaluru, India",
+    "linkedin": "linkedin.com/in/priya-sharma-data",
+    "summary": "Data analyst with 4 years of experience turning product and marketing data into clear decisions. Strong in SQL, Python and Tableau.",
+    "roles": [
+      { "title": "Senior Data Analyst", "company": "Northwind Analytics", "location": "Bengaluru", "start": "Mar 2023", "end": "Present", "sy": 2023, "bullets": ["Built 14 Tableau dashboards used by 120 people across product and marketing", "Cut weekly reporting time by 60% by automating SQL pipelines in Python", "Ran 25 A/B tests and shared results with leadership every month"] },
+      { "title": "Data Analyst", "company": "Kestrel Pay Pvt Ltd", "location": "Pune", "start": "Jul 2021", "end": "Feb 2023", "sy": 2021, "bullets": ["Analyzed 2 million monthly transactions to find drop-off points in checkout", "Designed KPI reporting in Power BI for the payments team"] },
+      { "title": "Business Analyst Intern", "company": "Saffron Systems", "location": "Hyderabad", "start": "Jan 2021", "end": "Jun 2021", "sy": 2021, "bullets": ["Cleaned survey data in Excel and presented findings to the sales head"] }
+    ],
+    "education": [ { "degree": "B.Tech in Computer Science", "school": "National Institute of Technology, Surathkal", "year": 2021, "level": 3, "grade": "CGPA 8.4/10" } ],
+    "skills": ["SQL", "Python", "Tableau", "Power BI", "Excel", "Pandas", "Statistics", "A/B Testing", "Looker Studio", "Data Visualization"],
+    "certs": ["Google Data Analytics Certificate"],
+    "languages": ["English", "Hindi", "Kannada"]
+  },
+  {
+    "id": "rahul",
+    "name": "Rahul Verma",
+    "headline": "Digital Marketing Manager",
+    "email": "rahul.verma.mkt@example.com",
+    "phone": "+91 99887 76655",
+    "location": "Gurugram, Haryana",
+    "linkedin": "linkedin.com/in/rahulverma-marketing",
+    "summary": "Performance marketer who has managed monthly budgets of 40 lakh across Google Ads and Meta Ads, with a focus on ROAS and clean tracking.",
+    "roles": [
+      { "title": "Digital Marketing Manager", "company": "Monsoon Media", "location": "Gurugram", "start": "Apr 2022", "end": "Present", "sy": 2022, "bullets": ["Grew qualified leads by 85% in 9 months with Google Ads and Meta Ads", "Rebuilt GA4 and Google Tag Manager tracking, fixing 30% missing conversions", "Led a team of 4 specialists and 2 agencies"] },
+      { "title": "Performance Marketing Executive", "company": "Zephyr Travel", "location": "Delhi", "start": "Aug 2019", "end": "Mar 2022", "sy": 2019, "bullets": ["Managed search campaigns with a monthly spend of 15 lakh at 4.2x ROAS", "Launched remarketing that cut cost per booking by 22%"] }
+    ],
+    "education": [ { "degree": "MBA in Marketing", "school": "Symbiosis Institute of Business Management, Pune", "year": 2019, "level": 4 }, { "degree": "B.Com", "school": "University of Delhi", "year": 2017, "level": 3 } ],
+    "skills": ["Google Ads", "Meta Ads", "Google Analytics", "Google Tag Manager", "SEO", "Looker Studio", "Conversion Rate Optimization", "Email Marketing", "Excel"],
+    "certs": ["Google Ads Search Certification"],
+    "languages": ["English", "Hindi"]
+  },
+  {
+    "id": "emily",
+    "name": "Emily Carter",
+    "headline": "Senior Software Engineer",
+    "email": "emily.carter.dev@example.com",
+    "phone": "(512) 555-0142",
+    "location": "Austin, TX",
+    "linkedin": "linkedin.com/in/emilycarter-eng",
+    "summary": "Backend engineer with 8 years of experience building payment and data platforms in Java and Go on AWS.",
+    "roles": [
+      { "title": "Senior Software Engineer", "company": "Cobalt Cloud Inc", "location": "Austin, TX", "start": "Jan 2021", "end": "Present", "sy": 2021, "bullets": ["Led the redesign of the billing service, handling 40 million events a day", "Reduced p99 latency from 800 ms to 120 ms with caching in Redis", "Mentored 5 engineers and ran the design review program"] },
+      { "title": "Software Engineer", "company": "Harbor Finance", "location": "Dallas, TX", "start": "Jun 2018", "end": "Dec 2020", "sy": 2018, "bullets": ["Built microservices in Java and Spring Boot for loan processing", "Moved 30 services to Kubernetes on AWS with Terraform"] },
+      { "title": "Junior Developer", "company": "Pinecrest Software", "location": "Remote", "start": "Jul 2016", "end": "May 2018", "sy": 2016, "bullets": ["Wrote REST APIs in Node.js and tests in Jest"] }
+    ],
+    "education": [ { "degree": "Bachelor of Science in Computer Science", "school": "University of Texas at Austin", "year": 2016, "level": 3 } ],
+    "skills": ["Java", "Go", "Spring Boot", "Kubernetes", "AWS", "Terraform", "PostgreSQL", "Redis", "Kafka", "Microservices"],
+    "certs": ["AWS Certified Solutions Architect Associate"],
+    "languages": ["English", "Spanish"]
+  },
+  {
+    "id": "aisha",
+    "name": "Aisha Khan",
+    "headline": "Product Designer",
+    "email": "aisha.khan.design@example.com",
+    "phone": "+44 7700 900123",
+    "location": "London, UK",
+    "linkedin": "linkedin.com/in/aishakhan-design",
+    "summary": "Product designer focused on research-led design and design systems for fintech and health products.",
+    "roles": [
+      { "title": "Product Designer", "company": "Lotus Care", "location": "London", "start": "Feb 2022", "end": "Present", "sy": 2022, "bullets": ["Designed the booking flow in Figma, raising completed bookings by 31%", "Ran 18 usability tests with patients and clinicians", "Built the first design system with 60 components"] },
+      { "title": "UX Designer", "company": "Kitebird Bank", "location": "Manchester", "start": "Sep 2019", "end": "Jan 2022", "sy": 2019, "bullets": ["Redesigned onboarding with user research and prototypes, cutting drop-off by 18%"] }
+    ],
+    "education": [ { "degree": "BA (Hons) Graphic Design", "school": "University of the Arts London", "year": 2019, "level": 3 } ],
+    "skills": ["Figma", "User Research", "Prototyping", "Design Systems", "Usability Testing", "Wireframing", "Adobe Illustrator", "Accessibility"],
+    "certs": [],
+    "languages": ["English", "Urdu"]
+  },
+  {
+    "id": "arjun",
+    "name": "Arjun Nair",
+    "headline": "Software Engineering Graduate",
+    "email": "arjun.nair2025@example.com",
+    "phone": "+91 94470 12345",
+    "location": "Kochi, Kerala",
+    "linkedin": "linkedin.com/in/arjun-nair-dev",
+    "summary": "Recent computer science graduate who enjoys building web apps with React and Node.js.",
+    "roles": [
+      { "title": "Software Engineering Intern", "company": "Brightline Robotics", "location": "Bengaluru", "start": "May 2024", "end": "Jul 2024", "sy": 2024, "bullets": ["Built an internal dashboard in React and TypeScript used by 40 engineers", "Wrote 120 unit tests in Jest, raising coverage to 85%"] }
+    ],
+    "education": [ { "degree": "B.Tech in Computer Science and Engineering", "school": "College of Engineering Trivandrum", "year": 2025, "level": 3, "grade": "CGPA 8.9/10" } ],
+    "skills": ["JavaScript", "TypeScript", "React", "Node.js", "MongoDB", "Python", "Git", "HTML", "CSS"],
+    "certs": [],
+    "languages": ["English", "Malayalam"],
+    "projects": ["Campus Ride Share: a React Native app used by 600 students", "Expense Tracker: Node.js and MongoDB web app with charts"]
+  },
+  {
+    "id": "daniel",
+    "name": "Daniel Kim",
+    "headline": "Financial Analyst",
+    "email": "daniel.kim.fin@example.com",
+    "phone": "+1 416 555 0199",
+    "location": "Toronto, ON",
+    "linkedin": "linkedin.com/in/danielkim-finance",
+    "summary": "Financial analyst with FP&A and modeling experience in retail and banking.",
+    "roles": [
+      { "title": "Senior Financial Analyst", "company": "Atlas Mobility", "location": "Toronto", "start": "May 2022", "end": "Present", "sy": 2022, "bullets": ["Own the 50 million dollar annual budget and monthly forecast", "Built a driver-based financial model in Excel that cut forecast error by 35%"] },
+      { "title": "Financial Analyst", "company": "Kitebird Bank", "location": "Toronto", "start": "Aug 2019", "end": "Apr 2022", "sy": 2019, "bullets": ["Prepared variance analysis for 12 business units", "Automated month-end reporting with Power BI and SQL"] }
+    ],
+    "education": [ { "degree": "Bachelor of Commerce, Finance", "school": "University of Toronto", "year": 2019, "level": 3 } ],
+    "skills": ["Financial Modeling", "FP&A", "Excel", "Power BI", "SQL", "Forecasting", "Budgeting", "Variance Analysis"],
+    "certs": ["CFA Level II Candidate"],
+    "languages": ["English", "Korean"]
+  }
+]

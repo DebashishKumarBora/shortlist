@@ -1,0 +1,567 @@
+# Shortlist job title knowledge. Sections start with [name].
+[abbrev]
+sr=senior
+sr.=senior
+snr=senior
+jr=junior
+jr.=junior
+mgr=manager
+mngr=manager
+eng=engineer
+engr=engineer
+dev=developer
+devs=developers
+swe=software engineer
+sde=software engineer
+sdet=software engineer in test
+qa=quality assurance
+qe=quality engineer
+ml=machine learning
+ai=artificial intelligence
+ui=ui
+ux=ux
+hr=human resources
+hrbp=human resources business partner
+bd=business development
+bdm=business development manager
+bde=business development executive
+sdr=sales development representative
+bdr=business development representative
+ae=account executive
+am=account manager
+csm=customer success manager
+pmm=product marketing manager
+tpm=technical program manager
+vp=vice president
+svp=senior vice president
+evp=executive vice president
+avp=assistant vice president
+cto=chief technology officer
+ceo=chief executive officer
+cfo=chief financial officer
+coo=chief operating officer
+cmo=chief marketing officer
+cpo=chief product officer
+ciso=chief information security officer
+asst=assistant
+assoc=associate
+exec=executive
+admin=administrator
+ops=operations
+mktg=marketing
+acct=accountant
+fe=frontend
+be=backend
+fullstack=full stack
+full-stack=full stack
+front-end=frontend
+back-end=backend
+devops=devops
+sre=site reliability engineer
+dba=database administrator
+ba=business analyst
+mis=mis
+seo=seo
+sem=sem
+ppc=ppc
+[roles]
+engineer
+developer
+programmer
+architect
+analyst
+scientist
+manager
+director
+lead
+head
+specialist
+executive
+associate
+consultant
+designer
+administrator
+coordinator
+officer
+intern
+trainee
+apprentice
+assistant
+representative
+advisor
+adviser
+accountant
+auditor
+recruiter
+writer
+editor
+strategist
+planner
+technician
+operator
+supervisor
+president
+founder
+co-founder
+cofounder
+owner
+partner
+principal
+fellow
+researcher
+teacher
+lecturer
+professor
+tutor
+instructor
+trainer
+nurse
+physician
+doctor
+pharmacist
+therapist
+physiotherapist
+lawyer
+attorney
+counsel
+advocate
+paralegal
+agent
+clerk
+cashier
+buyer
+merchandiser
+controller
+treasurer
+actuary
+economist
+statistician
+investigator
+inspector
+surveyor
+draftsman
+draughtsman
+machinist
+electrician
+mechanic
+driver
+pilot
+evangelist
+freelancer
+contractor
+tester
+marketer
+copywriter
+producer
+journalist
+photographer
+videographer
+animator
+illustrator
+chef
+receptionist
+secretary
+underwriter
+banker
+broker
+salesperson
+generalist
+partner
+steward
+ambassador
+crew
+member
+volunteer
+[seniority]
+intern=intern
+internship=intern
+trainee=intern
+apprentice=intern
+working student=intern
+co-op=intern
+graduate=entry
+grad=entry
+junior=entry
+entry=entry
+entry-level=entry
+entry level=entry
+fresher=entry
+associate=entry
+i=entry
+1=entry
+ii=mid
+2=mid
+mid=mid
+mid-level=mid
+iii=senior
+3=senior
+senior=senior
+iv=lead
+4=lead
+staff=lead
+principal=lead
+lead=lead
+team lead=lead
+tech lead=lead
+distinguished=lead
+head=director
+director=director
+senior director=director
+associate director=director
+vice president=exec
+senior vice president=exec
+assistant vice president=director
+chief=exec
+founder=exec
+co-founder=exec
+president=exec
+[families]
+# family|phrase  (the longest phrase found in a title wins)
+data|data scientist
+data|data science
+data|data analyst
+data|data analytics
+data|data engineer
+data|data engineering
+data|data architect
+data|analytics engineer
+data|analytics
+data|business intelligence
+data|bi developer
+data|bi analyst
+data|machine learning
+data|deep learning
+data|artificial intelligence
+data|ai engineer
+data|ai researcher
+data|applied scientist
+data|research scientist
+data|nlp
+data|computer vision
+data|mlops
+data|statistician
+data|quantitative analyst
+data|quant
+data|data entry
+data|mis
+eng|software engineer
+eng|software engineer in test
+eng|software developer
+eng|software development
+eng|developer
+eng|programmer
+eng|frontend
+eng|backend
+eng|full stack
+eng|web developer
+eng|mobile developer
+eng|mobile engineer
+eng|ios
+eng|android
+eng|flutter
+eng|react
+eng|java
+eng|python
+eng|node
+eng|golang
+eng|devops
+eng|site reliability engineer
+eng|platform engineer
+eng|infrastructure engineer
+eng|cloud engineer
+eng|cloud architect
+eng|solutions architect
+eng|software architect
+eng|systems engineer
+eng|security engineer
+eng|security analyst
+eng|cybersecurity
+eng|information security
+eng|penetration tester
+eng|network engineer
+eng|network administrator
+eng|systems administrator
+eng|system administrator
+eng|database administrator
+eng|it support
+eng|it administrator
+eng|technical support engineer
+eng|support engineer
+eng|quality assurance
+eng|qa engineer
+eng|quality engineer
+eng|test engineer
+eng|automation engineer
+eng|tester
+eng|sdet
+eng|game developer
+eng|blockchain
+eng|embedded software
+eng|firmware
+eng|engineering manager
+eng|technical lead
+eng|tech lead
+eng|chief technology officer
+eng|salesforce developer
+eng|sap consultant
+eng|erp consultant
+eng|it consultant
+eng|technology consultant
+design|designer
+design|product designer
+design|ux
+design|ui
+design|user experience
+design|user interface
+design|ux researcher
+design|graphic designer
+design|visual designer
+design|motion designer
+design|interaction designer
+design|creative director
+design|art director
+design|illustrator
+design|animator
+design|video editor
+design|photographer
+design|videographer
+design|3d artist
+product|product manager
+product|product owner
+product|product management
+product|product lead
+product|head of product
+product|chief product officer
+product|product analyst
+product|business analyst
+product|product operations
+pm|project manager
+pm|project coordinator
+pm|program manager
+pm|programme manager
+pm|technical program manager
+pm|delivery manager
+pm|scrum master
+pm|agile coach
+pm|pmo
+marketing|marketing
+marketing|marketer
+marketing|digital marketing
+marketing|performance marketing
+marketing|growth
+marketing|seo
+marketing|sem
+marketing|ppc
+marketing|paid media
+marketing|paid search
+marketing|paid social
+marketing|social media
+marketing|content
+marketing|content writer
+marketing|copywriter
+marketing|brand
+marketing|communications
+marketing|public relations
+marketing|pr manager
+marketing|campaign
+marketing|email marketing
+marketing|crm manager
+marketing|lifecycle
+marketing|community manager
+marketing|product marketing
+marketing|demand generation
+marketing|events
+marketing|influencer
+marketing|media buyer
+marketing|media planner
+marketing|chief marketing officer
+marketing|ecommerce
+marketing|e-commerce
+sales|sales
+sales|account executive
+sales|account manager
+sales|business development
+sales|sales development representative
+sales|business development representative
+sales|inside sales
+sales|key account
+sales|relationship manager
+sales|territory manager
+sales|channel manager
+sales|partnerships
+sales|pre-sales
+sales|presales
+sales|solutions engineer
+sales|sales engineer
+sales|telesales
+sales|leasing consultant
+sales|real estate agent
+sales|insurance agent
+cs|customer success
+cs|customer support
+cs|customer service
+cs|customer experience
+cs|client services
+cs|support specialist
+cs|support representative
+cs|help desk
+cs|call center
+cs|technical support
+cs|implementation
+cs|onboarding specialist
+finance|finance
+finance|financial analyst
+finance|financial
+finance|accountant
+finance|accounting
+finance|accounts
+finance|auditor
+finance|audit
+finance|tax
+finance|controller
+finance|treasury
+finance|fp&a
+finance|investment
+finance|investment banking
+finance|equity research
+finance|credit analyst
+finance|risk analyst
+finance|underwriter
+finance|actuary
+finance|payroll
+finance|bookkeeper
+finance|chartered accountant
+finance|chief financial officer
+finance|banker
+finance|wealth
+finance|portfolio manager
+finance|compliance analyst
+finance|kyc
+finance|aml
+hr|human resources
+hr|recruiter
+hr|recruitment
+hr|recruiting
+hr|talent acquisition
+hr|talent
+hr|people operations
+hr|people partner
+hr|human resources business partner
+hr|hr generalist
+hr|compensation
+hr|learning and development
+hr|training manager
+hr|payroll specialist
+ops|operations
+ops|operations manager
+ops|supply chain
+ops|logistics
+ops|procurement
+ops|purchasing
+ops|buyer
+ops|inventory
+ops|warehouse
+ops|fulfillment
+ops|planner
+ops|demand planner
+ops|office manager
+ops|administrator
+ops|administrative
+ops|executive assistant
+ops|personal assistant
+ops|receptionist
+ops|facilities
+ops|store manager
+ops|retail
+ops|hospitality
+ops|front desk
+ops|chief operating officer
+ops|quality control
+ops|quality manager
+ops|production manager
+ops|plant manager
+ops|safety
+ops|ehs
+ops|property manager
+ops|community manager property
+legal|legal
+legal|lawyer
+legal|attorney
+legal|counsel
+legal|advocate
+legal|paralegal
+legal|company secretary
+legal|compliance
+legal|contracts manager
+health|nurse
+health|physician
+health|doctor
+health|medical
+health|clinical
+health|pharmacist
+health|pharmacy
+health|therapist
+health|physiotherapist
+health|healthcare
+health|dentist
+health|dental
+health|lab technician
+health|laboratory
+health|radiologist
+health|medical coder
+health|medical representative
+edu|teacher
+edu|lecturer
+edu|professor
+edu|tutor
+edu|instructor
+edu|teaching
+edu|curriculum
+edu|instructional designer
+edu|academic
+edu|education
+edu|principal teacher
+edu|counselor
+hw|mechanical engineer
+hw|civil engineer
+hw|electrical engineer
+hw|electronics engineer
+hw|chemical engineer
+hw|hardware engineer
+hw|embedded engineer
+hw|vlsi
+hw|design engineer
+hw|structural engineer
+hw|site engineer
+hw|manufacturing engineer
+hw|process engineer
+hw|production engineer
+hw|maintenance engineer
+hw|instrumentation engineer
+hw|automotive engineer
+hw|aerospace engineer
+hw|robotics engineer
+hw|field engineer
+hw|service engineer
+hw|project engineer
+hw|quality engineer manufacturing
+hw|cad
+hw|draftsman
+hw|technician
+research|researcher
+research|research associate
+research|research assistant
+research|postdoctoral
+research|postdoc
+research|phd
+consult|consultant
+consult|management consultant
+consult|strategy consultant
+consult|strategy
+consult|business consultant
+consult|advisory
+exec|chief executive officer
+exec|founder
+exec|co-founder
+exec|general manager
+exec|managing director

@@ -1,0 +1,59 @@
+# Put Shortlist live, step by step
+
+Everything runs on GitHub, for free. You do not need to install anything on your computer.
+
+## 1. Make the repository
+
+1. On github.com, signed in to your personal account, click **New repository**.
+2. Name it **shortlist**, choose **Public**, and leave every box unticked. Click **Create repository**.
+
+It has to be public so that GitHub Actions minutes are free and unlimited.
+
+## 2. Upload the files
+
+1. Unzip **shortlist-phase1.zip** on your computer.
+2. Open the unzipped **shortlist** folder, so you can see folders like app, src and .github inside it.
+3. On the new repository page, click **uploading an existing file**.
+4. Select everything inside the folder with Ctrl+A, drag it onto the page, and wait for the list to finish.
+5. Click **Commit changes**.
+6. Check that the repository shows these folders: **.github**, app, config, data, docs, scripts, src, test.
+
+If **.github** is missing (some browsers skip folders that start with a dot), add the three workflow files by hand:
+
+1. Click **Add file**, then **Create new file**.
+2. Type the name **.github/workflows/radar.yml**, paste in the contents of that file from the zip, and click **Commit changes**.
+3. Do the same for **.github/workflows/ci.yml** and **.github/workflows/add-company.yml**.
+
+## 3. Turn on Pages and permissions
+
+1. In the repository, go to **Settings**, then **Pages**. Under **Source**, choose **GitHub Actions**.
+2. Go to **Settings**, then **Actions**, then **General**. Under **Workflow permissions**, choose **Read and write permissions** and click **Save**. The "Track it every hour" button needs this.
+
+## 4. Run the first crawl
+
+Your upload in step 2 may have started a run already. If it shows a red cross, that is expected: Pages was not switched on yet. Just run it again as below.
+
+1. Open the **Actions** tab. If GitHub asks, click **I understand my workflows, go ahead and enable them**.
+2. Click **Job Radar** on the left, then **Run workflow**, then the green **Run workflow** button.
+3. The first crawl visits all 4,050 company boards and takes about 15 to 30 minutes.
+4. When it shows a green tick, open: **https://debashishkumarbora.github.io/shortlist/**
+
+From then on it runs by itself at 17 minutes past every hour.
+
+## 5. Install it on your iPhone
+
+1. Open the link in Safari.
+2. Tap **Share**, then **Add to Home Screen**.
+
+## Good to know
+
+- **Your data:** your CV, saved searches and saved jobs stay in each browser. Nothing is uploaded.
+- **Auto-pause:** GitHub pauses scheduled workflows in a repository that has had no changes for 60 days. Adding a company through the Sources screen counts as a change. If the radar ever pauses, open Actions and click **Enable workflow**.
+- **Try it on your computer first (optional):**
+  1. On your personal laptop, click **Code**, then **Download ZIP**, and unzip it.
+  2. In that folder, run:
+     ```
+     npm install
+     npm run dev
+     ```
+  3. Open http://localhost:4173.

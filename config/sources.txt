@@ -1,0 +1,8 @@
+# Add any company here, one careers link per line. Shortlist works out the job board by itself.
+# Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Workable and Recruitee links work best.
+# Any other careers page works too if its jobs carry Google job tags.
+# Examples:
+# https://job-boards.greenhouse.io/examplecompany
+# https://jobs.lever.co/examplecompany
+# https://examplecompany.wd5.myworkdayjobs.com/en-US/External
+# https://www.example.com/careers

@@ -1,0 +1,42 @@
+{
+  "userAgent": "ShortlistBot/0.1 (job search dashboard; +https://github.com/debashishkumarbora/shortlist)",
+  "timeBudgetMinutes": 28,
+  "windowDays": 45,
+  "oldAfterDays": 30,
+  "maxJobs": 120000,
+  "concurrency": 16,
+  "perHost": 4,
+  "timeoutMs": 20000,
+  "retries": 2,
+  "everyHours": {
+    "greenhouse": 1,
+    "lever": 1,
+    "ashby": 1,
+    "smartrecruiters": 2,
+    "workable": 2,
+    "recruitee": 2,
+    "workday": 6,
+    "site": 6,
+    "remotive": 6,
+    "arbeitnow": 3
+  },
+  "maxPages": {
+    "smartrecruiters": 5,
+    "workday": 8,
+    "site": 4,
+    "arbeitnow": 3
+  },
+  "maxDetailsPerRun": {
+    "smartrecruiters": 600,
+    "workday": 900
+  },
+  "staleHours": {
+    "workday": 96,
+    "site": 72,
+    "remotive": 72,
+    "arbeitnow": 72
+  },
+  "jobBoards": ["remotive", "arbeitnow"],
+  "detailBuckets": 0,
+  "latest": 1500
+}
