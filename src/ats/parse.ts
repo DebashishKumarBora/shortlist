@@ -135,12 +135,13 @@ function looksLikeName(t: string): boolean {
   if (sectionOf(s)) return false;
   const ti = titleInfo(s);
   if (ti.role && words.length <= 3 && kb().roles.has(words[words.length - 1].toLowerCase())) return false;
-  return words.every((w) => /^[A-Z][a-zA-Z'.-]*$/.test(w) || /^[A-Z]+$/.test(w) || /^[a-z]{1,3}$/.test(w));
+  // Letters from any alphabet: José, Søren, Zoë, Ólafur and O'Brien are names too.
+  return words.every((w) => /^\p{Lu}[\p{L}\p{M}'’.-]*$/u.test(w) || /^\p{Lu}+$/u.test(w) || /^\p{Ll}{1,3}$/u.test(w));
 }
 
 function splitSegments(text: string): string[] {
   return plainDashes(text)
-    .split(/\s{3,}|\t|\s[|•·]\s|\s\|\s?|\s-\s|\s@\s|\bat\b(?=\s+[A-Z])|,\s(?=[A-Z][a-z])|\s{2}(?=[A-Z(])/)
+    .split(/\s{3,}|\t|\s[|•·]\s|\s\|\s?|\s-\s|\s@\s|\bat\b(?=\s+[A-Z])|,\s(?=[A-Z][a-z])|,\s(?=[A-Z]{2,}[\s,]|[A-Z]{2,}$)|\s{2}(?=[A-Z(])/)
     .map((s) => s.replace(/^[\s,|:()-]+|[\s,|:()-]+$/g, '').trim())
     .filter((s) => s.length > 1);
 }
@@ -298,7 +299,21 @@ function parseRoles(lines: string[], offset: number, meta: (Line | undefined)[] 
       cur.bullets.push(stripBullet(t));
     }
   }
+  // A sentence that landed among a role's header lines ("Cleaned survey data in Excel and presented findings") is a bullet.
+  const sentenceLike = (t: string) => {
+    const words = t.split(/\s+/);
+    if (words.length < 6 || findRanges(t).length || /\s[|•·]\s/.test(t)) return false;
+    const lower = words.filter((w) => /^[a-z]/.test(w)).length;
+    return lower / words.length >= 0.5;
+  };
   for (const g of groups) {
+    if (g.headers.length > 1) {
+      const moved = g.headers.slice(1).filter(sentenceLike);
+      if (moved.length) {
+        g.headers = g.headers.filter((h, k) => k === 0 || !moved.includes(h));
+        g.bullets = [...moved.map(stripBullet), ...g.bullets];
+      }
+    }
     const role: Role = { bullets: g.bullets, line: g.line };
     fillRole(role, g.headers);
     if (!role.start && g.bullets.length) {
@@ -311,7 +326,7 @@ function parseRoles(lines: string[], offset: number, meta: (Line | undefined)[] 
   return roles;
 }
 
-const DEGREE_WORDS = /\b(bachelor|master|b\.?\s?tech|m\.?\s?tech|b\.?e\.?|m\.?e\.?|b\.?sc|m\.?sc|b\.?com|m\.?com|bba|mba|bca|mca|ph\.?d|doctorate|diploma|b\.?a\.?|m\.?a\.?|b\.?s\.?|m\.?s\.?|associate|pgdm|hsc|ssc|class (x|xii|10|12)|10th|12th|higher secondary|secondary|high school|matriculation|intermediate|a-levels|gcse|cbse|icse|bachelors|masters|graduation|post graduation|llb|llm|mbbs|md|pharm|b\.?pharm|b\.?arch)\b/i;
+const DEGREE_WORDS = /\b(bachelor|master|b\.?\s?tech|m\.?\s?tech|b\.?e\.?|m\.?e\.?|b\.?sc|m\.?sc|b\.?com|m\.?com|bba|mba|bca|mca|ph\.?d|doctorate|diploma|b\.?a\.?|m\.?a\.?|b\.?s\.?|m\.?s\.?|associate|pgdm|hsc|ssc|class (x|xii|10|12)|10th|12th|higher secondary|secondary|high school|matriculation|intermediate|a-levels|gcse|cbse|icse|bachelors|masters|graduation|post graduation|llb|llm|mbbs|md|pharm|b\.?pharm|m\.?pharm|b\.?arch|m\.?arch|b\.?\s?des|m\.?\s?des|bfa|mfa|b\.?\s?ed|m\.?\s?ed|bhm|bds|mds|b\.?\s?voc|gnm|anm|d\.?\s?pharm|pgdm|pgdbm)\b/i;
 const SCHOOL_WORDS = /\b(university|universiteit|universidad|institute|college|school|academy|iit|nit|iiit|iim|bits|polytechnic|vidyalaya|faculty)\b/i;
 
 function parseEducation(lines: string[]): Education[] {

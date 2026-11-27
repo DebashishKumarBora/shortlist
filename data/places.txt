@@ -119,6 +119,17 @@ HN|Honduras;latam
 NI|Nicaragua;latam
 JM|Jamaica;latam
 PR|Puerto Rico;us
+RU|Russia|Russian Federation;eu
+IR|Iran;mea
+SY|Syria;mea
+CU|Cuba;latam
+KP|North Korea|DPRK;apac
+SC|Seychelles;mea
+AF|Afghanistan;apac
+SD|Sudan;mea
+LY|Libya;mea
+YE|Yemen;mea
+TT|Trinidad and Tobago;latam
 [states]
 AL|Alabama;US
 AK|Alaska;US

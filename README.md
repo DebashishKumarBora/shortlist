@@ -1,8 +1,8 @@
 # Shortlist
 
-**Phase 1 of an AI job agent: a Job Radar that searches thousands of company career sites every hour, and an ATS check that reads your CV the way applicant tracking systems do.**
+**An AI job agent, built in phases. Phase 2 is live: a Job Radar that shows the jobs you can actually apply to, an ATS check that reads your CV the way applicant tracking systems do, and a CV studio that tailors a truthful CV and cover letter for each job.**
 
-Free to run: the crawler runs on GitHub Actions and the dashboard is hosted on GitHub Pages. Your CV never leaves your browser.
+Free to run: the crawler runs on GitHub Actions and the dashboard is hosted on GitHub Pages. Your CV, your facts and your tailored CVs never leave your browser.
 
 Live dashboard: https://debashishkumarbora.github.io/shortlist/
 
@@ -11,55 +11,69 @@ Live dashboard: https://debashishkumarbora.github.io/shortlist/
 ## What it does
 
 ### Job Radar
-- Crawls **4,050 company career boards** every one to six hours, reading the official open job feeds that companies publish for their own career pages:
+- Crawls **4,696 company career boards** every one to six hours, reading the official open job feeds that companies publish for their own career pages:
   - Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee and Workday.
   - Any other company website that tags its jobs for Google (schema.org JobPosting).
-  - Free job boards: Remotive and Arbeitnow, credited with a link back to each original.
-- Adds any company with one pasted link. It works out the job board by itself.
-- Finds new boards on its own when a careers page embeds or links one.
-- Cleans every job:
-  - city, country and remote scope;
-  - salary turned into a yearly amount (handles ₹ LPA, $/hr, £k and €.000 formats);
-  - seniority and job field;
-  - required versus nice-to-have skills (773 skills with aliases);
-  - years of experience, degree and visa sponsorship.
+- **India first:** 646 boards with verified India hiring, and an India pass on Workday and SmartRecruiters that reads each site's own country filter, so India jobs are read in full rather than only the newest few pages.
+- **Remote job boards that say where they hire:** Himalayas, RemoteJobs.org, Remotive, Working Nomads, Jobicy, Remote OK, 4 Day Week and Arbeitnow, each credited with a link back.
+- Adds any company with one pasted link, works out the job board by itself, and finds new boards when a careers page embeds or links one.
+- Learns a company's real name once when the board list only had a short code.
+- Cleans every job: city, country and work mode; salary as a yearly amount (₹ LPA, $/hr, £k, €.000); seniority and job field; required versus nice-to-have skills (1,004 skills with aliases, distinct tools kept apart); years, degree and visa sponsorship.
 - Merges the same job posted on several sites, flags **reposted** jobs, and marks postings **older than 30 days**.
-- Downloads only what changed: the second hourly run fetches nothing new from unchanged boards.
+
+### Jobs you can apply to
+- Tell Shortlist where you can work, for example India. Home and Jobs then count and show only:
+  - jobs located there, and
+  - remote jobs that hire there: worldwide, a region that includes it (APAC, South Asia), or the country itself.
+- **Where a remote job hires** is read from its location first ("Remote - US", "Remote (EMEA)", "Worldwide (excl. India)"), then from its description: work authorization ("must be authorized to work in the United States"), residency ("must be based in Canada"), welcome lines ("we hire globally", "open to candidates in India"), time zones (UTC windows, PST, CET, IST, "US time zones") and indirect clues such as US-only benefits or pay in rupees.
+- **Refusals and limits dressed as freedom** count too: "we cannot hire in India", "India-based applicants are not eligible", "not open to candidates outside the EU", "anywhere in the United States", "we hire globally, but this role is only open to candidates in the US". A job that rules out your country is never shown as one you can apply to.
+- **Time zones are hours, not places:** "Remote - US time zones" means you can apply from anywhere that can work those hours. A job that only asks for your own working hours ("APAC time zone" for India) counts as one you can apply to.
+- Every remote job says why: "Remote, open worldwide", "Remote, not open to India", "US only", "Likely US only", "Remote, works in your time zone", "Remote, location not stated". The job detail quotes the words it found.
+- Remote jobs that do not say where they hire are kept apart: one tap shows them, clearly marked to check first.
 
 ### Filters and saved searches
-- Include or exclude anything:
-  - region, country and city, plus work mode;
-  - job field, title words and skills;
-  - level and job type, plus the most years a job may ask for;
-  - minimum pay with currency;
-  - posted within a time window;
-  - companies to include or exclude;
-  - visa sponsorship, and whether to hide reposts or old postings.
+- Include or exclude region, country, city, work mode, job field, title words, skills, level, job type, years asked, minimum pay, posting date, companies, visa sponsorship, reposts and old postings.
 - **Site switches** turn any site on or off. In Phase 3 the same switches decide where applications go.
 - Saved searches show how many new jobs appeared since you last looked.
 
 ### ATS check
-- Reads PDF, Word (.docx) and text CVs **three ways**:
-  - **Strict parser:** raw text order; skips headers, footers and text boxes.
-  - **Standard parser:** reads the page row by row across its full width.
-  - **Smart parser:** understands columns and layout.
-- **ATS readability** is scored on the reading that lost the most. A high score here holds up in any ATS.
-- **What ATS sees:** contact details, roles with dates and total years, education, skills, and which section names are standard.
-- **Fixes**, ranked by severity and caught automatically:
-  - layout loss;
-  - scanned CVs and broken fonts;
-  - hidden links and icon characters;
-  - creative headings;
-  - weak bullets and missing numbers;
-  - personal details that ATS does not need.
-- **Job match** against any job in the index or any pasted description:
-  - required skills, credited higher when backed by experience;
-  - title, years, degree and job keywords;
-  - a recruiter search test showing the phrases a recruiter would search for;
-  - knockouts such as certificates the job requires;
-  - what to change for this job.
+- Reads PDF, Word (.docx) and text CVs **three ways**: a strict parser (raw text order, skips headers, footers and text boxes), a standard parser (row by row) and a smart parser (understands columns).
+- **ATS readability** is scored on the reading that lost the most.
+- Shows what ATS sees, ranks fixes by severity, and matches your CV to any job: required skills credited higher when used inside a role, title, years, degree, keywords, a recruiter search test and knockouts.
 
-**Accuracy, honestly:** the code of Workday, Taleo or Greenhouse is private, so nobody can copy it. This check follows the public rules they all share. On the test set in test/cvs (14 CVs in 9 layouts), the smart reading gets **185 of 185 fields** right. The stricter readings lose exactly the fields that real strict parsers lose in two-column, text-box and header layouts. That test set was written for this project; measuring on real CVs is the next step.
+### CV studio (new in Phase 2)
+- **Your facts:** your CV becomes a list of facts (roles, bullet points, skills, education, certificates) that you check once and can edit. Lines you add are marked as yours.
+- **A tailored CV for each job**, built only from those facts:
+  - a headline with the job's title only when it is true for you: levels and skills you do not hold are left out ("Senior Marketing Analyst" becomes "Marketing Analyst"), and a title that needs one you lack is not used;
+  - your most relevant points first in each role, scored on the job's required skills, its own words and measurable results;
+  - your tools under the names the job uses ("AdWords" becomes "Google Ads"), never an ordinary word swapped;
+  - weak openers fixed ("Responsible for managing" becomes "Managed"), past roles in the past tense;
+  - a headline and summary for the job, and the skills it asks for first;
+  - one page under seven years of experience, two pages after, trimming the least related points first and never the only proof of a required skill.
+- **Truth check:** every number, skill, certificate, degree, school, employer, title and claim of leading people in the CV, the cover letter, the recruiter email, your own edits and any AI wording must trace to your facts. Anything else is blocked before download.
+  - Numbers keep their meaning: 40% is not 40 campaigns, ₹15 lakh is ₹15,00,000 or ₹1.5 million but never ₹15 crore, numbers written as words count, and a number must come from a line about the same thing.
+  - The details stay true too: a monthly budget is not a weekly one, a cut is not a rise, raising coverage to 75% is not raising it by 75%, and 220 associates hired are not 220 engineers.
+  - A number stays with the work it came from: results from two jobs are never merged into one line, and a result from one employer is never moved to another.
+  - Rounding down is fine: "1,000+ leads" may stand for 1,200. "About" stays within a tenth.
+  - Years come only from your role dates or what you state yourself. Years of a skill count only the roles that show it: "Kubernetes (4 years)" or "5 years of ICU experience" needs roles that add up to it.
+  - Skills match by identity: Java is not JavaScript, Looker is not Looker Studio, ACLS is not BLS, an EHR is not Epic. An employer's name is never a skill, even an employer called Salesforce.
+  - Titles and levels stay yours, however they are written ("I am a senior analyst" too): Senior, Lead or Head appears only if one of your titles has it, the title at an employer is the one you held there, and an internship never becomes a plain job title.
+  - Employers, schools, certificates and awards trace to your facts however they are phrased ("During my two years at", "Former Swiggy analyst", "NID Ahmedabad" for National Institute of Design), and so do the years you joined or graduated.
+  - Leading people is checked at the employer where you claim it.
+  - The job's title and the employer's name may appear where they name the job or the employer ("the Data Analyst role at Acme", "Acme's mission", "Dear Acme team,"), never as proof of anything you did.
+- **Visible diff:** what moved, what was reworded (word by word), what was left out and why. Tap any line to see why it is there, edit it, leave it out or put a point back.
+- **Gaps:** skills the job asks for that your facts do not show. The studio never adds them; one tap adds one to your facts if it is true, with a line about where you used it.
+- **Cover letter** in three tones, and a short note to the recruiter, written from your facts and the job's own words.
+- **Files proven to read cleanly:** single-column PDF (standard fonts, real text, A4 or US Letter, modern or classic) and Word (.docx) with real bullets and contact details in the body. Each file is read back by the strict, standard and smart readers before you get it, and the studio shows the result.
+- **Saved CVs:** one per job, with status (draft, ready, applied) and match before and after. Tailor every saved job in one go.
+- **Optional AI polish** on Chrome for desktop, using the AI built into the browser: free, on your device, no key. Its suggestions go through the same truth check.
+
+**Accuracy, honestly:**
+- The code of Workday, Taleo or Greenhouse is private, so nobody can copy it. The ATS check follows the public rules they all share. On the test set in test/cvs (14 CVs in 9 layouts), the smart reading gets **185 of 185 fields** right.
+- The studio evaluation tailors each of those CVs for 40 jobs: **560 tailored CVs, 27,803 claims checked, no claim outside the facts, no match lower than the original CV, and every PDF and Word file read back at 100** by all three readers.
+- It also restates every fact in those CVs: **207 true lines all pass**, and **99 untrue ones all fail** (a result moved to another employer, a title moved, a number made bigger).
+- Two independent reviews then tried to break both checks. Their 528 cases, plus 209 of our own, are now permanent tests: **312 phrasings of who a remote job hires, and 425 true and untrue lines for the truth check**, across seven CVs in marketing, engineering, data, HR, sales, design and nursing.
+- The test sets were written for this project. Measuring on real CVs and real postings is the next step.
 
 ---
 
@@ -67,21 +81,15 @@ Live dashboard: https://debashishkumarbora.github.io/shortlist/
 
 ```
 GitHub Actions, every hour
-  restore memory (cache)  ->  crawl due boards politely  ->  clean, merge, flag  ->  write static index
-                                                                              |
-GitHub Pages  <-  dashboard + data/ (shards by region and field, details in small files)
-                                                                              |
-Your browser: filters run locally, CV is read locally with pdf.js, nothing is uploaded
+  restore memory (cache)  ->  crawl due boards politely  ->  clean, merge, flag, read where remote jobs hire  ->  write static index
+                                                                                                                        |
+GitHub Pages  <-  dashboard + data/ (shards by region and field, "can apply" counts per country, details in small files)
+                                                                                                                        |
+Your browser: filters run locally, your CV is read with pdf.js, the CV studio builds and checks files locally, nothing is uploaded
 ```
 
-- **Polite crawling:**
-  - an honest user agent;
-  - a few requests at a time per site;
-  - retries with back-off;
-  - robots.txt for plain websites;
-  - only official public job feeds for the big job systems.
+- **Polite crawling:** an honest user agent, a few requests at a time per site, retries with back-off, robots.txt for plain websites, and only official public job feeds.
 - **Not scraped:** LinkedIn, Indeed and Naukri. They come in Phase 3, through your own browser.
-- **Small downloads:** the index is split into small files by region and job field, so the dashboard loads only what a search needs.
 
 ## Run it yourself
 
@@ -96,39 +104,34 @@ Then open http://localhost:4173 for sample data from made-up companies.
 
 | Command | What it does |
 |---|---|
-| npm test | Core engine, crawler and ATS accuracy tests |
-| npm run e2e | Browser test of every screen, 360 to 1440 pixels wide, light and dark |
-| npm run radar | A real crawl into dist/site/data (needs internet) |
+| npm test | Core engine, crawler, remote reach, ATS and CV studio tests |
+| npm run e2e | Browser test of every screen and flow, 360 to 1440 pixels wide, light and dark |
 | npm run eval | ATS field-by-field accuracy on the test CVs |
+| npm run eval:studio | CV studio: 560 tailored CVs, truth, letters, match and file round trips |
+| npm run radar | A real crawl into dist/site/data (needs internet) |
 | npm run test:cvs | Rebuilds the test CVs (needs Playwright with Chromium) |
 
 ## Settings
 
-- **config/radar.json** controls the crawl:
-  - how often each source is visited;
-  - pages per run and details per run;
-  - the posting window (45 days);
-  - the time budget.
+- **config/radar.json** controls the crawl: how often each source is visited, pages and details per run, the posting window (45 days), the time budget, and **focus**, the countries read in full first (India).
 - **config/sources.txt** lists your own companies, one careers link per line. The Sources screen's "Track it every hour" button adds to it through a GitHub issue that only the owner can send.
 - **data/skills.txt, data/titles.txt and data/places.txt** are the plain-text knowledge files. Edit them to teach Shortlist new skills, titles or cities.
 
 ## Roadmap
 
 1. **Phase 1, done:** Job Radar, filters and saved searches, ATS check.
-2. **Phase 2:** CV studio. It writes a tailored CV and cover letter for each job, only from facts you confirm, with a truth check and a visible diff.
-3. **Phase 3:** apply with approval.
-   - A browser extension fills applications.
-   - You approve batches on your phone with a passkey, and each application keeps a screenshot as proof.
-   - LinkedIn, Indeed and Naukri jobs come in here, from your own browser.
+2. **Phase 2, done:** jobs you can apply to, India-first sources, and the CV studio with truth check, diff, cover letters and verified files.
+3. **Phase 3:** apply with approval. A browser extension fills applications; you approve batches on your phone with a passkey; each application keeps a screenshot as proof. LinkedIn, Indeed and Naukri jobs come in here, from your own browser.
 4. **Phase 4:** recruiter outreach. A few personal emails from your own Gmail, each approved, with a shared do-not-contact list.
 5. **Phase 5:** interview prep and insights showing what actually wins interviews.
 
 ## Credits
 
-- [pdf.js](https://mozilla.github.io/pdf.js/) by Mozilla (Apache-2.0).
-- [fflate](https://github.com/101arrowz/fflate) (MIT).
+- [pdf.js](https://mozilla.github.io/pdf.js/) by Mozilla (Apache-2.0) and [fflate](https://github.com/101arrowz/fflate) (MIT).
+- Character widths of the standard PDF fonts from Adobe's AFM metrics, as shipped with pdfkit.
 - Plus Jakarta Sans font (SIL Open Font License).
-- The seed list of company boards comes from public job links in the SimplifyJobs New-Grad-Positions and Summer2026-Internships lists on GitHub.
+- Company boards from public job links in the SimplifyJobs New-Grad-Positions and Summer2026-Internships lists, and India boards from public postings in Riley-Dorrington/job-board-data, all on GitHub.
+- Remote listings from Himalayas, RemoteJobs.org, Remotive, Working Nomads, Jobicy, Remote OK, 4 Day Week and Arbeitnow, each credited with a link to the original.
 - Job listings belong to the companies and boards that publish them. Shortlist links back to every original.
 
 Made by [Debashish Kumar Bora](https://debashishkumarbora.github.io/). MIT License.

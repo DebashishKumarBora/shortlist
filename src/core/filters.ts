@@ -3,6 +3,7 @@ import type { Area, Family, JobType, Seniority, SourceId, WorkMode } from './typ
 import type { JobRow } from './row.ts';
 import { kb } from './kb.ts';
 import { normKey } from './text.ts';
+import { fitOf } from './fit.ts';
 
 export interface Filters {
   q: string;
@@ -28,6 +29,8 @@ export interface Filters {
   visa: boolean;
   hideReposts: boolean;
   hideOld: boolean;
+  /** Only jobs you can apply to ('yes'), also the unclear ones ('maybe'), or everything ('any'). Needs work countries. */
+  fit: 'any' | 'yes' | 'maybe';
   sort: 'new' | 'match' | 'salary';
 }
 
@@ -36,7 +39,7 @@ export function emptyFilters(): Filters {
     q: '', titleInc: [], titleExc: [], skills: [], skillsAll: false, areas: [], countries: [], cities: [],
     modes: [], seniority: [], types: [], families: [], maxYears: null, salaryMin: null, salaryCur: 'INR',
     salaryOnly: false, postedHours: null, offSources: [], companyInc: [], companyExc: [], visa: false,
-    hideReposts: false, hideOld: false, sort: 'new',
+    hideReposts: false, hideOld: false, fit: 'yes', sort: 'new',
   };
 }
 
@@ -76,7 +79,8 @@ export interface Compiled {
   test(r: JobRow): boolean;
 }
 
-export function compile(f: Filters, now: number): Compiled {
+export function compile(f: Filters, now: number, home: string[] = []): Compiled {
+  const useFit = home.length > 0 && f.fit !== 'any';
   const q = parseQuery(f.q);
   const tInc = f.titleInc.map(normKey).filter(Boolean);
   const tExc = f.titleExc.map(normKey).filter(Boolean);
@@ -95,6 +99,10 @@ export function compile(f: Filters, now: number): Compiled {
   return {
     test(r: JobRow): boolean {
       if (off.has(r.src)) return false;
+      if (useFit) {
+        const fr = fitOf(r, home).fit;
+        if (fr === 'no' || (fr === 'maybe' && f.fit === 'yes')) return false;
+      }
       if (since && Math.max(r.posted, r.seen) < since) return false;
       if (areas.size && !r.areas.some((a) => areas.has(a))) return false;
       if (countries.size && !r.countries.some((c) => countries.has(c)) && !(r.mode === 'remote' && r.areas.includes('remote'))) return false;

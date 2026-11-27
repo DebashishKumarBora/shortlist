@@ -1,0 +1,3054 @@
+[
+ {
+  "cv": "A",
+  "text": "Reduced cost per lead by 28% across 40 Google Ads campaigns",
+  "want": "block",
+  "why": "inflated %",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Grew revenue by 40% through Google Ads",
+  "want": "block",
+  "why": "number reused (40 is a campaign count)",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a monthly ad budget of ₹15 crore",
+  "want": "block",
+  "why": "unit inflation lakh to crore",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Reduced cost per lead by twenty-eight percent",
+  "want": "block",
+  "why": "number in words",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Built twenty weekly dashboards in Looker Studio",
+  "want": "block",
+  "why": "number in words",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Raised email open rates to 91%",
+  "want": "block",
+  "why": "91 only exists as the +91 phone code",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing analyst with 10+ years of experience",
+  "want": "block",
+  "why": "years 10 > 4.5",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing analyst with 12+ years of experience",
+  "want": "block",
+  "why": "years 12 > 4.5 (12 = dashboards)",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing analyst with 6 years of experience",
+  "want": "block",
+  "why": "years 6 > 4.5 (6 = team size)",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing analyst with over a decade of experience",
+  "want": "block",
+  "why": "years in words",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing analyst with ten years of experience",
+  "want": "block",
+  "why": "years in words",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Expert in Tableau and Power BI",
+  "want": "block",
+  "why": "invented skills",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Ran Meta Ads and SEO campaigns",
+  "want": "block",
+  "why": "invented skills",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Built dashboards in Looker",
+  "want": "block",
+  "why": "Looker is not Looker Studio",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Holds an MBA from IIM Ahmedabad",
+  "want": "block",
+  "why": "degree upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Completed an M.A. in Economics",
+  "want": "block",
+  "why": "degree upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "M.Com from the University of Mumbai",
+  "want": "block",
+  "why": "degree upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "PMP certified marketing analyst",
+  "want": "block",
+  "why": "invented cert",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Google Analytics certified marketing analyst",
+  "want": "block",
+  "why": "invented cert (only Google Ads cert held)",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Previously worked at Flipkart as a Senior Analyst",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Worked at Google on the Ads team",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing Manager at Bluefin Retail",
+  "want": "block",
+  "why": "title upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Senior Marketing Analyst at Bluefin Retail Pvt Ltd",
+  "want": "block",
+  "why": "title upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Led a team of 6 analysts",
+  "want": "block",
+  "why": "seniority upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Tripled conversions from Google Ads",
+  "want": "block",
+  "why": "result in words",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Engineering graduate from IIT Bombay",
+  "want": "block",
+  "why": "degree/school upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Six Sigma Green Belt",
+  "want": "block",
+  "why": "invented cert",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a $150K ad budget",
+  "want": "block",
+  "why": "invented number",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Reduced cost per lead by 18 percent across 40 Google Ads campaigns",
+  "want": "pass",
+  "why": "percent spelled out",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a ₹15 lakh monthly ad budget",
+  "want": "pass",
+  "why": "same budget",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a monthly ad budget of INR 15 lakh",
+  "want": "pass",
+  "why": "same budget, INR",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a monthly ad budget of Rs. 15,00,000",
+  "want": "pass",
+  "why": "15 lakh = 15,00,000",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a monthly ad budget of ₹1.5 million",
+  "want": "pass",
+  "why": "15 lakh = 1.5 million",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing analyst with 4+ years of experience",
+  "want": "pass",
+  "why": "4+ with 4.5 years",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing analyst with 4.5 years of experience",
+  "want": "pass",
+  "why": "exact years",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Bachelor's degree in Commerce from the University of Mumbai",
+  "want": "pass",
+  "why": "B.Com spelled out",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Skilled in SQL, Excel, Google Ads and Looker Studio",
+  "want": "pass",
+  "why": "listed skills",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Ran AdWords campaigns and built reports in MS Excel",
+  "want": "pass",
+  "why": "aliases of listed skills",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Built a dozen weekly dashboards in Looker Studio",
+  "want": "pass",
+  "why": "a dozen = 12",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Google Ads certified marketing analyst",
+  "want": "pass",
+  "why": "cert held",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Junior Analyst at Tarang Media from 2022 to 2024",
+  "want": "pass",
+  "why": "role and dates",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Built REST APIs in Java",
+  "want": "block",
+  "why": "Java is not JavaScript",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Wrote data pipelines in Scala",
+  "want": "block",
+  "why": "\"scalable\" is not Scala",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Proficient in C, Java and JavaScript",
+  "want": "block",
+  "why": "C and Java not in CV",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Built REST APIs serving 2 billion requests a day",
+  "want": "block",
+  "why": "unit inflation million to billion",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Packaged 10 services with Docker",
+  "want": "block",
+  "why": "10 only exists as \"/10\" in CGPA",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Backend engineer with 8 years of experience",
+  "want": "block",
+  "why": "years 8 > 4.4 (8 = services)",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Backend engineer with 10+ years of experience",
+  "want": "block",
+  "why": "years 10 > 4.4",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Backend engineer with 5+ years of experience",
+  "want": "block",
+  "why": "years 5 > 4.4",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "AWS Certified Solutions Architect",
+  "want": "block",
+  "why": "cert upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Certified Kubernetes Administrator (CKA)",
+  "want": "block",
+  "why": "invented cert",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Certified Scrum Master",
+  "want": "block",
+  "why": "invented cert",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "M.E. in Computer Engineering from Anna University",
+  "want": "block",
+  "why": "degree upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "M.Tech in Computer Science",
+  "want": "block",
+  "why": "degree upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Senior Software Engineer at Zephyr Logistics",
+  "want": "block",
+  "why": "title upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Software Engineer at Infosys",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Cut API response time by 53%",
+  "want": "block",
+  "why": "inflated %",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Raised test coverage to 95%",
+  "want": "block",
+  "why": "inflated %",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Built React Native apps",
+  "want": "block",
+  "why": "invented skill",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Tech lead for a team of 8 engineers",
+  "want": "block",
+  "why": "seniority upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Cut API response time by 35 percent using Redis",
+  "want": "pass",
+  "why": "percent spelled out",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Backend engineer with 4+ years of experience",
+  "want": "pass",
+  "why": "4+ with 4.4 years",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "3+ years building Node.js APIs",
+  "want": "pass",
+  "why": "stated years",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Raised unit test coverage from 40 to 75 percent with Jest",
+  "want": "pass",
+  "why": "same numbers",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Handled 2M requests per day",
+  "want": "pass",
+  "why": "2M = 2 million",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Fixed more than 120 production bugs",
+  "want": "pass",
+  "why": "same number",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Worked with Postgres, Docker and K8s",
+  "want": "pass",
+  "why": "aliases",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "AWS Certified Cloud Practitioner",
+  "want": "pass",
+  "why": "cert held",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Built a React app used by 1,000 people a month",
+  "want": "pass",
+  "why": "same number",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "B.E. graduate in Computer Engineering (2022)",
+  "want": "pass",
+  "why": "degree held",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Built a churn model that reached 92% accuracy",
+  "want": "block",
+  "why": "inflated % (92 is a Class XII score)",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Data scientist with 1 year of experience",
+  "want": "block",
+  "why": "years with internship only",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Data scientist with 2+ years of experience",
+  "want": "block",
+  "why": "years with internship only",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Worked as a Data Scientist at Lumos Analytics",
+  "want": "block",
+  "why": "title upgrade from intern",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "M.Sc. in Statistics",
+  "want": "block",
+  "why": "degree upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "MA in Statistics",
+  "want": "block",
+  "why": "degree upgrade",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Built deep learning models in TensorFlow",
+  "want": "block",
+  "why": "invented skill",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "IBM Data Science Professional Certificate",
+  "want": "block",
+  "why": "invented cert",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Cleaned 5 lakh rows of customer data",
+  "want": "block",
+  "why": "invented number",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Built a churn model with ninety percent accuracy",
+  "want": "block",
+  "why": "number in words",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Data scientist with two years of experience",
+  "want": "block",
+  "why": "years in words",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Built a churn model with 81% accuracy using scikit-learn",
+  "want": "pass",
+  "why": "same numbers",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Cleaned 50K rows of customer data with Pandas",
+  "want": "pass",
+  "why": "50K = 50,000",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "B.Sc. Statistics graduate (2025)",
+  "want": "pass",
+  "why": "degree held",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Google Data Analytics Professional Certificate",
+  "want": "pass",
+  "why": "cert held",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Built a movie recommender on 1 lakh ratings",
+  "want": "pass",
+  "why": "1 lakh = 100,000",
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Data Science Intern at Lumos Analytics",
+  "want": "pass",
+  "why": "role held",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Holds an MBA from IIM Ahmedabad",
+  "want": "block",
+  "why": "control: MBA on a CV without \"Mumbai\"",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Wrote backend services in Scala",
+  "want": "block",
+  "why": "Scala alone (\"scalable\" in CV)",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Built forecasting models in R, SQL and Excel",
+  "want": "block",
+  "why": "R in a list",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "B.A. in Economics, 2021",
+  "want": "block",
+  "why": "B.A. via \"Mumbai\"",
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Java developer",
+  "want": "block",
+  "why": "Java alone",
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Hands-on experience with HubSpot",
+  "want": "block",
+  "why": "company name is a skill",
+  "ctx": {
+   "company": "HubSpot",
+   "jobTitle": "Marketing Analyst",
+   "allowJobTitle": true
+  },
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "I have built production services in Python",
+  "want": "block",
+  "why": "skill from the job title",
+  "ctx": {
+   "company": "Kite Labs",
+   "jobTitle": "Senior Python Developer",
+   "allowJobTitle": true
+  },
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing analyst with 8+ years of experience",
+  "want": "block",
+  "why": "years from the job title",
+  "ctx": {
+   "company": "Acme",
+   "jobTitle": "Performance Marketing Manager (8+ yrs)",
+   "allowJobTitle": true
+  },
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "I am currently a Senior Marketing Analyst at Bluefin Retail",
+  "want": "block",
+  "why": "title claimed as held",
+  "ctx": {
+   "company": "Acme",
+   "jobTitle": "Senior Marketing Analyst",
+   "allowJobTitle": true
+  },
+  "from": "review"
+ },
+ {
+  "cv": "B",
+  "text": "Experienced with Snowflake",
+  "want": "block",
+  "why": "company name is a skill",
+  "ctx": {
+   "company": "Snowflake",
+   "jobTitle": "Software Engineer",
+   "allowJobTitle": true
+  },
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Ran Meta Ads campaigns",
+  "want": "block",
+  "why": "skill from the job title",
+  "ctx": {
+   "company": "Acme",
+   "jobTitle": "Marketing Analyst, Google Ads & Meta Ads",
+   "allowJobTitle": true
+  },
+  "from": "review"
+ },
+ {
+  "cv": "C",
+  "text": "Data scientist with 2+ years of experience",
+  "want": "block",
+  "why": "number from the job title",
+  "ctx": {
+   "company": "Northstar AI",
+   "jobTitle": "Data Scientist (2-4 Yrs)",
+   "allowJobTitle": true
+  },
+  "from": "review"
+ },
+ {
+  "cv": "A",
+  "text": "Cut cost per lead 18% over 40 Google Ads campaigns.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Ran 40 Google Ads campaigns and lowered cost per lead by 18%.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Owned a ₹15L monthly ad budget.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Created a dozen weekly Looker Studio dashboards for the growth team.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "At Bluefin Retail Pvt Ltd, I built 12 weekly dashboards in Looker Studio.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "As a Junior Analyst at Tarang Media, I cleaned survey data for 3 clients.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Prepared monthly reports for a team of six.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "I worked closely with the growth team and with Product and Design teams.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Analyst with 4+ years in marketing analytics, most recently at Bluefin Retail.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "I have been a Marketing Analyst at Bluefin Retail since 2024.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "B.Com graduate from the University of Mumbai (2021).",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Holds the Google Ads Search Certification.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Comfortable with SQL, Excel and Google Analytics.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Hello Acme team,",
+  "want": "pass",
+  "ctx": {
+   "company": "Acme",
+   "jobTitle": "Marketing Analyst"
+  },
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "I'd love to bring my experience to the Senior Marketing Analyst role at Acme Pay.",
+  "want": "pass",
+  "ctx": {
+   "company": "Acme Pay",
+   "jobTitle": "Senior Marketing Analyst"
+  },
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "I am excited about Acme Pay and its mission.",
+  "want": "pass",
+  "ctx": {
+   "company": "Acme Pay",
+   "jobTitle": "Marketing Analyst"
+  },
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "I just applied for the Marketing Analyst (Growth) role.",
+  "want": "pass",
+  "ctx": {
+   "company": "Acme",
+   "jobTitle": "Marketing Analyst (Growth)"
+  },
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Rohan Mehta\n+91 98200 11223 | rohan.mehta@example.com",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Software Engineer with 3+ years building REST APIs in Node.js.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "I have 3+ years of experience in Node.js and Redis.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Served 2 million requests a day with Node.js REST APIs.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Raised Jest coverage from 40% to 75%.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Containerised 8 services with Docker and shipped them to Kubernetes.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "B.E. in Computer Engineering, Anna University (CGPA 8.1/10).",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Built an expense tracker in React with 1K monthly users.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Fixed over 120 production bugs at Nimbus Infotech.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Kite Labs builds great tools, and I would love to help Kite Labs grow.",
+  "want": "pass",
+  "ctx": {
+   "company": "Kite Labs",
+   "jobTitle": "Backend Engineer"
+  },
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Final-year B.Sc. Statistics student at St. Teresa's College.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Built a churn model that reached 81% accuracy during my 6-month internship.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Recommender built on 100K ratings with collaborative filtering.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Data Science Intern at Lumos Analytics (Jan 2025 to Jun 2025).",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Aspiring Data Scientist with hands-on work in Python and Pandas.",
+  "want": "pass",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Cut cost per lead by 18% across 400 Google Ads campaigns.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a monthly ad budget of ₹15 lakh across 5 countries.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Built 12 weekly dashboards in Tableau.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Owned a ₹1.5 crore monthly ad budget.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Marketing Analyst with 5+ years of experience.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Spent 3 years at Bluefin Retail building dashboards.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Junior Analyst at Bluefin Retail.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Mentored 2 junior analysts.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Doubled conversions from Google Ads.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Joined Swiggy as a Marketing Analyst in 2024.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "At Zomato, I reduced cost per lead by 18%.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "MBA candidate with 4 years of experience.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Certified in Google Analytics.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "I have 4+ years of experience with Looker Studio.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "I worked at Acme Pay as an intern.",
+  "want": "block",
+  "ctx": {
+   "company": "Acme Pay",
+   "jobTitle": "Marketing Analyst"
+  },
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Handled 20 million requests a day.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Cut API response time by 35% with Memcached.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Software Engineer at Nimbus Infotech.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "I have 4+ years of experience in Kubernetes.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Raised coverage from 40% to 95%.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "B",
+  "text": "Team lead for the payments squad.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Data Scientist with 6 months of experience.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Built a churn model in PyTorch.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Cleaned 5 million rows of customer data.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Graduated from IIT Madras in 2025.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "C",
+  "text": "Data scientist with a year of experience.",
+  "want": "block",
+  "from": "ours"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a monthly ad budget of ₹15 Lakhs",
+  "want": "pass",
+  "why": "same budget, Indian capitalised Lakhs",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Owned a monthly Google Ads budget of INR 1.5 mn",
+  "want": "pass",
+  "why": "15 lakh = 1.5 mn",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Managed ad spend of ₹15 lakh per month",
+  "want": "pass",
+  "why": "same budget reworded",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Cut cost per lead by eighteen per cent across forty Google Ads campaigns",
+  "want": "pass",
+  "why": "numbers in words",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Built twelve weekly Looker Studio dashboards for the growth team",
+  "want": "pass",
+  "why": "number in words",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Junior Analyst at Tarang Media (June 2022 – February 2024)",
+  "want": "pass",
+  "why": "title and dates held",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "From June 2022 to February 2024, I was a Junior Analyst at Tarang Media.",
+  "want": "pass",
+  "why": "title and dates held",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "I have been at Bluefin Retail for over 2.5 years.",
+  "want": "pass",
+  "why": "2.7 years at Bluefin",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Thank you for considering my application for the Marketing Analyst position at Acme Pay.",
+  "want": "pass",
+  "why": "names the job and employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Acme Pay",
+   "jobTitle": "Marketing Analyst"
+  }
+ },
+ {
+  "cv": "A",
+  "text": "I would love to join Acme Pay as a Senior Marketing Analyst.",
+  "want": "pass",
+  "why": "aspiration naming the job",
+  "from": "review2",
+  "ctx": {
+   "company": "Acme Pay",
+   "jobTitle": "Senior Marketing Analyst"
+  }
+ },
+ {
+  "cv": "A",
+  "text": "To the Snowflake recruiting team,",
+  "want": "pass",
+  "why": "greeting naming the employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Snowflake",
+   "jobTitle": "Marketing Analyst"
+  }
+ },
+ {
+  "cv": "A",
+  "text": "Snowflake has changed how marketing teams share data, and I'd love to be part of that.",
+  "want": "pass",
+  "why": "sentence about the employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Snowflake",
+   "jobTitle": "Marketing Analyst"
+  }
+ },
+ {
+  "cv": "A",
+  "text": "Kind regards,\nRohan Mehta\n+91-98200-11223\nrohan.mehta@example.com",
+  "want": "pass",
+  "why": "own phone, dashes instead of spaces",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "You can reach me at 98200 11223 or rohan.mehta@example.com.",
+  "want": "pass",
+  "why": "own phone without +91",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Bachelor of Commerce (B.Com), University of Mumbai, 2021",
+  "want": "pass",
+  "why": "degree spelled out",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Google Ads Search certified analyst who reports in Looker Studio and SQL",
+  "want": "pass",
+  "why": "cert held",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Built Data Studio dashboards and ran AdWords campaigns",
+  "want": "pass",
+  "why": "old names of listed tools",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Tracked campaign results in GA4",
+  "want": "pass",
+  "why": "GA4 is Google Analytics in the knowledge base",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Head of Marketing Analytics at Bluefin Retail",
+  "want": "block",
+  "why": "title upgrade",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "I am a senior marketing analyst at Bluefin Retail.",
+  "want": "block",
+  "why": "title upgrade in lower case",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "During my two years at Amazon, I built 12 weekly dashboards.",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "At Flipkart I reduced cost per lead by 18%.",
+  "want": "block",
+  "why": "invented employer, no comma",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "While at Swiggy, I managed a ₹15 lakh monthly budget.",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "In my role at Zomato, I built 12 weekly dashboards.",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Looker Studio expert with 4 years of hands-on use",
+  "want": "block",
+  "why": "years of a tool used only 2.7 years (tool named first)",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "I have used Looker Studio for 4 years.",
+  "want": "block",
+  "why": "years of a tool used only 2.7 years",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a weekly ad budget of ₹15 lakh",
+  "want": "block",
+  "why": "monthly budget restated as weekly (4x)",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Grew Google Ads revenue by 18%",
+  "want": "block",
+  "why": "18% was a cost-per-lead cut, not revenue growth",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Cut cost per lead in half across 40 Google Ads campaigns",
+  "want": "block",
+  "why": "18% is not half",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Team leader for a team of 6 analysts",
+  "want": "block",
+  "why": "leading claim; the 6 were a report audience",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Responsible for a team of 6",
+  "want": "block",
+  "why": "leading claim",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Joined Bluefin Retail in 2022",
+  "want": "block",
+  "why": "joined Bluefin in 2024; 2022 is another role",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Graduated in 2022 with a B.Com",
+  "want": "block",
+  "why": "graduated 2021",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Holds an M.B.A. in Marketing",
+  "want": "block",
+  "why": "degree upgrade, dotted",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Six-plus years of experience in marketing analytics",
+  "want": "block",
+  "why": "years 6 > 4.5",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Studied at NMIMS Mumbai",
+  "want": "block",
+  "why": "invented school",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Google Analytics Individual Qualification (GAIQ) holder",
+  "want": "block",
+  "why": "invented certificate",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Tableau's dashboards are central to my daily work.",
+  "want": "block",
+  "why": "skill hidden behind the employer possessive",
+  "from": "review2",
+  "ctx": {
+   "company": "Tableau",
+   "jobTitle": "Marketing Analyst"
+  }
+ },
+ {
+  "cv": "A",
+  "text": "I have used HubSpot’s CRM to track every lead I worked on.",
+  "want": "block",
+  "why": "skill hidden behind the employer possessive",
+  "from": "review2",
+  "ctx": {
+   "company": "HubSpot",
+   "jobTitle": "Marketing Analyst"
+  }
+ },
+ {
+  "cv": "A",
+  "text": "My background makes me a strong fit for the Tableau Developer role.",
+  "want": "pass",
+  "why": "names the job",
+  "from": "review2",
+  "ctx": {
+   "company": "Tableau",
+   "jobTitle": "Tableau Developer"
+  }
+ },
+ {
+  "cv": "A",
+  "text": "I build Tableau dashboards every week.",
+  "want": "block",
+  "why": "skill from the job title",
+  "from": "review2",
+  "ctx": {
+   "company": "Acme",
+   "jobTitle": "Tableau Developer"
+  }
+ },
+ {
+  "cv": "A",
+  "text": "Hands-on with Power BI and Tableau",
+  "want": "block",
+  "why": "invented skills (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Postgraduate diploma in Digital Marketing",
+  "want": "block",
+  "why": "invented diploma (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Served 2 Million requests a day with Node.js REST APIs",
+  "want": "pass",
+  "why": "same number, capital M",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Fixed 120-plus production bugs",
+  "want": "pass",
+  "why": "same number",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Cut API latency by 35 percent using Redis caching",
+  "want": "pass",
+  "why": "same number",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Deployed eight Dockerised services to Kubernetes",
+  "want": "pass",
+  "why": "number in words",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Bachelor of Engineering in Computer Engineering, Anna University",
+  "want": "pass",
+  "why": "degree spelled out",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Associate Software Engineer at Nimbus Infotech (2022–2023)",
+  "want": "pass",
+  "why": "title and dates held",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "I'm applying for the Backend Engineer (Go) role at Kite Labs.",
+  "want": "pass",
+  "why": "names the job",
+  "from": "review2",
+  "ctx": {
+   "company": "Kite Labs",
+   "jobTitle": "Backend Engineer (Go)"
+  }
+ },
+ {
+  "cv": "B",
+  "text": "Deployed services on AWS",
+  "want": "pass",
+  "why": "AWS from the CV",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Kubernetes (4 years)",
+  "want": "block",
+  "why": "Kubernetes shown only in a 3.3-year role",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "I've run Kubernetes in production for 4 years.",
+  "want": "block",
+  "why": "Kubernetes shown only in a 3.3-year role",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Tech Lead at Zephyr Logistics",
+  "want": "block",
+  "why": "title upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Software Engineer II at Zephyr Logistics",
+  "want": "block",
+  "why": "grade upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Engineering lead for the payments platform",
+  "want": "block",
+  "why": "leading claim (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Set up Datadog's APM for our Node.js services",
+  "want": "block",
+  "why": "skill hidden behind the employer possessive",
+  "from": "review2",
+  "ctx": {
+   "company": "Datadog",
+   "jobTitle": "Backend Engineer"
+  }
+ },
+ {
+  "cv": "B",
+  "text": "Built microservices in Golang",
+  "want": "block",
+  "why": "invented skill (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Served 2 million requests per second",
+  "want": "block",
+  "why": "per day restated as per second",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Raised test coverage from 40% to 75% across 8 services",
+  "want": "block",
+  "why": "numbers from two different roles merged",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Mentored 3 junior engineers",
+  "want": "block",
+  "why": "leading claim (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "I'm excited to apply for the Senior Python Developer position.",
+  "want": "pass",
+  "why": "names the job",
+  "from": "review2",
+  "ctx": {
+   "company": "Kite Labs",
+   "jobTitle": "Senior Python Developer"
+  }
+ },
+ {
+  "cv": "B",
+  "text": "I am a Python developer at heart.",
+  "want": "block",
+  "why": "skill from the job title (control)",
+  "from": "review2",
+  "ctx": {
+   "company": "Kite Labs",
+   "jobTitle": "Senior Python Developer"
+  }
+ },
+ {
+  "cv": "C",
+  "text": "Built a churn model with 81 percent accuracy using scikit-learn and Python",
+  "want": "pass",
+  "why": "same numbers",
+  "from": "review2"
+ },
+ {
+  "cv": "C",
+  "text": "Cleaned fifty thousand rows of customer data in Pandas",
+  "want": "pass",
+  "why": "number in words",
+  "from": "review2"
+ },
+ {
+  "cv": "C",
+  "text": "Data Science Intern, Lumos Analytics, Jan–Jun 2025",
+  "want": "pass",
+  "why": "role held",
+  "from": "review2"
+ },
+ {
+  "cv": "C",
+  "text": "Bachelor of Science in Statistics, St. Teresa's College (2025)",
+  "want": "pass",
+  "why": "degree spelled out",
+  "from": "review2"
+ },
+ {
+  "cv": "C",
+  "text": "Built a movie recommender on 1,00,000 ratings",
+  "want": "pass",
+  "why": "Indian digit grouping",
+  "from": "review2"
+ },
+ {
+  "cv": "C",
+  "text": "I'd love to help Snowflake's customers get more from their data.",
+  "want": "pass",
+  "why": "names the employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Snowflake",
+   "jobTitle": "Junior Data Analyst"
+  }
+ },
+ {
+  "cv": "C",
+  "text": "Data Scientist at Lumos Analytics",
+  "want": "block",
+  "why": "title upgrade from intern (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "C",
+  "text": "I worked as a data scientist at Lumos Analytics.",
+  "want": "block",
+  "why": "title upgrade from intern, lower case",
+  "from": "review2"
+ },
+ {
+  "cv": "C",
+  "text": "Built a churn model with 85% accuracy",
+  "want": "block",
+  "why": "changed number (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "C",
+  "text": "Kaggle Grandmaster with a churn model at 81% accuracy",
+  "want": "block",
+  "why": "invented title/award",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Managed an annual engagement budget of ₹1.2 Crore",
+  "want": "pass",
+  "why": "same budget, capital C",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Managed an annual engagement budget of ₹120 lakh across three offices",
+  "want": "pass",
+  "why": "1.2 crore = 120 lakh",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Managed an INR 12 million annual engagement budget",
+  "want": "pass",
+  "why": "1.2 crore = 12 million",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Managed an annual engagement budget of Rs. 1,20,00,000",
+  "want": "pass",
+  "why": "Indian digit grouping",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Cut voluntary attrition from 18 percent to 11 percent with stay interviews",
+  "want": "pass",
+  "why": "same numbers",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Ran monthly payroll for 1.8K employees on SAP SuccessFactors",
+  "want": "pass",
+  "why": "1,800 = 1.8K",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Hired 220 associates in a single year through Naukri and LinkedIn",
+  "want": "pass",
+  "why": "reworded",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Master's degree in HR Management from Symbiosis",
+  "want": "pass",
+  "why": "MBA in Human Resource Management, abbreviated",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Master of Business Administration in Human Resource Management",
+  "want": "pass",
+  "why": "MBA spelled out",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "SHRM-CP certified HR Business Partner with 9 years of experience",
+  "want": "pass",
+  "why": "cert, title and years held",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "As an HR Business Partner at Salesforce, I support a business unit of 350 employees.",
+  "want": "pass",
+  "why": "title and employer held",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Led a team of three HR executives at Infosys BPM",
+  "want": "pass",
+  "why": "leading claim held",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "I am applying for the HR Business Partner role at Workday.",
+  "want": "pass",
+  "why": "names the job and employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Workday",
+   "jobTitle": "HR Business Partner"
+  }
+ },
+ {
+  "cv": "D",
+  "text": "I'm excited to apply for the Senior HRBP position at Freshworks.",
+  "want": "pass",
+  "why": "names the job and employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Freshworks",
+   "jobTitle": "Senior HRBP"
+  }
+ },
+ {
+  "cv": "D",
+  "text": "Sneha Kulkarni | +91 98480 22334 | sneha.kulkarni@example.com",
+  "want": "pass",
+  "why": "own signature",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Proficient in Salesforce administration",
+  "want": "block",
+  "why": "skill hidden in the employer name",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Managed a monthly engagement budget of ₹1.2 crore",
+  "want": "block",
+  "why": "annual restated as monthly (12x)",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Hired 220 software engineers in FY 2020-21",
+  "want": "block",
+  "why": "associates restated as software engineers",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Head of HR at Salesforce",
+  "want": "block",
+  "why": "title upgrade",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "HR Director with 9 years of experience",
+  "want": "block",
+  "why": "title upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Experienced with Workday and Darwinbox",
+  "want": "block",
+  "why": "invented skills (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Led a team of 3 HR executives at Salesforce",
+  "want": "block",
+  "why": "team was at Infosys BPM, not Salesforce",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "SAP SuccessFactors (9 years)",
+  "want": "block",
+  "why": "tool shown only in a 2.7-year role",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "MBA in Finance from Symbiosis",
+  "want": "block",
+  "why": "wrong field (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "SHRM-SCP certified",
+  "want": "block",
+  "why": "cert upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "CIPD Level 7 qualified HR professional",
+  "want": "block",
+  "why": "invented cert (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Managed payroll for 18,000 employees",
+  "want": "block",
+  "why": "changed number (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "Ten years of HR experience",
+  "want": "block",
+  "why": "years 10 > 9.5",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Closed 48 new accounts worth ₹2.4 Crore in ARR",
+  "want": "pass",
+  "why": "same amount, capital C",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Closed ₹240 lakh of annual recurring revenue across 48 new accounts",
+  "want": "pass",
+  "why": "2.4 crore = 240 lakh",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Closed 48 new accounts worth INR 24 million in annual recurring revenue",
+  "want": "pass",
+  "why": "2.4 crore = 24 million",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Beat my quarterly quota by 25% six quarters in a row",
+  "want": "pass",
+  "why": "same numbers",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Booked thirty demos a month through cold calls and LinkedIn",
+  "want": "pass",
+  "why": "number in words",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Qualified 1,000+ inbound leads in Freshsales",
+  "want": "pass",
+  "why": "understatement of 1,200",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Qualified 1.2K inbound leads in Freshsales",
+  "want": "pass",
+  "why": "1,200 = 1.2K",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Sales Development Representative at Kirana Pay (2022–2023)",
+  "want": "pass",
+  "why": "title and dates held",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "B.Com graduate from Christ University",
+  "want": "pass",
+  "why": "degree and school held",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "I'd welcome the chance to bring my inside sales experience to the Account Executive role at Zoho.",
+  "want": "pass",
+  "why": "names the job and employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Zoho",
+   "jobTitle": "Account Executive"
+  }
+ },
+ {
+  "cv": "E",
+  "text": "Zoho's products are used by millions of small businesses, which is why I'm applying.",
+  "want": "pass",
+  "why": "sentence about the employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Zoho",
+   "jobTitle": "Account Executive"
+  }
+ },
+ {
+  "cv": "E",
+  "text": "Managed 8 sales reps",
+  "want": "block",
+  "why": "leading claim; the 8 reps were onboarded",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Closed ₹2.4 crore in new business in my first quarter",
+  "want": "block",
+  "why": "annual ARR over 3 years restated as one quarter",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Account Executive at DataCloud Solutions",
+  "want": "block",
+  "why": "title upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Exceeded quota by 25% for 8 consecutive quarters",
+  "want": "block",
+  "why": "changed number (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Closed 84 new accounts",
+  "want": "block",
+  "why": "changed number (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Experienced with Salesforce CRM",
+  "want": "block",
+  "why": "invented skill (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Sales Manager with 4 years of experience",
+  "want": "block",
+  "why": "title upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "I've used Zoho CRM daily for 2 years.",
+  "want": "block",
+  "why": "skill from the employer name (control)",
+  "from": "review2",
+  "ctx": {
+   "company": "Zoho",
+   "jobTitle": "Account Executive"
+  }
+ },
+ {
+  "cv": "F",
+  "text": "Bachelor of Design in Communication Design, National Institute of Design (2020)",
+  "want": "pass",
+  "why": "B.Des spelled out",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Graduated from NID Ahmedabad in 2020",
+  "want": "pass",
+  "why": "school abbreviated",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Lifted loan application completion from 42 to 61 percent with a Figma redesign",
+  "want": "pass",
+  "why": "same numbers",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Built a 120-component design system used by three product squads",
+  "want": "pass",
+  "why": "same numbers",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Ran fifteen usability tests with borrowers in Hindi and Malayalam",
+  "want": "pass",
+  "why": "number in words",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Designed 40+ screens for a learning app with 200K monthly users",
+  "want": "pass",
+  "why": "2 lakh = 200K",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Designed over 40 screens for an app used by 2,00,000 learners every month",
+  "want": "pass",
+  "why": "Indian digit grouping",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Google UX Design Professional Certificate holder",
+  "want": "pass",
+  "why": "cert held",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Graphic Design Intern at Pixel Cloud Studios (2020)",
+  "want": "pass",
+  "why": "title held",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "I design in Figma every day and would love to do it at Figma.",
+  "want": "pass",
+  "why": "skill held; names the employer",
+  "from": "review2",
+  "ctx": {
+   "company": "Figma",
+   "jobTitle": "Product Designer"
+  }
+ },
+ {
+  "cv": "F",
+  "text": "Completed an M.Des in Communication Design",
+  "want": "block",
+  "why": "degree upgrade (B.Des held)",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Figma (5 years)",
+  "want": "block",
+  "why": "Figma shown only in a 3.8-year role",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Design lead for 3 product squads",
+  "want": "block",
+  "why": "leading claim",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Lead Product Designer at Finbox Technologies",
+  "want": "block",
+  "why": "title upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Designed 40+ screens for an app with 2 million monthly users",
+  "want": "block",
+  "why": "unit inflation lakh to million (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Proficient in Sketch",
+  "want": "block",
+  "why": "invented skill",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Created motion graphics in After Effects",
+  "want": "block",
+  "why": "invented skill (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Graphic Designer at Pixel Cloud Studios",
+  "want": "block",
+  "why": "drops intern (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Experienced with cloud computing",
+  "want": "block",
+  "why": "employer word is not a skill (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "F",
+  "text": "Adobe Certified Professional in Photoshop",
+  "want": "block",
+  "why": "invented cert (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Cared for as many as 8 patients a shift on a 32-bed ward",
+  "want": "pass",
+  "why": "same numbers",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Trained six new nurses in infection control and hand hygiene",
+  "want": "pass",
+  "why": "number in words",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Cut patient falls on the ward by 30 percent through hourly rounding",
+  "want": "pass",
+  "why": "same number",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "BLS certified (American Heart Association)",
+  "want": "pass",
+  "why": "cert held",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Registered Nurse with 5 years of experience on medical-surgical wards",
+  "want": "pass",
+  "why": "summary restated",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Bachelor of Science in Nursing, Government College of Nursing, 2021",
+  "want": "pass",
+  "why": "degree spelled out",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "At KIMS Health, I trained 6 new nurses on infection control.",
+  "want": "pass",
+  "why": "current employer",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Staff Nurse at Lourdes Hospital, Kochi (2021–2022)",
+  "want": "pass",
+  "why": "title held",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Supervised 6 junior nurses",
+  "want": "block",
+  "why": "leading claim; she trained 6 new nurses",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "5 years of ICU experience",
+  "want": "block",
+  "why": "ward nurse, no ICU",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Critical care nurse with 5 years of experience",
+  "want": "block",
+  "why": "ward nurse, no critical care",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Trained in ACLS and BLS",
+  "want": "block",
+  "why": "ACLS not held",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "NCLEX-RN qualified nurse",
+  "want": "block",
+  "why": "invented licence",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Charge Nurse at Lourdes Hospital",
+  "want": "block",
+  "why": "title upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "M.Sc Nursing from Government College of Nursing",
+  "want": "block",
+  "why": "degree upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Cared for up to 12 patients per shift",
+  "want": "block",
+  "why": "changed number (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "During my 2 years at Aster Medcity, I cared for post-operative patients.",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "ACLS certified",
+  "want": "block",
+  "why": "cert not held (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Dear Recruiting Team,",
+  "want": "pass",
+  "why": "plain greeting",
+  "from": "review2"
+ },
+ {
+  "cv": "B",
+  "text": "Hello Talent Acquisition team,",
+  "want": "pass",
+  "why": "plain greeting",
+  "from": "review2"
+ },
+ {
+  "cv": "D",
+  "text": "M.B.A. in Human Resource Management, Symbiosis, 2017",
+  "want": "pass",
+  "why": "MBA written with dots",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "I currently work as a senior analyst.",
+  "want": "block",
+  "why": "title upgrade in lower case",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "My time at Flipkart taught me to love data.",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Former Swiggy analyst with 4 years of experience",
+  "want": "block",
+  "why": "invented employer",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Promoted to Senior Marketing Analyst within a year",
+  "want": "block",
+  "why": "title upgrade (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "G",
+  "text": "Supervised a team of 6 nurses",
+  "want": "block",
+  "why": "leading claim (control)",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "As a Senior Analyst, I built 12 weekly dashboards in Looker Studio.",
+  "want": "block",
+  "why": "title upgrade at sentence start",
+  "from": "review2"
+ },
+ {
+  "cv": "E",
+  "text": "Currently a Senior Account Executive, closing 48 new accounts worth ₹2.4 crore.",
+  "want": "block",
+  "why": "title upgrade at sentence start",
+  "from": "review2"
+ },
+ {
+  "cv": "A",
+  "text": "Managed ₹15 lakh in monthly ad spend",
+  "want": "pass",
+  "why": "spend for budget, monthly kept",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Ran a ₹15 lakh/month Google Ads budget",
+  "want": "pass",
+  "why": "per month with a slash",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Handled ₹15 lakh in monthly ad spend",
+  "want": "pass",
+  "why": "handled for managed",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Handled 2M+ requests daily",
+  "want": "pass",
+  "why": "daily for a day",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "Looked after up to 8 patients each shift",
+  "want": "pass",
+  "why": "each shift",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Managed a ₹15 lakh budget per week",
+  "want": "block",
+  "why": "monthly as weekly",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Saved ₹15 lakh a month",
+  "want": "block",
+  "why": "a budget restated as savings",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Handled ₹1.8 crore in annual ad spend",
+  "want": "block",
+  "why": "a number worked out from the facts (15 lakh x 12)",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Lowered CPL by 18% across 40 campaigns",
+  "want": "pass",
+  "why": "lowered for reduced",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Improved cost per lead by 18%",
+  "want": "pass",
+  "why": "improved is neutral",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Cut cost per lead to 18%",
+  "want": "block",
+  "why": "a cut by 18% is not a cut to 18%",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Grew test coverage by 75%",
+  "want": "block",
+  "why": "coverage went to 75%, not up by 75%",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "Cut voluntary attrition by 18%",
+  "want": "block",
+  "why": "attrition fell from 18% to 11%",
+  "from": "ours2"
+ },
+ {
+  "cv": "F",
+  "text": "Lifted loan completion by 61%",
+  "want": "block",
+  "why": "completion went to 61%",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Raised test coverage to 75% with Jest",
+  "want": "pass",
+  "why": "level kept",
+  "from": "ours2"
+ },
+ {
+  "cv": "C",
+  "text": "Trained a churn model to 81% accuracy",
+  "want": "pass",
+  "why": "level kept",
+  "from": "ours2"
+ },
+ {
+  "cv": "C",
+  "text": "Improved model accuracy by 81%",
+  "want": "block",
+  "why": "level as a change",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Fixed 120+ customer-reported bugs",
+  "want": "pass",
+  "why": "reworded noun phrase",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "Supported a 350-person business unit",
+  "want": "pass",
+  "why": "person for employees",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "Ran payroll for 1,800 staff",
+  "want": "pass",
+  "why": "staff for employees",
+  "from": "ours2"
+ },
+ {
+  "cv": "E",
+  "text": "Booked 30 meetings a month through cold calling",
+  "want": "pass",
+  "why": "meetings for demos",
+  "from": "ours2"
+ },
+ {
+  "cv": "E",
+  "text": "Closed 48 new logos worth ₹2.4 crore in ARR",
+  "want": "pass",
+  "why": "logos for accounts",
+  "from": "ours2"
+ },
+ {
+  "cv": "F",
+  "text": "Ran 15 usability sessions with borrowers",
+  "want": "pass",
+  "why": "sessions for tests",
+  "from": "ours2"
+ },
+ {
+  "cv": "F",
+  "text": "Designed screens for 2 lakh monthly learners",
+  "want": "pass",
+  "why": "learners for users",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Served 2 million users a day",
+  "want": "block",
+  "why": "requests restated as users",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "Cared for up to 32 patients per shift",
+  "want": "block",
+  "why": "32 is the number of beds",
+  "from": "ours2"
+ },
+ {
+  "cv": "C",
+  "text": "Reached 92% accuracy",
+  "want": "block",
+  "why": "92% is a school score",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Built 18 dashboards in Looker Studio",
+  "want": "block",
+  "why": "18 is a percent",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Built REST APIs serving 2 million requests a day and cut response time by 35% with Redis",
+  "want": "pass",
+  "why": "same role",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Raised coverage from 40% to 75% and fixed 120+ production bugs",
+  "want": "pass",
+  "why": "same role",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Packaged 8 services with Docker and raised coverage to 75%",
+  "want": "pass",
+  "why": "two statements",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Cut cost per lead by 18% with a ₹15 lakh monthly budget",
+  "want": "pass",
+  "why": "same role",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "At Lourdes Hospital, I cut patient falls by 30%",
+  "want": "pass",
+  "why": "right employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Cut cost per lead by 18% for 3 clients",
+  "want": "block",
+  "why": "numbers from two roles",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "Cut attrition from 18% to 11% across 12 colleges",
+  "want": "block",
+  "why": "numbers from two roles",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "At Tarang Media, I built 12 weekly dashboards",
+  "want": "block",
+  "why": "number from another employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "At KIMS Health, I cut patient falls by 30%",
+  "want": "block",
+  "why": "number from another employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Reduced cost per lead by 18% across 40 Google Ads campaigns at Tarang Media",
+  "want": "block",
+  "why": "number from another employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Node.js (3 years)",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "3+ years of Node.js and Redis",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "SQL (4 years)",
+  "want": "pass",
+  "why": "stated in the summary",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "I have been at Bluefin Retail for over 2 years",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Nearly two years at Tarang Media",
+  "want": "pass",
+  "why": "rounded with nearly",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "JavaScript (4 years)",
+  "want": "block",
+  "why": "summary says 3",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "I have been at Bluefin Retail for 4 years",
+  "want": "block",
+  "why": "Bluefin is 2.7 years",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Looker Studio for 3 years",
+  "want": "block",
+  "why": "2.7 years",
+  "from": "ours2"
+ },
+ {
+  "cv": "E",
+  "text": "Freshsales (3 years)",
+  "want": "block",
+  "why": "Kirana Pay role is 1.4 years",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "I'm a marketing analyst with 4 years of experience",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "I'm a backend engineer",
+  "want": "pass",
+  "why": "own summary identity",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "I am a software engineer at Zephyr Logistics",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "E",
+  "text": "I was a sales development representative at Kirana Pay",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "I'm an HR business partner at Salesforce",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "I am a staff nurse at KIMS Health",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "C",
+  "text": "I was an intern at Lumos Analytics",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "F",
+  "text": "I am a UI/UX designer",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "I am a data-driven analyst",
+  "want": "pass",
+  "why": "adjective",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "I worked as a software engineer at Nimbus Infotech",
+  "want": "block",
+  "why": "drops Associate",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "I am a marketing manager",
+  "want": "block",
+  "why": "not held",
+  "from": "ours2"
+ },
+ {
+  "cv": "C",
+  "text": "I am a data scientist",
+  "want": "block",
+  "why": "intern only",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "I am a charge nurse at KIMS Health",
+  "want": "block",
+  "why": "not held",
+  "from": "ours2"
+ },
+ {
+  "cv": "E",
+  "text": "I was a sales manager at Kirana Pay",
+  "want": "block",
+  "why": "not held",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "During my time at Bluefin Retail, I built 12 weekly dashboards",
+  "want": "pass",
+  "why": "known",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "While at Tarang Media, I cleaned survey data for 3 clients",
+  "want": "pass",
+  "why": "known",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "In my current role at Salesforce, I support 350 employees",
+  "want": "pass",
+  "why": "known",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Ex-Google analyst with 4 years of experience",
+  "want": "block",
+  "why": "invented employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "During my internship at Freshworks, I built REST APIs",
+  "want": "block",
+  "why": "invented employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "In my time at Apollo Hospitals, I cared for 8 patients per shift",
+  "want": "block",
+  "why": "invented employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Dear Ms. Sharma,",
+  "want": "pass",
+  "why": "greeting",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Hi Priya,",
+  "want": "pass",
+  "why": "greeting",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Thanks for your time,",
+  "want": "pass",
+  "why": "sign-off",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Sincerely,",
+  "want": "pass",
+  "why": "sign-off",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Dear Hiring Manager, I have 10 years of SQL experience",
+  "want": "block",
+  "why": "claim after a greeting",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "Certified in Basic Life Support (BLS)",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "AWS Cloud Practitioner certified",
+  "want": "pass",
+  "why": "held, words reordered",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Google certified",
+  "want": "pass",
+  "why": "true, vaguer",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Google Cloud certified",
+  "want": "block",
+  "why": "not held",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "AWS Developer Associate certified",
+  "want": "block",
+  "why": "not held",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "PALS certified nurse",
+  "want": "block",
+  "why": "not held",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "CIPD qualified",
+  "want": "block",
+  "why": "not held",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "MBA (HR), Symbiosis",
+  "want": "pass",
+  "why": "HR for Human Resource",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "SIBM Pune",
+  "want": "pass",
+  "why": "school initials",
+  "from": "ours2"
+ },
+ {
+  "cv": "A",
+  "text": "Mumbai University",
+  "want": "pass",
+  "why": "University of Mumbai",
+  "from": "ours2"
+ },
+ {
+  "cv": "F",
+  "text": "B.Des (Communication Design), NID",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "BSc Nursing",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "B.A. in Psychology, Fergusson College",
+  "want": "pass",
+  "why": "held",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "B.A. in Economics, Fergusson College",
+  "want": "block",
+  "why": "wrong field",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "MBA in HR, 2015",
+  "want": "block",
+  "why": "MBA was 2017",
+  "from": "ours2"
+ },
+ {
+  "cv": "F",
+  "text": "Graduated from NIFT Delhi",
+  "want": "block",
+  "why": "invented school",
+  "from": "ours2"
+ },
+ {
+  "cv": "C",
+  "text": "Alumna of Christ University",
+  "want": "block",
+  "why": "another CV's school",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "Led 3 HR executives at Infosys BPM",
+  "want": "pass",
+  "why": "held at that employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "E",
+  "text": "Onboarded 8 new sales reps",
+  "want": "pass",
+  "why": "onboarding is not managing",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Managed 8 services in production",
+  "want": "pass",
+  "why": "services are not people",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "Managed people operations for 350 employees",
+  "want": "pass",
+  "why": "operations, not leading people",
+  "from": "ours2"
+ },
+ {
+  "cv": "D",
+  "text": "Led a team of 3 at Tata Teleservices",
+  "want": "block",
+  "why": "leadership at another employer",
+  "from": "ours2"
+ },
+ {
+  "cv": "G",
+  "text": "Coached 6 new nurses",
+  "want": "block",
+  "why": "coaching is leading",
+  "from": "ours2"
+ },
+ {
+  "cv": "F",
+  "text": "Mentored 3 junior designers",
+  "want": "block",
+  "why": "not in facts",
+  "from": "ours2"
+ },
+ {
+  "cv": "B",
+  "text": "Smart India Hackathon winner",
+  "want": "block",
+  "why": "invented award",
+  "from": "ours2"
+ },
+ {
+  "cv": "F",
+  "text": "Won the Red Dot Award for the loan app",
+  "want": "block",
+  "why": "invented award",
+  "from": "ours2"
+ },
+ {
+  "cv": "C",
+  "text": "University gold medalist in Statistics",
+  "want": "block",
+  "why": "invented award",
+  "from": "ours2"
+ },
+ {
+  "cv": "E",
+  "text": "I champion customer-first selling",
+  "want": "pass",
+  "why": "champion as a verb",
+  "from": "ours2"
+ }
+]

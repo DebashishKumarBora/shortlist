@@ -1,4 +1,5 @@
 // Shared shapes for the crawler, the index and the app.
+import type { Reach } from './reach.ts';
 
 export type Area = 'in' | 'us' | 'ca' | 'uk' | 'eu' | 'apac' | 'mea' | 'latam' | 'remote' | 'xx';
 export type Family =
@@ -9,7 +10,8 @@ export type WorkMode = 'remote' | 'hybrid' | 'onsite' | '';
 export type JobType = 'full-time' | 'part-time' | 'contract' | 'internship' | 'temporary' | '';
 export type SourceId =
   | 'greenhouse' | 'lever' | 'ashby' | 'smartrecruiters' | 'workable' | 'recruitee' | 'workday'
-  | 'site' | 'remotive' | 'arbeitnow';
+  | 'site' | 'remotive' | 'arbeitnow'
+  | 'himalayas' | 'remotejobs' | 'workingnomads' | 'jobicy' | 'remoteok' | 'fourdayweek';
 export type Period = 'year' | 'month' | 'week' | 'day' | 'hour';
 
 export interface RawSalary {
@@ -78,6 +80,8 @@ export interface Job {
   places: Place[];
   mode: WorkMode;
   scope?: string;
+  /** For remote jobs: the countries and regions it hires in, and how we know. */
+  reach?: Reach;
   areas: Area[];
   posted: number;
   firstSeen: number;
@@ -98,6 +102,8 @@ export interface Job {
   fp: string;
   flags: number;
   also?: string[];
+  /** Normalizer version that produced this job. Older jobs are re-read after an upgrade. */
+  nv?: number;
 }
 
 export const FLAG = {

@@ -48,13 +48,16 @@ ABAP|SAP ABAP;lang
 =Apex|Salesforce Apex;lang
 HTML|HTML5;web
 CSS|CSS3;web
-Sass|SCSS|Less CSS;web
+Sass|SCSS;web
+Less CSS;web
 GraphQL;backend
 WebAssembly|Wasm;web
 # ---------- web front end ----------
 =React|React.js|ReactJS|React JS|React Hooks;web
 Angular|AngularJS|Angular.js|Angular 2+;web
-Vue.js|Vue|VueJS|Vue 3|Vuex|Pinia;web
+Vue.js|Vue|VueJS|Vue 3;web
+Vuex;web
+Pinia;web
 Svelte|SvelteKit;web
 Next.js|NextJS|Next JS;web
 Nuxt|Nuxt.js|NuxtJS;web
@@ -67,7 +70,8 @@ Webpack;web
 Vite;web
 Babel;web
 Storybook;web
-Three.js|ThreeJS|WebGL;web
+Three.js|ThreeJS;web
+WebGL;web
 D3.js|D3|D3js;web
 Chart.js|ChartJS;web
 Ember.js|EmberJS;web
@@ -88,7 +92,8 @@ NestJS|Nest.js;backend
 Django|Django REST Framework|DRF;backend
 Flask;backend
 FastAPI;backend
-Spring Boot|Spring Framework|Spring MVC|~=Spring|Spring Cloud;backend
+Spring Boot|Spring Framework|Spring MVC|~=Spring;backend
+Spring Cloud;backend
 Hibernate|JPA;backend
 .NET|.NET Core|dotnet|.NET Framework|.NET 6;backend
 ASP.NET|ASP.NET Core|ASP.NET MVC;backend
@@ -101,11 +106,16 @@ CodeIgniter;backend
 Phoenix Framework;backend
 Quarkus;backend
 Micronaut;backend
-gRPC|Protocol Buffers|Protobuf;backend
+gRPC;backend
+Protocol Buffers|Protobuf;backend
 REST APIs|REST|RESTful|RESTful APIs|REST API|API development|API design|Web services|RESTful services;backend
 Microservices|Microservice architecture|Service-oriented architecture|SOA;backend
-WebSockets|WebSocket|Socket.IO;backend
-OAuth|OAuth 2.0|OpenID Connect|OIDC|SSO|Single sign-on|SAML;security
+WebSockets|WebSocket;backend
+Socket.IO|SocketIO;backend
+OAuth|OAuth 2.0;security
+SSO|Single sign-on|Single Sign-On;security
+OpenID Connect|OIDC;security
+SAML;security
 JWT|JSON Web Tokens;security
 Apache Kafka|Kafka|Kafka Streams;backend
 RabbitMQ;backend
@@ -113,14 +123,18 @@ ActiveMQ;backend
 Celery;backend
 Redis;db
 Memcached;db
-Elasticsearch|Elastic Search|ELK|Elastic Stack|OpenSearch;db
+Elasticsearch|Elastic Search;db
+ELK Stack|ELK|Elastic Stack;devops
+OpenSearch;db
 Nginx;devops
 Apache HTTP Server|Apache Tomcat|Tomcat;devops
 System Design|Distributed systems|Scalable systems|High availability|Low latency;backend
 Event-driven architecture|Event sourcing|CQRS;backend
 Serverless|Serverless architecture;cloud
 Backend Development|Back-end development|Back end development|Backend|Back-end|Server-side development;backend
-Full Stack Development|Full stack|Full-stack|Fullstack|MERN|MEAN stack|MERN stack;backend
+Full Stack Development|Full stack|Full-stack|Fullstack;backend
+MERN Stack|MERN|MERN stack;backend
+MEAN Stack|MEAN stack;backend
 Object-Oriented Programming|OOP|OOPS|Object oriented programming|OOAD;backend
 Data Structures|Data structures and algorithms|DSA|Algorithms;backend
 Design Patterns|SOLID principles|Clean code|Clean architecture;backend
@@ -135,29 +149,41 @@ SwiftUI;mobile
 UIKit;mobile
 Jetpack Compose|Jetpack;mobile
 Xamarin|.NET MAUI;mobile
-Ionic|Capacitor|Cordova;mobile
+Ionic;mobile
+Apache Cordova|Cordova;mobile
 Kotlin Multiplatform|KMP;mobile
 Mobile App Development|Mobile development|Mobile apps|App development;mobile
 App Store Optimization|ASO;marketing
 # ---------- databases ----------
-PostgreSQL|Postgres|PostGIS;db
+PostgreSQL|Postgres;db
+PostGIS;db
 MySQL|MariaDB;db
 Microsoft SQL Server|SQL Server|MS SQL|MSSQL|SSMS;db
 Oracle Database|Oracle DB|Oracle SQL|Oracle 19c|Oracle 12c;db
-MongoDB|Mongo|Mongoose;db
+MongoDB|Mongo;db
+Mongoose;backend
 Cassandra|Apache Cassandra|ScyllaDB;db
 DynamoDB|Amazon DynamoDB;db
 SQLite;db
 Firebase|Firestore|Firebase Realtime Database;db
 Supabase;db
-Neo4j|Graph databases|Cypher;db
+Neo4j|Cypher;db
+Graph Databases|Graph databases|Graph database;db
 CouchDB|Couchbase;db
 Snowflake|Snowflake Data Cloud|Snowpark;data
 BigQuery|Google BigQuery;data
 Amazon Redshift|Redshift;data
-Databricks|Delta Lake|Unity Catalog;data
+Databricks;data
+Delta Lake;data
+Unity Catalog;data
 ClickHouse;db
-Vector Databases|Vector database|Vector DB|Pinecone|Weaviate|Milvus|Chroma|ChromaDB|pgvector|Qdrant;ml
+Vector Databases|Vector database|Vector DB;ml
+Pinecone;ml
+Weaviate;ml
+Milvus;ml
+ChromaDB|~=Chroma;ml
+pgvector;ml
+Qdrant;ml
 Database Design|Database management|Database administration|DBA|Query optimization;db
 Data Modeling|Data modelling|Dimensional modeling|Star schema|Kimball;data
 # ---------- data engineering and analytics ----------
@@ -167,7 +193,8 @@ Hive|Apache Hive|HiveQL;data
 Apache Airflow|Airflow;data
 =dbt|dbt Core|dbt Cloud|data build tool;data
 Apache Flink|Flink;data
-Apache Beam|Dataflow|Google Dataflow;data
+Apache Beam;data
+Google Dataflow|Cloud Dataflow;data
 AWS Glue|~=Glue;data
 Azure Data Factory|ADF;data
 Informatica|Informatica PowerCenter|IICS;data
@@ -175,7 +202,9 @@ Talend;data
 SSIS|SQL Server Integration Services;data
 SSRS|SQL Server Reporting Services;bi
 SSAS;bi
-Fivetran|Stitch|Airbyte;data
+Fivetran;data
+Stitch Data|~=Stitch;data
+Airbyte;data
 ETL|ELT|ETL pipelines|Data pipelines|Data pipeline|Data integration|Data ingestion;data
 Data Warehousing|Data warehouse|Data warehouses|DWH|Data lake|Data lakehouse|Lakehouse;data
 Data Engineering;data
@@ -191,7 +220,8 @@ SciPy;data
 Matplotlib;data
 Seaborn;data
 Plotly|~=Dash;data
-Jupyter|Jupyter Notebook|JupyterLab|Google Colab|Colab;data
+Jupyter|Jupyter Notebook|JupyterLab;data
+Google Colab|Colab;data
 Statistics|Statistical analysis|Descriptive statistics|Inferential statistics|Hypothesis testing|Regression analysis|Probability;data
 A/B Testing|AB testing|A/B tests|Split testing|Experimentation|Multivariate testing;data
 SAS|SAS programming|Base SAS;data
@@ -205,13 +235,22 @@ Power BI|PowerBI|Power BI Desktop|DAX|Power Query|M language;bi
 Looker|LookML;bi
 Looker Studio|Google Data Studio|Data Studio;bi
 Qlik|QlikView|Qlik Sense;bi
-Metabase|Superset|Apache Superset|Redash;bi
+Metabase;bi
+Apache Superset|Superset;bi
+Redash;bi
 Domo;bi
 MicroStrategy;bi
 Business Intelligence|BI|BI reporting|BI tools;bi
 KPI Reporting|KPIs|KPI tracking|KPI dashboards|Performance reporting;bi
-Product Analytics|Amplitude|Mixpanel|~=Heap|PostHog|Pendo;product
-Web Analytics|Adobe Analytics|Omniture|Matomo|Piwik;marketing
+Product Analytics;product
+Amplitude;product
+Mixpanel;product
+~=Heap;product
+PostHog;product
+Pendo;product
+Web Analytics;marketing
+Adobe Analytics|Omniture;marketing
+Matomo|Piwik;marketing
 =Excel|=Excel|MS Excel|Microsoft Excel|Advanced Excel|Excel formulas|Spreadsheets;office
 Pivot Tables|Pivot tables|PivotTables|Pivot charts;office
 VLOOKUP|XLOOKUP|HLOOKUP|INDEX MATCH|Index/Match;office
@@ -219,14 +258,18 @@ Google Sheets|GSheets|Google Spreadsheets;office
 Forecasting|Demand forecasting|Time series forecasting|Sales forecasting;data
 # ---------- machine learning and AI ----------
 Machine Learning|=ML|Machine-learning|Supervised learning|Unsupervised learning|Predictive modeling|Predictive modelling;ml
-Deep Learning|Neural networks|Neural Networks|CNN|RNN|LSTM|ANN;ml
+Deep Learning|Neural networks|Neural Networks|ANN;ml
+CNN|Convolutional neural networks|CNNs;ml
+RNN|LSTM|Recurrent neural networks|RNNs;ml
 Natural Language Processing|NLP|Text mining|Text analytics|Natural language understanding|NLU;ml
 Computer Vision|Image processing|Image recognition|Object detection|Image segmentation|OCR;ml
 TensorFlow|Tensorflow|TF2|TensorFlow Lite|TFLite;ml
 PyTorch|PyTorch Lightning;ml
 Keras;ml
 scikit-learn|sklearn|Scikit learn|Scikit-Learn;ml
-XGBoost|LightGBM|CatBoost|Gradient boosting;ml
+XGBoost|Gradient boosting;ml
+LightGBM;ml
+CatBoost;ml
 Hugging Face|HuggingFace|Hugging Face Transformers|Transformers library;ml
 Large Language Models|LLMs|LLM|Large language model|Foundation models;ml
 Generative AI|GenAI|Gen AI|Generative artificial intelligence;ml
@@ -240,7 +283,9 @@ LlamaIndex;ml
 OpenAI API|ChatGPT API|GPT-4|GPT-4o|OpenAI;ml
 Claude API|Anthropic API|Anthropic Claude|Claude;ml
 Gemini API|Google Gemini|Vertex AI Gemini;ml
-Fine-tuning|Fine tuning|LoRA|PEFT|RLHF|Instruction tuning;ml
+Fine-tuning|Fine tuning|Instruction tuning;ml
+=LoRA|PEFT|QLoRA;ml
+RLHF;ml
 Embeddings|Text embeddings|Semantic search;ml
 MLOps|ML Ops|Model deployment|Model serving|Model monitoring;ml
 MLflow;ml
@@ -249,7 +294,8 @@ Amazon SageMaker|SageMaker;ml
 Vertex AI|Google Vertex AI;ml
 Azure Machine Learning|Azure ML|Azure OpenAI;ml
 Reinforcement Learning|~=RL;ml
-Time Series Analysis|Time series|Time-series analysis|ARIMA|~=Prophet;ml
+Time Series Analysis|Time series|Time-series analysis|ARIMA;ml
+~=Prophet;ml
 Recommendation Systems|Recommender systems|Recommendation engines|Collaborative filtering;ml
 OpenCV;ml
 spaCy;ml
@@ -257,9 +303,12 @@ NLTK;ml
 Feature Engineering|Feature selection;ml
 Model Evaluation|Cross-validation|Hyperparameter tuning;ml
 Data Science|Data scientist skills;ml
-Speech Recognition|ASR|Text to speech|TTS;ml
+Speech Recognition|ASR|Text to speech;ml
+Text-to-Speech|Text to speech|TTS;ml
 YOLO;ml
-ONNX|TensorRT|CUDA;ml
+ONNX;ml
+TensorRT;ml
+CUDA;ml
 # ---------- cloud ----------
 Amazon Web Services|AWS|Amazon AWS|AWS Cloud;cloud
 Microsoft Azure|Azure|Azure Cloud;cloud
@@ -274,7 +323,9 @@ AWS IAM|IAM|Identity and Access Management;security
 AWS CloudWatch|CloudWatch;cloud
 AWS RDS|RDS|Amazon RDS|Aurora|Amazon Aurora;cloud
 AWS API Gateway|API Gateway;cloud
-AWS SQS|SQS|SNS|AWS SNS|EventBridge;cloud
+AWS SQS|SQS;cloud
+AWS SNS|SNS;cloud
+Amazon EventBridge|EventBridge;cloud
 AWS CDK|CDK;cloud
 Azure DevOps|Azure Pipelines|VSTS|TFS;devops
 Azure Functions;cloud
@@ -292,10 +343,14 @@ Cloud Computing|Cloud infrastructure|Cloud architecture|Cloud services|Cloud pla
 Multi-cloud|Hybrid cloud;cloud
 VPC|Virtual Private Cloud|Subnets;cloud
 # ---------- devops and infrastructure ----------
-Docker|Docker Compose|Containers|Containerization|Dockerfile;devops
-Kubernetes|K8s|Kubectl|OpenShift;devops
+Docker|Docker Compose|Dockerfile;devops
+Containerization|Containerisation|Containers;devops
+Kubernetes|K8s|Kubectl;devops
+OpenShift|Red Hat OpenShift;devops
 =Helm|Helm charts;devops
-Terraform|Terragrunt|OpenTofu;devops
+Terraform;devops
+Terragrunt;devops
+OpenTofu;devops
 Ansible;devops
 ~=Chef|Chef Infra;devops
 ~=Puppet|Puppet Enterprise;devops
@@ -307,9 +362,16 @@ Travis CI;devops
 Argo CD|ArgoCD|Argo Workflows;devops
 CI/CD|CI CD|CICD|Continuous integration|Continuous delivery|Continuous deployment|Build pipelines|Release pipelines;devops
 Infrastructure as Code|IaC|Infrastructure-as-code;devops
-Linux|Ubuntu|CentOS|RHEL|Red Hat Linux|Debian|Linux administration|Linux system administration;devops
-Unix|Unix administration|Solaris|AIX;devops
-Windows Server|Active Directory|Group Policy|Windows administration;devops
+Linux|Linux administration|Linux system administration;devops
+Ubuntu;devops
+CentOS;devops
+RHEL|Red Hat Linux|Red Hat Enterprise Linux;devops
+Debian;devops
+Unix|Unix administration;devops
+Solaris;devops
+=AIX;devops
+Windows Server|Windows administration;devops
+Active Directory|Group Policy;devops
 Prometheus;devops
 Grafana;devops
 Datadog;devops
@@ -317,17 +379,26 @@ New Relic;devops
 Splunk;devops
 Dynatrace|AppDynamics;devops
 PagerDuty|Opsgenie;devops
-Observability|Monitoring|Logging|Alerting|Distributed tracing|OpenTelemetry;devops
+Observability|Monitoring|Logging|Alerting|Distributed tracing;devops
+OpenTelemetry;devops
 Site Reliability Engineering|SRE|SLOs|SLIs|Error budgets|Incident management;devops
 DevOps|Dev Ops|DevSecOps;devops
-Git|Version control|Source control|Git flow;devops
+Git|Git flow;devops
+Version Control|Version control|Source control;devops
 GitHub;devops
 Bitbucket;devops
 SVN|Subversion;devops
 Networking|TCP/IP|DNS|DHCP|HTTP|Load balancing|Load balancers|VLAN|LAN|WAN|SD-WAN|Network administration;devops
-Cisco|CCNA|CCNP|Cisco IOS;devops
-VMware|vSphere|ESXi|Virtualization|Hyper-V;devops
-Service Mesh|Istio|Envoy|Linkerd;devops
+Cisco|Cisco IOS;devops
+CCNA;devops
+CCNP;devops
+VMware|vSphere|ESXi;devops
+Virtualization;devops
+Hyper-V;devops
+Service Mesh;devops
+Istio;devops
+Envoy Proxy|~=Envoy;devops
+Linkerd;devops
 Packer|Vagrant;devops
 Bash Automation|Automation scripts|Scripting;devops
 IT Support|Help desk|Helpdesk|Desktop support|Technical support|L1 support|L2 support;cs
@@ -337,25 +408,40 @@ ServiceNow;devops
 Cybersecurity|Cyber security|Information security|InfoSec|IT security;security
 Network Security|Firewalls|Firewall|IDS|IPS|IDS/IPS|VPN;security
 Penetration Testing|Pen testing|Pentesting|Ethical hacking|Red teaming|Bug bounty;security
-Vulnerability Management|Vulnerability assessment|Vulnerability scanning|Nessus|Qualys|VAPT;security
-SIEM|Security Information and Event Management|QRadar|Microsoft Sentinel|ArcSight;security
+Vulnerability Management|Vulnerability assessment|Vulnerability scanning|VAPT;security
+Nessus;security
+Qualys;security
+SIEM|Security Information and Event Management;security
+QRadar;security
+Microsoft Sentinel;security
+ArcSight;security
 SOC|Security Operations Center|Security operations|Threat detection|Threat hunting;security
 Incident Response|DFIR|Digital forensics|Forensics;security
 OWASP|OWASP Top 10|Application security|AppSec|Secure coding|SAST|DAST;security
 Cloud Security|CSPM|Cloud security posture;security
-Identity Management|IAM governance|Okta|Azure AD|Entra ID|Privileged access management|PAM|CyberArk;security
+Identity Management|IAM governance;security
+Okta;security
+Microsoft Entra ID|Azure AD|Entra ID|Azure Active Directory;security
+Privileged Access Management|Privileged access management|PAM;security
+CyberArk;security
 Cryptography|Encryption|PKI|TLS|SSL certificates;security
 Threat Modeling|Risk assessment (security)|STRIDE;security
 Zero Trust|Zero trust architecture;security
-Endpoint Security|EDR|CrowdStrike|SentinelOne|Antivirus|XDR;security
+Endpoint Security|EDR|Antivirus|XDR;security
+CrowdStrike;security
+SentinelOne;security
 Burp Suite;security
 Wireshark;security
-Metasploit|Kali Linux|Nmap;security
+Metasploit;security
+Kali Linux;security
+Nmap;security
 ISO 27001|ISO/IEC 27001|ISMS;security
 SOC 2|SOC2|SOC 2 Type II;security
 NIST|NIST CSF|NIST 800-53;security
 PCI DSS|PCI-DSS|PCI compliance;security
-GDPR|General Data Protection Regulation|Data privacy|Data protection|Privacy compliance|CCPA|DPDP;legal
+GDPR|General Data Protection Regulation|Data privacy|Data protection|Privacy compliance;legal
+CCPA;legal
+DPDP Act|=DPDP;legal
 HIPAA|HIPAA compliance;health
 CISSP;security
 CEH|Certified Ethical Hacker;security
@@ -368,7 +454,10 @@ Cypress;qa
 Playwright;qa
 Puppeteer;qa
 Jest|Vitest;qa
-Mocha|Chai|Jasmine|Karma;qa
+Mocha;qa
+~=Chai;qa
+~=Jasmine;qa
+~=Karma;qa
 JUnit|Mockito;qa
 pytest|PyTest|unittest;qa
 TestNG;qa
@@ -378,13 +467,20 @@ SoapUI|ReadyAPI;qa
 REST Assured|RestAssured;qa
 Manual Testing|Manual QA|Functional testing|Regression testing|Smoke testing|Sanity testing|UAT|User acceptance testing|Test cases|Test planning|Test execution;qa
 Automation Testing|Test automation|Automated testing|QA automation|Automation framework;qa
-Performance Testing|Load testing|Stress testing|JMeter|Apache JMeter|LoadRunner|Gatling|k6;qa
+Performance Testing|Load testing|Stress testing;qa
+JMeter|Apache JMeter;qa
+LoadRunner;qa
+Gatling;qa
+=k6;qa
 TDD|Test-driven development|Test driven development;qa
-BDD|Behavior-driven development|Cucumber|Gherkin|SpecFlow;qa
+BDD|Behavior-driven development;qa
+Cucumber|Gherkin;qa
+SpecFlow;qa
 API Testing;qa
 Mobile Testing;qa
 Quality Assurance|QA|Software testing|Software quality assurance|SQA|STLC;qa
-Bug Tracking|Defect tracking|Bugzilla|Defect management;qa
+Bug Tracking|Defect tracking|Defect management;qa
+Bugzilla;qa
 ISTQB;qa
 # ---------- design ----------
 Figma|FigJam;design
@@ -461,35 +557,46 @@ Microsoft Project|MS Project;pm
 Primavera P6|Primavera;pm
 PMP|Project Management Professional;pm
 PRINCE2;pm
-CSM|Certified ScrumMaster|Certified Scrum Master|PSM|Professional Scrum Master;pm
+CSM|Certified ScrumMaster|Certified Scrum Master;pm
+PSM|Professional Scrum Master;pm
 Risk Management|Risk assessment|Risk mitigation|Risk analysis;pm
 Change Management|Organizational change|Change control;pm
 Resource Planning|Resource management|Capacity planning;pm
+HR Management|Human Resource Management|Human Resources Management|HR management|HRM;hr
 Budget Management|Budgeting|Budget planning|Cost control|Cost management;finance
 Vendor Management|Vendor relations|Supplier management|Vendor negotiation;ops
 Process Improvement|Continuous improvement|Process optimization|Business process improvement|Workflow optimization;ops
-Six Sigma|Lean Six Sigma|Six Sigma Green Belt|Six Sigma Black Belt|DMAIC;ops
+Six Sigma|Lean Six Sigma|DMAIC;ops
+Six Sigma Green Belt|Lean Six Sigma Green Belt;ops
+Six Sigma Black Belt|Lean Six Sigma Black Belt;ops
 =Lean|Lean methodology|Lean principles|Kaizen|5S|Value stream mapping;ops
 # ---------- marketing ----------
 Digital Marketing|Online marketing|Internet marketing|Digital marketing strategy;marketing
 Search Engine Optimization|SEO|On-page SEO|Off-page SEO|Technical SEO|SEO strategy|Keyword research|Link building;marketing
 Search Engine Marketing|SEM|Paid search|Search ads;marketing
 Pay-Per-Click|PPC|Pay per click|PPC campaigns|CPC;marketing
-Google Ads|Google AdWords|AdWords|Google Ads Editor|Performance Max|PMax;marketing
+Google Ads|Google AdWords|AdWords|Google Ads Editor;marketing
+Performance Max|PMax;marketing
 Microsoft Advertising|Bing Ads|Microsoft Ads;marketing
 Meta Ads|Facebook Ads|Facebook Advertising|Instagram Ads|Meta Business Suite|Facebook Business Manager|Meta Ads Manager|Ads Manager;marketing
 LinkedIn Ads|LinkedIn Campaign Manager|LinkedIn advertising;marketing
 TikTok Ads;marketing
 YouTube Ads|Video ads;marketing
 Twitter Ads|X Ads;marketing
-Programmatic Advertising|Programmatic|Display & Video 360|DV360|The Trade Desk|Display advertising|Display ads;marketing
-Google Analytics|GA4|Google Analytics 4|Universal Analytics|~=GA;marketing
+Programmatic Advertising|Programmatic|Display advertising|Display ads;marketing
+DV360|Display & Video 360;marketing
+The Trade Desk;marketing
+Google Analytics|GA4|Google Analytics 4|~=GA;marketing
+Universal Analytics;marketing
 Google Tag Manager|GTM container|Tag management|Tagging;marketing
 Google Search Console|Search Console|Webmaster Tools;marketing
-Google Business Profile|Google My Business|GMB|~=GBP|Local SEO;marketing
+Google Business Profile|Google My Business|GMB|~=GBP;marketing
+Local SEO;marketing
 Google Merchant Center|Shopping ads|Google Shopping;marketing
 Conversion Rate Optimization|CRO|Conversion optimization|Landing page optimization;marketing
-Landing Pages|Landing page design|Unbounce|Instapage;marketing
+Landing Pages|Landing page design;marketing
+Unbounce;marketing
+Instapage;marketing
 Content Marketing|Content strategy|Content creation|Content planning|Content calendar;marketing
 Copywriting|Ad copy|Copy writing|Copyediting|Copy editing;marketing
 Content Writing|Blog writing|Article writing|Web content writing|Technical writing|Creative writing;marketing
@@ -499,8 +606,13 @@ HubSpot|HubSpot CRM|HubSpot Marketing Hub;marketing
 Marketo|Adobe Marketo;marketing
 Mailchimp;marketing
 Klaviyo;marketing
-Salesforce Marketing Cloud|SFMC|ExactTarget|Pardot|Marketing Cloud;marketing
-Braze|Iterable|CleverTap|MoEngage|WebEngage;marketing
+Salesforce Marketing Cloud|SFMC|ExactTarget|Marketing Cloud;marketing
+Pardot|Marketing Cloud Account Engagement;marketing
+Braze;marketing
+Iterable;marketing
+CleverTap;marketing
+MoEngage;marketing
+WebEngage;marketing
 Social Media Marketing|SMM|Social media management|Social media strategy|Social media|Organic social;marketing
 Social Media Advertising|Paid social|Social ads;marketing
 Influencer Marketing|Creator partnerships|Influencer outreach;marketing
@@ -521,39 +633,67 @@ SEMrush|Semrush;marketing
 Ahrefs;marketing
 Moz;marketing
 Screaming Frog;marketing
-Hootsuite|Sprout Social|~=Buffer;marketing
-WordPress|WooCommerce|Elementor;web
+Hootsuite;marketing
+Sprout Social;marketing
+~=Buffer;marketing
+WordPress;web
+WooCommerce;web
+Elementor;web
 Shopify|Shopify Plus;web
-Webflow|Wix|Squarespace;web
-E-commerce|Ecommerce|E-commerce management|Online retail|Marketplace management|Amazon Seller Central|Flipkart Seller Hub;marketing
-CMS|Content management systems|Drupal|Joomla|Contentful|Strapi|Sanity;web
+Webflow;web
+=Wix;web
+Squarespace;web
+E-commerce|Ecommerce|E-commerce management|Online retail|Marketplace management;marketing
+Amazon Seller Central;marketing
+Flipkart Seller Hub;marketing
+CMS|Content management systems;web
+Drupal;web
+Joomla;web
+Contentful;web
+Strapi;web
+Sanity.io|~=Sanity;web
 Marketing Strategy|Marketing plans|Marketing planning|Integrated marketing;marketing
 Customer Segmentation|Segmentation|Audience targeting|Targeting|Retargeting|Remarketing;marketing
 Customer Retention|Retention marketing|Churn reduction|Loyalty programs;marketing
 Growth Hacking|Viral marketing|Referral programs;marketing
 Mobile Marketing|SMS marketing|Push notifications|WhatsApp marketing;marketing
 Trade Marketing|Channel marketing|Retail marketing|Shopper marketing|Merchandising|Visual merchandising;marketing
-UTM Tracking|UTM parameters|Conversion tracking|Pixel tracking|Meta Pixel|Server-side tracking|Conversions API;marketing
-Call Tracking|CallRail|DNI;marketing
+UTM Tracking|UTM parameters|Conversion tracking|Pixel tracking|Server-side tracking;marketing
+Meta Pixel|Facebook Pixel;marketing
+Conversions API|Meta Conversions API;marketing
+Call Tracking|DNI;marketing
+CallRail;marketing
 Marketing Operations|MOps|Marketing ops;marketing
 # ---------- sales and customer ----------
 B2B Sales|B2B|Enterprise sales|Business-to-business;sales
 B2C Sales|B2C|Retail sales|Consumer sales;sales
 Inside Sales|Tele sales|Telesales|Telemarketing;sales
 Field Sales|Outside sales|Territory sales|Territory management;sales
-SaaS Sales|Software sales|Solution selling|Consultative selling|Value selling|SPIN selling|MEDDIC|MEDDPICC|Challenger sale;sales
+SaaS Sales|Software sales;sales
+Solution Selling|Solution selling|Consultative selling|Value selling;sales
+SPIN Selling|SPIN selling;sales
+MEDDIC|MEDDPICC;sales
+Challenger Sale|Challenger sale|Challenger selling;sales
 Business Development|BD|New business development|Partnerships|Strategic partnerships|Alliances;sales
 Account Management|Key account management|KAM|Client relationship management|Strategic accounts;sales
-Lead Qualification|Prospecting|Cold calling|Cold emailing|Outbound sales|Outbound prospecting|Sales prospecting;sales
+Sales Prospecting|Prospecting|Cold calling|Cold emailing|Outbound sales|Outbound prospecting|Sales prospecting;sales
+Lead Qualification|Lead qualification|Qualifying leads|BANT;sales
 Sales Pipeline|Pipeline management|Deal management|Sales cycle|Closing deals;sales
 Negotiation|Negotiation skills|Contract negotiation|Commercial negotiation;soft
-Salesforce|SFDC|Salesforce CRM|Sales Cloud|Service Cloud|Salesforce.com;sales
+Salesforce|SFDC|Salesforce CRM|Sales Cloud|Salesforce.com;sales
+Service Cloud|Salesforce Service Cloud;sales
 CRM|CRM software|Customer relationship management|CRM systems;sales
 Zoho CRM|Zoho;sales
 Pipedrive;sales
 Freshsales|Freshworks CRM;sales
 Microsoft Dynamics|Dynamics 365|Dynamics CRM|Dynamics 365 CRM;sales
-Sales Operations|Sales ops|Revenue operations|RevOps|Sales enablement tools|Outreach.io|Salesloft|Gong|Apollo.io|ZoomInfo|LinkedIn Sales Navigator|Sales Navigator;sales
+Sales Operations|Sales ops|Revenue operations|RevOps|Sales enablement tools;sales
+Outreach.io;sales
+Salesloft;sales
+~=Gong|Gong.io;sales
+Apollo.io;sales
+ZoomInfo;sales
+LinkedIn Sales Navigator|Sales Navigator;sales
 Channel Sales|Channel partners|Distributor management|Dealer management|Distribution management;sales
 Upselling|Cross-selling|Upsell|Cross-sell|Expansion revenue;sales
 Revenue Growth|Revenue targets|Quota attainment|Sales targets|Target achievement;sales
@@ -612,8 +752,12 @@ Financial Risk Management|Market risk|Operational risk|Liquidity risk|Basel;fina
 Compliance|Regulatory compliance|Compliance management|Policy compliance;legal
 AML|Anti-money laundering|KYC|Know your customer|CDD|EDD|Transaction monitoring|Sanctions screening;finance
 Bloomberg Terminal|Bloomberg;finance
-Capital IQ|S&P Capital IQ|FactSet|PitchBook|Refinitiv|Eikon;finance
-Chartered Accountant|CA Final|CA Inter|CA Intermediate|ICAI;finance
+Capital IQ|S&P Capital IQ;finance
+FactSet;finance
+PitchBook;finance
+Refinitiv|Eikon|Refinitiv Eikon;finance
+Chartered Accountant|CA Final|ICAI;finance
+CA Intermediate|CA Inter;finance
 CPA|Certified Public Accountant;finance
 CFA|Chartered Financial Analyst|CFA Level 1|CFA Level I|CFA Level 2|CFA Level II|CFA Level 3;finance
 ACCA;finance
@@ -624,8 +768,12 @@ Revenue Recognition|ASC 606|IFRS 15;finance
 Fixed Assets|Fixed asset accounting|Depreciation;finance
 Expense Management|Expense reports|T&E;finance
 Financial Planning (personal)|Personal finance|Wealth planning|Mutual funds|Stock market|Equity markets|Derivatives|Options trading|Futures;finance
-Fintech|Payments|Digital payments|UPI|Payment gateways|Stripe|Razorpay|PayPal;finance
-Blockchain|Web3|Smart contracts|Ethereum|Cryptocurrency|Crypto|DeFi|NFT;backend
+Fintech|Payments|Digital payments|UPI|Payment gateways;finance
+Stripe;finance
+Razorpay;finance
+PayPal;finance
+Blockchain|Web3|Smart contracts|Cryptocurrency|Crypto|DeFi|NFT;backend
+Ethereum|Solidity;backend
 # ---------- human resources ----------
 Recruitment|Recruiting|End-to-end recruitment|Full-cycle recruiting|Full cycle recruitment|Talent acquisition;hr
 Sourcing|Candidate sourcing|Talent sourcing|Boolean search|Headhunting|Executive search;hr
@@ -633,12 +781,21 @@ Technical Recruiting|Tech recruitment|IT recruitment;hr
 Campus Recruitment|Campus hiring|University recruiting|Graduate recruitment;hr
 Interviewing|Interview scheduling|Candidate screening|Phone screening|Structured interviews;hr
 Employee Onboarding|Employee onboarding|Onboarding|Induction|Offboarding;hr
-Applicant Tracking Systems|ATS|Greenhouse ATS|Lever ATS|iCIMS|Taleo|SmartRecruiters|=Workable;hr
+Applicant Tracking Systems|ATS;hr
+Greenhouse ATS;hr
+Lever ATS;hr
+iCIMS;hr
+Taleo;hr
+SmartRecruiters;hr
+=Workable;hr
 HRIS|HRMS|HR systems|Human resource information system;hr
 Workday HCM|=Workday|Workday HR;hr
 SAP SuccessFactors|SuccessFactors;hr
 BambooHR;hr
-Darwinbox|Keka|greytHR|Zoho People;hr
+Darwinbox;hr
+Keka;hr
+greytHR;hr
+Zoho People;hr
 Employee Relations|Employee grievances|Grievance handling|Disciplinary procedures|Industrial relations;hr
 Performance Management|Performance appraisals|Performance reviews|Appraisals|KRA|KPI setting;hr
 Compensation and Benefits|C&B|Compensation|Benefits administration|Total rewards|Salary benchmarking;hr
@@ -652,7 +809,11 @@ HR Operations|HR ops|HR administration|Employee lifecycle|Personnel administrati
 Talent Management|Succession planning|Career development|Talent development|Workforce planning;hr
 Diversity and Inclusion|DEI|D&I|Diversity equity and inclusion;hr
 Employer Branding|Recruitment marketing|Candidate experience;hr
-SHRM-CP|SHRM-SCP|PHR|SPHR|CIPD;hr
+SHRM-CP|SHRM Certified Professional;hr
+SHRM-SCP|SHRM Senior Certified Professional;hr
+=PHR;hr
+=SPHR;hr
+CIPD;hr
 # ---------- operations and supply chain ----------
 Supply Chain Management|Supply chain|SCM|End-to-end supply chain;ops
 Logistics|Logistics management|Transportation management|Freight|Last-mile delivery|Last mile;ops
@@ -681,24 +842,45 @@ Order Management|Order processing|Sales order processing;ops
 Data Entry|Typing|Back office|Back-office operations|MIS|MIS reporting;office
 # ---------- healthcare and life sciences ----------
 Patient Care|Patient management|Patient safety|Bedside care;health
-Nursing|Registered nurse|~=RN|Critical care|ICU|Emergency nursing|Clinical nursing;health
+Nursing|Registered nurse|~=RN|Clinical nursing|Ward nursing;health
+Critical Care Nursing|Critical care|Critical care nursing|ICU|ICU nursing|Intensive care|Intensive care unit|CCU|NICU|PICU;health
+Emergency Nursing|Emergency nursing|ER nursing|Emergency department|Trauma nursing;health
 Clinical Research|Clinical trials|CRA|Clinical data management|CDM|Clinical operations;health
 Good Clinical Practice|ICH-GCP|ICH GCP;health
 Pharmacovigilance|Drug safety|Adverse event reporting;health
 Regulatory Affairs|Regulatory submissions|FDA submissions|CDSCO|EMA submissions;health
-Medical Coding|ICD-10|ICD-10-CM|CPT coding|CPT|HCPCS|CPC certification;health
+Medical Coding|ICD-10|ICD-10-CM|CPT coding|CPT|HCPCS;health
+CPC Certification|CPC certification|Certified Professional Coder;health
 Medical Billing|Revenue cycle management|RCM|AR calling|Denial management;health
-EHR|EMR|Electronic health records|Electronic medical records|Epic|Epic Systems|Cerner|Meditech;health
+EHR|EMR|Electronic health records|Electronic medical records;health
+Epic Systems|Epic EHR|Epic EMR|~=Epic;health
+Cerner;health
+Meditech;health
 Healthcare Administration|Hospital administration|Healthcare management|Health administration;health
 Pharmacy|Pharmacist|Dispensing|Pharmaceutical sales|Medical representative;health
-Laboratory Skills|Lab techniques|PCR|ELISA|Western blot|Cell culture|Microbiology|Molecular biology|Biochemistry|Chromatography|HPLC|Spectroscopy;health
+Laboratory Skills|Lab techniques;health
+PCR|qPCR|RT-PCR;health
+ELISA;health
+Western Blot|Western blot;health
+Cell Culture|Cell culture;health
+Microbiology;health
+Molecular Biology|Molecular biology;health
+Biochemistry;health
+Chromatography;health
+HPLC;health
+Spectroscopy;health
 Bioinformatics|Genomics|NGS|Sequence analysis;health
-BLS|ACLS|PALS|CPR|First aid;health
+BLS|Basic Life Support|Basic life support;health
+ACLS|Advanced Cardiovascular Life Support|Advanced Cardiac Life Support;health
+=PALS|Pediatric Advanced Life Support|Paediatric Advanced Life Support;health
+CPR|Cardiopulmonary resuscitation;health
+First Aid|First aid;health
 Phlebotomy;health
 Physiotherapy|Physical therapy|Rehabilitation;health
 Public Health|Epidemiology|Biostatistics;health
 Medical Devices|ISO 13485|Medical device regulation|MDR;health
-GMP|Good Manufacturing Practice|cGMP|GLP|Good Laboratory Practice;health
+GMP|Good Manufacturing Practice|cGMP;health
+GLP|Good Laboratory Practice;health
 # ---------- legal ----------
 Legal Research|Case law research|Legal analysis;legal
 Contract Drafting|Legal drafting|Contract review;legal
@@ -715,8 +897,15 @@ Teaching|Lecturing|Classroom teaching;edu
 Curriculum Development|Curriculum design|Syllabus design|Course design;edu
 Lesson Planning|Lesson plans;edu
 Classroom Management;edu
-Instructional Design|ADDIE|~=Storyline|Articulate Storyline|Articulate 360|Captivate|eLearning development|E-learning;edu
-Learning Management Systems|LMS|Moodle|Canvas LMS|Blackboard|Google Classroom|TalentLMS;edu
+Instructional Design|ADDIE|eLearning development|E-learning;edu
+Articulate Storyline|Articulate 360|~=Storyline;edu
+Adobe Captivate|~=Captivate;edu
+Learning Management Systems|LMS;edu
+Moodle;edu
+Canvas LMS;edu
+Blackboard Learn|~=Blackboard;edu
+Google Classroom;edu
+TalentLMS;edu
 Tutoring|Mentoring students|Academic coaching;edu
 Educational Technology|EdTech;edu
 Student Counseling|Career counseling|Admissions counseling;edu
@@ -728,38 +917,73 @@ SolidWorks|SolidWorks CAD;eng
 CATIA|CATIA V5;eng
 Creo|PTC Creo|Pro/E|Pro Engineer;eng
 Siemens NX|Unigraphics|NX CAD;eng
-Fusion 360|Autodesk Fusion 360|~=Inventor|Autodesk Inventor;eng
-ANSYS|ANSYS Fluent|FEA|Finite element analysis|CFD|Computational fluid dynamics|Abaqus;eng
+Fusion 360|Autodesk Fusion 360;eng
+Autodesk Inventor|~=Inventor;eng
+ANSYS|ANSYS Fluent;eng
+Abaqus;eng
+FEA|Finite element analysis|Finite Element Analysis;eng
+CFD|Computational fluid dynamics|Computational Fluid Dynamics;eng
 Simulink;eng
 GD&T|Geometric dimensioning and tolerancing;eng
 CAD|CAD design|CAD modeling|CAD/CAM|CAM;eng
 PLC|PLC programming|Siemens PLC|Allen-Bradley|Ladder logic;eng
 SCADA|HMI|DCS;eng
-Embedded Systems|Embedded C|Embedded software|Firmware|Firmware development|RTOS|FreeRTOS|Microcontrollers|ARM Cortex|STM32|AVR|8051;eng
-PCB Design|PCB layout|Altium|Altium Designer|KiCad|Eagle PCB|OrCAD;eng
+Embedded Systems|Embedded C|Embedded software|Firmware|Firmware development|Microcontrollers;eng
+FreeRTOS|RTOS;eng
+ARM Cortex|ARM Cortex-M;eng
+STM32;eng
+~=AVR;eng
+8051 Microcontroller|~8051;eng
+PCB Design|PCB layout|Eagle PCB;eng
+Altium Designer|Altium;eng
+KiCad;eng
+OrCAD;eng
 VLSI|ASIC design|RTL design|Physical design|Static timing analysis|~=STA|~=DFT;eng
-Verilog|SystemVerilog|UVM;eng
+Verilog;eng
+SystemVerilog;eng
+UVM;eng
 VHDL;eng
-FPGA|Xilinx|Vivado|Intel FPGA|Quartus;eng
+FPGA|Xilinx|Intel FPGA;eng
+Vivado|Xilinx Vivado;eng
+Quartus|Intel Quartus;eng
 Arduino;eng
 Raspberry Pi;eng
-Internet of Things|IoT|IIoT|MQTT|Zigbee|LoRaWAN;eng
-Robotics|ROS|Robot Operating System|Motion planning|Industrial robotics;eng
+Internet of Things|IoT|IIoT;eng
+MQTT;eng
+Zigbee;eng
+LoRaWAN|=LoRa;eng
+Robotics|Motion planning|Industrial robotics;eng
+ROS|Robot Operating System;eng
 CNC|CNC programming|CNC machining|G-code;eng
 HVAC|HVAC design|MEP|Mechanical electrical plumbing;eng
-Structural Analysis|Structural engineering|Structural design|STAAD Pro|STAAD.Pro|ETABS|SAP2000|Tekla;eng
-Revit|BIM|Building information modeling|Navisworks;eng
+Structural Analysis|Structural engineering|Structural design;eng
+STAAD Pro|STAAD.Pro;eng
+ETABS;eng
+SAP2000;eng
+Tekla|Tekla Structures;eng
+Revit;eng
+BIM|Building information modeling|Building Information Modeling;eng
+Navisworks;eng
 Civil Engineering|Construction management|Site engineering|Quantity surveying|Cost estimation|BOQ;eng
-Electrical Engineering|Electrical design|Power systems|Switchgear|Substation|Transformers|ETAP|Load flow;eng
+Electrical Engineering|Electrical design|Power systems|Switchgear|Substation|Transformers|Load flow;eng
+ETAP;eng
 Electronics|Analog circuits|Digital circuits|Circuit design|Signal processing|RF design|Antenna design;eng
 Mechanical Engineering|Machine design|Product development (mechanical)|Thermodynamics|Heat transfer|Fluid mechanics;eng
-Automotive Engineering|Vehicle dynamics|Powertrain|AUTOSAR|CAN bus|ADAS|EV|Electric vehicles|Battery management systems|BMS;eng
-Chemical Engineering|Process engineering|Process design|Aspen Plus|Aspen HYSYS|HAZOP|P&ID;eng
+Automotive Engineering|Vehicle dynamics|Powertrain|ADAS|EV|Electric vehicles|Battery management systems|BMS;eng
+AUTOSAR;eng
+CAN Bus|CAN bus;eng
+Chemical Engineering|Process engineering|Process design|HAZOP|P&ID;eng
+Aspen Plus;eng
+Aspen HYSYS|HYSYS;eng
 Renewable Energy|Solar energy|Solar PV|Wind energy|Energy management;eng
 Oil and Gas|Petroleum engineering|Drilling|Reservoir engineering;eng
 Aerospace Engineering|Avionics|Aerodynamics|Flight systems;eng
 Telecommunications|Telecom|5G|4G LTE|LTE|~=RAN|Network planning|Optical fiber|OSS/BSS;eng
-Surveying|Land surveying|GIS|ArcGIS|QGIS|Remote sensing;eng
+Surveying|Land surveying;eng
+GIS;eng
+ArcGIS;eng
+QGIS;eng
+Remote Sensing|Remote sensing;eng
 Metrology|Calibration|Instrumentation|Control systems;eng
 # ---------- office and general tools ----------
 Microsoft Office|MS Office|Microsoft Office Suite|Office 365|Microsoft 365|M365;office
@@ -772,10 +996,17 @@ SharePoint|SharePoint Online;office
 Power Automate|Microsoft Flow|Power Apps|Power Platform;office
 Google Workspace|G Suite|GSuite|Google Docs|Google Slides|Google Drive;office
 ~=Slack;office
-Zapier|Make.com|Integromat|n8n|Workflow automation|No-code automation|IFTTT;office
+Zapier;office
+Make.com|Integromat;office
+n8n;office
+IFTTT;office
+Workflow Automation|Workflow automation|No-code automation;office
 Airtable;office
 Google Apps Script|Apps Script;lang
-RPA|Robotic process automation|UiPath|Automation Anywhere|Blue Prism;office
+RPA|Robotic process automation;office
+UiPath;office
+Automation Anywhere;office
+Blue Prism;office
 Documentation|Technical documentation|Process documentation|SOPs|Standard operating procedures|Report writing;office
 Calendar Management|Scheduling|Travel arrangements|Diary management|Executive support|Administrative support;office
 Bookkeeping Software|Billing software;office

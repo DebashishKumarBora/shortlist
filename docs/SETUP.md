@@ -40,14 +40,26 @@ Your upload in step 2 may have started a run already. If it shows a red cross, t
 
 From then on it runs by itself at 17 minutes past every hour.
 
-## 5. Install it on your iPhone
+## 5. Update to a new version
+
+New versions come as an update zip that holds only the files that changed. The .github folder is not in it, because the workflows did not change.
+
+1. Unzip the update zip on your computer and open the **shortlist** folder inside it.
+2. On your repository page, click the **Add file** button (to the left of the green **Code** button), then **Upload files**.
+3. Select everything inside the shortlist folder with Ctrl+A and drag it onto the page. Wait until every file is listed.
+4. Scroll down and click the green **Commit changes** button.
+5. Open the **Actions** tab. A **Job Radar** run starts by itself within a minute, because the update changed the code. When it shows a green tick, open your dashboard and refresh the page.
+
+The first crawl after an update can take the full 28 minutes: it reads new boards first and upgrades every saved job once. The next hourly runs finish the rest.
+
+## 6. Install it on your iPhone
 
 1. Open the link in Safari.
 2. Tap **Share**, then **Add to Home Screen**.
 
 ## Good to know
 
-- **Your data:** your CV, saved searches and saved jobs stay in each browser. Nothing is uploaded.
+- **Your data:** your CV, your facts, your tailored CVs, saved searches and saved jobs stay in each browser. Nothing is uploaded. Settings, Your data, Download my data keeps a copy.
 - **Auto-pause:** GitHub pauses scheduled workflows in a repository that has had no changes for 60 days. Adding a company through the Sources screen counts as a change. If the radar ever pauses, open Actions and click **Enable workflow**.
 - **Try it on your computer first (optional):**
   1. On your personal laptop, click **Code**, then **Download ZIP**, and unzip it.

@@ -1,10 +1,12 @@
 // The compact row format the index files use, and the decoded shape the app works with.
 import type { Area, Family, Job, JobType, Period, Seniority, SourceId, WorkMode } from './types.ts';
+import { decodeReach, encodeReach, type Reach } from './reach.ts';
 
 export const MODES: WorkMode[] = ['', 'remote', 'hybrid', 'onsite'];
 export const SENIORITY: Seniority[] = ['intern', 'entry', 'mid', 'senior', 'lead', 'manager', 'director', 'exec'];
 export const TYPES: JobType[] = ['', 'full-time', 'part-time', 'contract', 'internship', 'temporary'];
-export const SOURCES: SourceId[] = ['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workable', 'recruitee', 'workday', 'site', 'remotive', 'arbeitnow'];
+// New sources go at the end: rows store the position.
+export const SOURCES: SourceId[] = ['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workable', 'recruitee', 'workday', 'site', 'remotive', 'arbeitnow', 'himalayas', 'remotejobs', 'workingnomads', 'jobicy', 'remoteok', 'fourdayweek'];
 export const FAMILIES: Family[] = ['eng', 'data', 'design', 'product', 'pm', 'marketing', 'sales', 'cs', 'finance', 'hr', 'ops', 'legal', 'health', 'edu', 'hw', 'research', 'consult', 'exec', 'other'];
 export const AREAS: Area[] = ['in', 'us', 'ca', 'uk', 'eu', 'apac', 'mea', 'latam', 'remote', 'xx'];
 export const PERIODS: Period[] = ['year', 'month', 'week', 'day', 'hour'];
@@ -12,7 +14,7 @@ export const PERIODS: Period[] = ['year', 'month', 'week', 'day', 'hour'];
 export type Row = [
   string, string, number, string, string, string, number, number, number,
   [number, number, number, number] | 0, number, number, number, number,
-  number[], number[], number, number, number, number, number, string,
+  number[], number[], number, number, number, number, number, string, string?,
 ];
 
 export interface JobRow {
@@ -38,6 +40,8 @@ export interface JobRow {
   flags: number;
   also: number;
   areas: Area[];
+  /** Remote jobs: where it hires. */
+  reach?: Reach;
   hay?: string;
 }
 
@@ -73,6 +77,7 @@ export function encodeRow(j: Job, label: string, dict: { company(n: string): num
     j.flags,
     j.also ? j.also.length : 0,
     j.areas.join(','),
+    encodeReach(j.reach),
   ];
 }
 
@@ -101,5 +106,6 @@ export function decodeRow(r: Row, d: Dicts): JobRow {
     flags: r[19],
     also: r[20],
     areas: (r[21] ? r[21].split(',') : ['xx']) as Area[],
+    reach: decodeReach(r[22]),
   };
 }

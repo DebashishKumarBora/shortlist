@@ -1,12 +1,13 @@
 // Jobs: search, filter sets, the filter sheet and the job detail sheet.
 import { h, icon, ring, sheet, chip, empty, timeAgo, payRange, fmtInt, toast } from '../ui.ts';
-import { S, rerender, refreshJobs, setFilters, useSet, saveSets, matchOf, toggleSaved, hideJob, hideCompany, nav } from '../main.ts';
+import { S, rerender, refreshJobs, setFilters, useSet, saveSets, matchOf, toggleSaved, hideJob, hideCompany, nav, home, fitRow } from '../main.ts';
+import { fitTag, openWorkSheet, countryName } from './work.ts';
 import { activeCount, emptyFilters, type Filters } from '../../core/filters.ts';
 import type { JobRow } from '../../core/row.ts';
 import { AREAS, FAMILIES, SENIORITY } from '../../core/row.ts';
 import { kb, skillName } from '../../core/kb.ts';
 import { detailOf, getMeta } from '../data.ts';
-import { AREA_LABEL, FAMILY_LABEL, SENIORITY_LABEL, TYPE_LABEL, MODE_LABEL, SOURCE_LABEL, COMPANY_SITES, JOB_BOARDS, LATER_BOARDS, POSTED_CHOICES, CURRENCIES } from '../labels.ts';
+import { AREA_LABEL, FAMILY_LABEL, SENIORITY_LABEL, TYPE_LABEL, MODE_LABEL, SOURCE_LABEL, COMPANY_SITES, JOB_BOARDS, LATER_BOARDS, POSTED_CHOICES, CURRENCIES, BOARD_HOME } from '../labels.ts';
 import type { Area, Family, JobType, Seniority, SourceId, WorkMode } from '../../core/types.ts';
 import { DEGREE_NAMES } from '../../core/types.ts';
 
@@ -39,7 +40,7 @@ export function renderJobs(view: HTMLElement): void {
   );
   view.append(
     h('div', { class: 'page-head' },
-      h('div', null, h('h1', null, 'Jobs'), h('p', { class: 'muted' }, S.meta ? fmtInt(S.meta.totals.jobs) + ' open jobs from ' + fmtInt(S.meta.totals.companies) + ' companies, refreshed every hour' : 'Loading the job index')),
+      h('div', null, h('h1', null, 'Jobs'), h('p', { class: 'muted' }, !S.meta ? 'Loading the job index' : home().length && f.fit !== 'any' ? 'Jobs you can apply to from ' + home().map(countryName).join(' or ') + ', refreshed every hour' : fmtInt(S.meta.totals.jobs) + ' open jobs from ' + fmtInt(S.meta.totals.companies) + ' companies, refreshed every hour')),
     ),
     h('div', { class: 'jobs-bar' },
       h('label', { class: 'searchbar' }, icon('search'), input),
@@ -113,6 +114,7 @@ function quickRow(): HTMLElement {
   const f = S.filters;
   const q = (label: string, on: boolean, change: (f: Filters) => Filters) => chip(label, on, () => apply(change({ ...S.filters })));
   return h('div', { class: 'chip-row quick', role: 'toolbar', 'aria-label': 'Quick filters' },
+    home().length ? q('Can apply', f.fit !== 'any', (x) => ({ ...x, fit: x.fit === 'any' ? 'yes' : 'any' })) : chip('Where can I work?', false, openWorkSheet, 'add'),
     q('Remote', f.modes.length === 1 && f.modes[0] === 'remote', (x) => ({ ...x, modes: x.modes.length === 1 && x.modes[0] === 'remote' ? [] : ['remote'] })),
     q('India', f.countries.includes('IN'), (x) => ({ ...x, countries: x.countries.includes('IN') ? x.countries.filter((c) => c !== 'IN') : [...x.countries, 'IN'] })),
     q('Last 24 hours', f.postedHours === 24, (x) => ({ ...x, postedHours: x.postedHours === 24 ? null : 24 })),
@@ -134,6 +136,11 @@ function listBlock(): HTMLElement {
       note ? h('span', { class: 'muted' }, note) : null,
     ),
   );
+  if (!J.loading && home().length && S.filters.fit === 'yes' && J.unclear) {
+    wrap.append(h('div', { class: 'notice info slim' }, icon('info'), h('div', null, fmtInt(J.unclear) + (J.unclear === 1 ? ' more remote job does' : ' more remote jobs do') + ' not say where they hire. ', h('button', { class: 'link', onclick: () => apply({ ...S.filters, fit: 'maybe' }) }, 'Show them too'))));
+  } else if (!J.loading && home().length && S.filters.fit === 'maybe') {
+    wrap.append(h('div', { class: 'notice info slim' }, icon('info'), h('div', null, 'Including remote jobs that do not say where they hire. Check each one before you apply. ', h('button', { class: 'link', onclick: () => apply({ ...S.filters, fit: 'yes' }) }, 'Hide them'))));
+  }
   if (!J.loading && !J.list.length) {
     wrap.append(empty('No jobs match yet', 'Try fewer filters, or widen the region and dates.', h('button', { class: 'btn', onclick: () => apply({ ...emptyFilters(), sort: S.filters.sort }) }, 'Clear all filters')));
     return wrap;
@@ -154,7 +161,9 @@ export function tags(r: JobRow): HTMLElement[] {
   const out: HTMLElement[] = [];
   const now = Date.now() / 1000;
   if (now - r.posted < 86400 && !(r.flags & 2)) out.push(h('span', { class: 'tag new' }, 'New'));
-  if (r.mode) out.push(h('span', { class: 'tag' }, MODE_LABEL[r.mode as Exclude<WorkMode, ''>]));
+  const ft = fitTag(r);
+  if (ft) out.push(ft);
+  if (r.mode && !(r.mode === 'remote' && ft)) out.push(h('span', { class: 'tag' }, MODE_LABEL[r.mode as Exclude<WorkMode, ''>]));
   if (r.visa === 'yes') out.push(h('span', { class: 'tag good' }, 'Visa sponsor'));
   if (r.type && r.type !== 'full-time') out.push(h('span', { class: 'tag' }, TYPE_LABEL[r.type as Exclude<JobType, ''>]));
   if (r.flags & 1) out.push(h('span', { class: 'tag warn', title: 'This company closed and reopened the same job recently' }, 'Reposted'));
@@ -228,16 +237,18 @@ export async function openJob(r: JobRow): Promise<void> {
     ),
     h('div', { class: 'row-wrap' },
       applyBtn,
+      h('button', { class: 'btn', onclick: () => { s.close(); nav('studio?job=' + r.id); } }, icon('studio'), 'Tailor my CV'),
       h('button', { class: 'btn' + (saved ? ' on' : ''), onclick: (e: Event) => {
         const now = toggleSaved(r);
         (e.currentTarget as HTMLElement).lastChild!.textContent = now ? 'Saved' : 'Save';
         toast(now ? 'Saved' : 'Removed from saved');
       } }, icon('bookmark'), saved ? 'Saved' : 'Save'),
-      S.cv ? h('button', { class: 'btn', onclick: () => { s.close(); nav('ats?job=' + r.id); } }, icon('ats'), 'Full ATS match') : h('button', { class: 'btn', onclick: () => { s.close(); nav('ats'); } }, icon('upload'), 'Add your CV to see your match'),
+      S.cv ? h('button', { class: 'btn ghost', onclick: () => { s.close(); nav('ats?job=' + r.id); } }, icon('ats'), 'Full ATS match') : h('button', { class: 'btn ghost', onclick: () => { s.close(); nav('ats'); } }, icon('upload'), 'Add your CV to see your match'),
     ),
     h('section', { class: 'detail-sec' },
       h('h3', null, 'What they ask for'),
       h('ul', { class: 'facts' },
+        home().length ? h('li', { class: 'fact-fit' }, h('span', null, 'Who can apply'), whoCanApply(r)) : null,
         h('li', null, h('span', null, 'Experience'), h('b', null, r.years >= 0 ? (r.years === 0 ? 'No minimum' : r.years + '+ years') : 'Not stated')),
         h('li', null, h('span', null, 'Education'), h('b', null, r.degree >= 0 ? DEGREE_NAMES[r.degree] : 'Not stated')),
         h('li', null, h('span', null, 'Visa sponsorship'), h('b', null, r.visa === 'yes' ? 'Offered' : r.visa === 'no' ? 'Not offered' : 'Not stated')),
@@ -254,16 +265,30 @@ export async function openJob(r: JobRow): Promise<void> {
   );
   const d = await detailOf(r.id);
   det.innerHTML = '';
+  const evBox = s.body.querySelector('.fit-ev');
+  if (d?.ev && evBox) evBox.textContent = 'The posting says: "' + d.ev + '"';
   if (d) {
     applyBtn.setAttribute('href', d.a || d.u);
     if (d.d) for (const block of d.d.split(/\n{2,}/)) det.append(h('p', null, ...block.split('\n').flatMap((l, i) => (i ? [h('br'), l] : [l]))));
     else det.append(h('p', { class: 'muted' }, 'The full description is on the company site.'));
     if (d.p?.length) det.append(h('h4', null, 'Nice to have'), h('div', { class: 'skill-chips' }, ...d.p.map((x) => h('span', { class: 'skill' }, x))));
-    if (d.src === 'remotive' || d.src === 'arbeitnow') det.append(h('p', { class: 'muted small' }, 'Listing from ' + SOURCE_LABEL[d.src as SourceId] + '. ', h('a', { href: d.u, target: '_blank', rel: 'noopener' }, 'View it on ' + SOURCE_LABEL[d.src as SourceId])));
+    if (JOB_BOARDS.includes(d.src as SourceId)) det.append(h('p', { class: 'muted small credit-line' }, 'Listing from ', h('a', { href: BOARD_HOME[d.src as SourceId] || d.u, target: '_blank', rel: 'noopener' }, SOURCE_LABEL[d.src as SourceId]), '. ', h('a', { href: d.u, target: '_blank', rel: 'noopener' }, 'View it on ' + SOURCE_LABEL[d.src as SourceId])));
   } else {
     applyBtn.setAttribute('href', '#');
     det.append(h('p', { class: 'muted' }, 'Details for this job are not in the index yet.'));
   }
+}
+
+function whoCanApply(r: JobRow): HTMLElement {
+  const f = fitRow(r);
+  const tone = f.fit === 'yes' ? 'ok' : f.fit === 'maybe' ? 'warn' : 'bad';
+  const head = f.fit === 'yes' ? 'You can apply' : f.fit === 'maybe' ? 'Check before you apply' : 'Not open to you';
+  const how = f.basis === 'remote-stated' ? 'From the job location.' : f.basis === 'remote-read' ? 'From the job description.' : f.basis === 'remote-guess' ? 'A guess from clues in the description.' : f.basis === 'remote-hours' ? 'The posting asks only for working hours, and yours fit.' : '';
+  return h('div', { class: 'fit-box tone-' + tone },
+    h('b', null, head),
+    h('span', null, f.why + '. ' + how),
+    h('small', { class: 'fit-ev muted' }),
+  );
 }
 
 // ---------- filter sheet ----------
@@ -317,8 +342,12 @@ export function openFilters(): void {
     const meta = getMeta();
     const areasPresent = AREAS.filter((a) => meta?.counts[a]);
     const famsPresent = FAMILIES.filter((fam) => areasPresent.some((a) => meta?.counts[a]?.[fam]));
+    const fitSeg = (v: Filters['fit'], label: string) => h('button', { class: 'seg' + (f.fit === v ? ' on' : ''), 'aria-pressed': f.fit === v ? 'true' : 'false', onclick: () => { f.fit = v; draw(); } }, label);
     s.body.append(
       group('Where',
+        home().length
+          ? h('div', { class: 'field' }, h('span', null, 'Show'), h('div', { class: 'segs' }, fitSeg('yes', 'Jobs I can apply to'), fitSeg('maybe', 'Also unclear remote'), fitSeg('any', 'All jobs')), h('button', { class: 'link small', onclick: () => { s.close(); openWorkSheet(); } }, 'Working from ' + home().map(countryName).join(', ') + '. Change'))
+          : h('button', { class: 'btn small', onclick: () => { s.close(); openWorkSheet(); } }, icon('pin', 'ico ico-xs'), 'Set where you can work'),
         multi(areasPresent as Area[], AREA_LABEL, 'areas'),
         chipsInput('Countries', f.countries.map((c) => K.countries.get(c)?.name || c), 'Type a country', countryNames, (v) => { f.countries = v.map((n) => nameToCc.get(n) || n.toUpperCase().slice(0, 2)); }),
         chipsInput('Cities', f.cities, 'Type a city, then Enter', Array.from(new Set(Array.from(K.cities.values()).map((c) => c.name))).sort(), (v) => { f.cities = v; }),

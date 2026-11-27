@@ -1,7 +1,9 @@
 // Adapters for company career boards that publish open job feeds.
 import type { RawJob } from '../core/types.ts';
 import { HttpError } from './http.ts';
-import type { Adapter, Board, ListContext, ListResult } from './types.ts';
+import type { Adapter, Board, FocusState, ListContext, ListResult } from './types.ts';
+import { kb } from '../core/kb.ts';
+import { parseLocation } from '../core/location.ts';
 
 const str = (v: unknown): string => (typeof v === 'string' ? v : v == null ? '' : String(v));
 const time = (v: unknown): number | undefined => {
@@ -150,22 +152,20 @@ export const smartrecruiters: Adapter = {
   pageUrl: (b) => 'https://jobs.smartrecruiters.com/' + b.token,
   async list(b: Board, ctx: ListContext): Promise<ListResult> {
     const jobs: RawJob[] = [];
-    let offset = 0;
-    let total = Infinity;
-    let pages = 0;
-    while (offset < total && pages < Math.max(1, ctx.maxPages)) {
-      const data: any = await ctx.http.json('https://api.smartrecruiters.com/v1/companies/' + encodeURIComponent(b.token) + '/postings?limit=100&offset=' + offset);
-      const content: any[] = Array.isArray(data?.content) ? data.content : [];
-      total = Number(data?.totalFound) || content.length;
+    const seen = new Set<string>();
+    const read = (content: any[]) => {
       for (const p of content) {
+        const id = str(p.id);
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
         const l = p.location || {};
         jobs.push({
           src: 'smartrecruiters',
           board: b.token,
-          sid: str(p.id),
+          sid: id,
           company: str(p.company?.name) || b.name,
           title: str(p.name),
-          url: 'https://jobs.smartrecruiters.com/' + b.token + '/' + str(p.id),
+          url: 'https://jobs.smartrecruiters.com/' + b.token + '/' + id,
           location: [str(l.city), str(l.region), str(l.country).toUpperCase()].filter(Boolean).join(', '),
           country: str(l.country).toUpperCase() || undefined,
           remote: l.remote === true ? true : null,
@@ -174,14 +174,42 @@ export const smartrecruiters: Adapter = {
           dept: str(p.department?.label || p.function?.label) || undefined,
           employmentType: str(p.typeOfEmployment?.label) || undefined,
           levelHint: str(p.experienceLevel?.label) || undefined,
-          detailRef: str(p.id),
+          detailRef: id,
         });
       }
+    };
+    const base = 'https://api.smartrecruiters.com/v1/companies/' + encodeURIComponent(b.token) + '/postings?limit=100';
+    // Focus pass: the countries someone can work in, read in full over a few runs.
+    let focusState: FocusState | undefined;
+    if (ctx.focus?.length) {
+      const fx: FocusState = { ...(ctx.focusState || { at: ctx.now, off: 0 }) };
+      let off = fx.off || 0;
+      let total = Infinity;
+      for (let pages = 0; pages < (ctx.focusPages ?? 3) && off < total; pages++) {
+        const data: any = await ctx.http.json(base + '&offset=' + off + '&country=' + ctx.focus.map((c) => c.toLowerCase()).join(','));
+        const content: any[] = Array.isArray(data?.content) ? data.content : [];
+        total = Number(data?.totalFound) || content.length;
+        read(content);
+        off += 100;
+        if (!content.length) break;
+      }
+      fx.off = off >= total ? 0 : off;
+      fx.at = ctx.now;
+      focusState = fx;
+    }
+    let offset = 0;
+    let total = Infinity;
+    let pages = 0;
+    while (offset < total && pages < Math.max(1, ctx.maxPages)) {
+      const data: any = await ctx.http.json(base + '&offset=' + offset);
+      const content: any[] = Array.isArray(data?.content) ? data.content : [];
+      total = Number(data?.totalFound) || content.length;
+      read(content);
       offset += 100;
       pages++;
       if (!content.length) break;
     }
-    return { jobs, complete: offset >= total };
+    return { jobs, complete: offset >= total && !ctx.focus?.length ? true : offset >= total, focusState };
   },
   async detail(b, job, http) {
     const d: any = await http.json('https://api.smartrecruiters.com/v1/companies/' + encodeURIComponent(b.token) + '/postings/' + encodeURIComponent(job.detailRef || job.sid));
@@ -291,38 +319,66 @@ export const workday: Adapter = {
   async list(b: Board, ctx: ListContext): Promise<ListResult> {
     const w = wd(b);
     const url = w.base + '/wday/cxs/' + w.tenant + '/' + w.site + '/jobs';
+    const post = (body: unknown): Promise<any> => ctx.http.json(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const jobs: RawJob[] = [];
+    const seen = new Set<string>();
+    const read = (list: any[]): number => {
+      let old = 0;
+      for (const p of list) {
+        const path = str(p.externalPath);
+        if (!path) continue;
+        if (/30\+/.test(str(p.postedOn))) old++;
+        const sid = path.split('_').pop() || path;
+        if (seen.has(sid)) continue;
+        seen.add(sid);
+        jobs.push({
+          src: 'workday',
+          board: b.token,
+          sid,
+          company: b.name,
+          title: str(p.title),
+          url: w.base + '/' + w.site + path,
+          location: str(p.locationsText),
+          posted: workdayAge(str(p.postedOn), ctx.now),
+          detailRef: path,
+        });
+      }
+      return old;
+    };
+    // Focus pass: find the site's own country filter once a week, then read those jobs in full over a few runs.
+    let focusState: FocusState | undefined;
+    let firstPage: any;
+    if (ctx.focus?.length) {
+      let fx: FocusState | undefined = ctx.focusState ? { ...ctx.focusState } : undefined;
+      if (!fx || ctx.now - fx.at > 7 * 86400) {
+        firstPage = await post({ appliedFacets: {}, limit: 20, offset: 0, searchText: '' });
+        fx = { ...workdayFocusFacet(firstPage?.facets, ctx.focus), at: ctx.now, off: 0 };
+      }
+      if (fx.p && fx.ids?.length) {
+        let off = fx.off || 0;
+        let total = Infinity;
+        for (let pages = 0; pages < (ctx.focusPages ?? 10) && off < total; pages++) {
+          const d: any = await post({ appliedFacets: { [fx.p]: fx.ids }, limit: 20, offset: off, searchText: '' });
+          if (typeof d?.total === 'number') total = d.total;
+          const list: any[] = Array.isArray(d?.jobPostings) ? d.jobPostings : [];
+          if (!list.length) break;
+          read(list);
+          off += 20;
+        }
+        fx.off = off >= total ? 0 : off;
+      }
+      focusState = fx;
+    }
     let offset = ctx.cursor || 0;
     let total = Infinity;
     let pages = 0;
     let sawOldPage = false;
     while (pages < ctx.maxPages && offset < total) {
-      const data: any = await ctx.http.json(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ appliedFacets: {}, limit: 20, offset, searchText: '' }),
-      });
+      const data: any = offset === 0 && firstPage ? firstPage : await post({ appliedFacets: {}, limit: 20, offset, searchText: '' });
       if (typeof data?.total === 'number') total = data.total;
       const list: any[] = Array.isArray(data?.jobPostings) ? data.jobPostings : [];
       if (!list.length) break;
-      let old = 0;
-      for (const p of list) {
-        const path = str(p.externalPath);
-        if (!path) continue;
-        const posted = workdayAge(str(p.postedOn), ctx.now);
-        if (/30\+/.test(str(p.postedOn))) old++;
-        jobs.push({
-          src: 'workday',
-          board: b.token,
-          sid: path.split('_').pop() || path,
-          company: b.name,
-          title: str(p.title),
-          url: w.base + '/' + w.site + path,
-          location: str(p.locationsText),
-          posted,
-          detailRef: path,
-        });
-      }
+      const old = read(list);
       offset += 20;
       pages++;
       if (old === list.length) {
@@ -331,7 +387,7 @@ export const workday: Adapter = {
       }
     }
     const done = offset >= total || sawOldPage;
-    return { jobs, complete: false, cursor: done ? 0 : offset };
+    return { jobs, complete: false, cursor: done ? 0 : offset, focusState };
   },
   async detail(b, job, http) {
     const w = wd(b);
@@ -352,3 +408,38 @@ export const workday: Adapter = {
     };
   },
 };
+
+/** Finds a Workday site's filter for the focus countries: its country filter if it has one, otherwise matching city filters. */
+export function workdayFocusFacet(facets: unknown, focus: string[]): { p?: string; ids?: string[] } {
+  const K = kb();
+  const names = new Set(focus.map((cc) => (K.countries.get(cc)?.name || cc).toLowerCase()));
+  let country: { p: string; ids: string[] } | undefined;
+  let loc: { p: string; ids: string[] } | undefined;
+  const walk = (list: any[]) => {
+    for (const f of list) {
+      const p = str(f?.facetParameter);
+      const vals: any[] = Array.isArray(f?.values) ? f.values : [];
+      if (vals.some((v) => Array.isArray(v?.values))) {
+        walk(vals);
+        continue;
+      }
+      if (!p || !vals.length) continue;
+      if (/country/i.test(p)) {
+        const ids = vals.filter((v) => names.has(str(v?.descriptor).toLowerCase().trim())).map((v) => str(v?.id)).filter(Boolean);
+        if (ids.length && !country) country = { p, ids };
+      } else if (/location/i.test(p) && !/type|remote|time/i.test(p)) {
+        const ids = vals
+          .filter((v) => {
+            const d = str(v?.descriptor);
+            if (focus.some((cc) => new RegExp('\\b' + (K.countries.get(cc)?.name || cc) + '\\b', 'i').test(d))) return true;
+            return parseLocation(d).places.some((pl) => pl.country && focus.includes(pl.country));
+          })
+          .map((v) => str(v?.id))
+          .filter(Boolean);
+        if (ids.length && !loc) loc = { p, ids: ids.slice(0, 60) };
+      }
+    }
+  };
+  walk(Array.isArray(facets) ? facets : []);
+  return country || loc || {};
+}

@@ -1,11 +1,11 @@
 {
   "name": "shortlist",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "Debashish Kumar Bora",
-  "description": "Shortlist, Phase 1: Job Radar finds jobs across thousands of company career sites every hour, and an ATS check reads your CV the way strict, standard and smart parsers do. Free on GitHub Actions and GitHub Pages.",
+  "description": "Shortlist, Phase 2: Job Radar finds jobs across thousands of company career sites every hour and shows the ones you can apply to; the ATS check reads your CV like strict, standard and smart parsers; the CV studio tailors a truthful CV and cover letter for each job. Free on GitHub Actions and GitHub Pages.",
   "homepage": "https://debashishkumarbora.github.io/shortlist/",
   "repository": {
     "type": "git",
@@ -24,7 +24,8 @@
     "e2e": "node test/e2e/app.e2e.mjs",
     "eval": "node scripts/gen-kb.mjs && tsx scripts/ats-eval.ts",
     "test:cvs": "node scripts/make-test-cvs.mjs",
-    "typecheck": "node scripts/gen-kb.mjs && tsc -p tsconfig.json"
+    "typecheck": "node scripts/gen-kb.mjs && tsc -p tsconfig.json",
+    "eval:studio": "node scripts/gen-kb.mjs && tsx scripts/studio-eval.ts"
   },
   "dependencies": {
     "fflate": "^0.8.3",

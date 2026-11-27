@@ -24,7 +24,8 @@ export const ACTION_VERBS = new Set(
     'served set shaped shipped simplified sold solved spearheaded specified standardized steered streamlined strengthened ' +
     'structured succeeded supervised supported surpassed surveyed sustained synthesized systematized tailored targeted taught ' +
     'tested tracked trained transformed translated tripled troubleshot uncovered unified upgraded used utilized validated ' +
-    'verified visualized won wrote').split(/\s+/),
+    'verified visualized won wrote ran cleaned hosted sourced answered drafted modelled scoped shortlisted pitched closed ' +
+    'tuned benchmarked prospected qualified upsold cross-sold localized translated illustrated photographed filmed').split(/\s+/),
 );
 
 export const WEAK_STARTS = [

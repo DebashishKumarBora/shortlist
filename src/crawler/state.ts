@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import type { Job } from '../core/types.ts';
-import type { Board } from '../sources/types.ts';
+import type { Board, FocusState } from '../sources/types.ts';
 
 export interface BoardState {
   last?: number;
@@ -14,6 +14,11 @@ export interface BoardState {
   cursor?: number;
   gone?: boolean;
   added?: number;
+  /** focus pass progress (Workday, SmartRecruiters) */
+  fx?: FocusState;
+  /** the company's real name, when the seed list only had a short code */
+  name?: string;
+  nameAt?: number;
 }
 
 export interface Stored extends Job {

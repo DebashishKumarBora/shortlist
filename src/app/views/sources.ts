@@ -24,32 +24,46 @@ export function renderSources(view: HTMLElement): void {
     loadSources().then((r) => {
       rows = r;
       loading = false;
-      if (S.route === 'sources') rerender();
+      // Refresh only what depends on the list, so a link you are typing is never replaced mid-word.
+      if (S.route !== 'sources') return;
+      const live = document.querySelector('.view-sources');
+      if (!live) return rerender();
+      for (const [cls, make] of [['.src-tiles', tiles], ['.src-sites', sitesCard], ['.src-list', () => companyList(rows || [])]] as [string, () => HTMLElement][]) {
+        live.querySelector(cls)?.replaceWith(make());
+      }
     });
   }
+  view.append(
+    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Sources'), h('p', { class: 'muted' }, 'Where Job Radar looks. Each career site is checked every one to six hours, and only changes are downloaded.'))),
+    tiles(),
+    addCard(),
+    sitesCard(),
+    companyList(rows || []),
+  );
+}
+
+function tiles(): HTMLElement {
   const meta = getMeta();
   const all = rows || [];
   const ok = all.filter((r) => r.st === 'ok').length;
   const bad = all.filter((r) => r.st === 'error' || r.st === 'gone').length;
-  view.append(
-    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Sources'), h('p', { class: 'muted' }, 'Where Job Radar looks. Each career site is checked every one to six hours, and only changes are downloaded.'))),
-    h('div', { class: 'tiles' },
-      tile('Career sites tracked', rows ? fmtInt(all.length) : '...', 'globe'),
-      tile('Working', rows ? fmtInt(ok) : '...', 'check'),
-      tile('Need attention', rows ? fmtInt(bad) : '...', 'alert'),
-      tile('Jobs in the index', meta ? fmtInt(meta.totals.jobs) : '...', 'jobs'),
+  return h('div', { class: 'tiles src-tiles' },
+    tile('Career sites tracked', rows ? fmtInt(all.length) : '...', 'globe'),
+    tile('Working', rows ? fmtInt(ok) : '...', 'check'),
+    tile('Need attention', rows ? fmtInt(bad) : '...', 'alert'),
+    tile('Jobs in the index', meta ? fmtInt(meta.totals.jobs) : '...', 'jobs'),
+  );
+}
+
+function sitesCard(): HTMLElement {
+  return h('section', { class: 'card src-sites' },
+    h('h2', null, 'Sites and boards'),
+    h('div', { class: 'site-grid' },
+      ...COMPANY_SITES.map((s) => siteTile(s, 'Company career site')),
+      ...JOB_BOARDS.map((s) => siteTile(s, 'Job board, credited with a link back')),
+      ...LATER_BOARDS.map((n) => h('div', { class: 'site-tile later' }, h('b', null, n), h('span', { class: 'muted small' }, 'Phase 3: read from your own browser, never scraped'))),
     ),
-    addCard(),
-    h('section', { class: 'card' },
-      h('h2', null, 'Sites and boards'),
-      h('div', { class: 'site-grid' },
-        ...COMPANY_SITES.map((s) => siteTile(s, 'Company career site')),
-        ...JOB_BOARDS.map((s) => siteTile(s, 'Job board, credited with a link back')),
-        ...LATER_BOARDS.map((n) => h('div', { class: 'site-tile later' }, h('b', null, n), h('span', { class: 'muted small' }, 'Phase 3: read from your own browser, never scraped'))),
-      ),
-      h('p', { class: 'muted small' }, 'Switch sites on or off for your searches in Jobs, Filters, Sites.'),
-    ),
-    companyList(all),
+    h('p', { class: 'muted small' }, 'Switch sites on or off for your searches in Jobs, Filters, Sites.'),
   );
 }
 
@@ -63,9 +77,16 @@ function siteTile(src: SourceId, about: string): HTMLElement {
   return h('div', { class: 'site-tile' }, h('b', null, SOURCE_LABEL[src]), h('span', null, fmtInt(n) + ' jobs' + (boards > 1 ? ' from ' + fmtInt(boards) + ' companies' : '')), h('span', { class: 'muted small' }, about));
 }
 
+// What you typed survives the redraw when the source list finishes loading.
+let draft = '';
+let draftFocused = false;
+
 function addCard(): HTMLElement {
   const out = h('div', { class: 'detect' });
   const inp = h('input', { class: 'input', type: 'url', placeholder: 'Paste a careers page link', 'aria-label': 'Careers page link', inputmode: 'url' }) as HTMLInputElement;
+  inp.value = draft;
+  inp.addEventListener('focus', () => { draftFocused = true; });
+  inp.addEventListener('blur', () => { draftFocused = false; });
   const draw = () => {
     out.innerHTML = '';
     const v = inp.value.trim();
@@ -92,7 +113,12 @@ function addCard(): HTMLElement {
           ),
     );
   };
-  inp.addEventListener('input', draw);
+  inp.addEventListener('input', () => {
+    draft = inp.value;
+    draw();
+  });
+  if (draft) draw();
+  if (draftFocused) requestAnimationFrame(() => inp.focus({ preventScroll: true }));
   return h('section', { class: 'card' },
     h('h2', null, 'Add any company'),
     h('p', { class: 'muted' }, 'Paste a careers link from any company, big or small. Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Workable and Recruitee links are read straight from their job feeds.'),
@@ -122,7 +148,7 @@ function companyList(all: SourceRow[]): HTMLElement {
   const sel = h('select', { class: 'select', 'aria-label': 'Status', onchange: (e: Event) => { status = (e.target as HTMLSelectElement).value; shown = 60; draw(); } },
     ...[['all', 'All'], ['ok', 'Working'], ['bad', 'Need attention'], ['new', 'Not checked yet']].map(([v, l]) => h('option', { value: v, selected: v === status }, l)));
   draw();
-  return h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', null, 'Companies'), h('span', { class: 'muted small' }, 'Sorted by open jobs')), h('div', { class: 'row-wrap' }, search, sel), list);
+  return h('section', { class: 'card src-list' }, h('div', { class: 'card-head' }, h('h2', null, 'Companies'), h('span', { class: 'muted small' }, 'Sorted by open jobs')), h('div', { class: 'row-wrap' }, search, sel), list);
 }
 
 void toast;

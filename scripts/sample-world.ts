@@ -89,8 +89,20 @@ const PLACES: Record<Area, string[]> = {
   ca: ['Toronto, ON, Canada', 'Vancouver, BC, Canada'],
   apac: ['Singapore', 'Sydney, Australia', 'Tokyo, Japan'],
   mea: ['Dubai, United Arab Emirates', 'Tel Aviv, Israel'],
-  remote: ['Remote', 'Remote - India', 'Remote - US', 'Remote (EMEA)', 'Remote, Anywhere'],
+  remote: ['Remote', 'Remote', 'Remote', 'Remote', 'Remote - India', 'Remote - US', 'Remote (EMEA)', 'Remote, Anywhere', 'Remote - APAC', 'Worldwide (excluding India)', 'Remote (APAC time zone)'],
 };
+
+// How real postings say where a bare "Remote" job hires, or do not say it at all.
+const REMOTE_WORDS = [
+  'You can work from anywhere in the world. We hire globally and pay through Deel.',
+  'You must be authorized to work in the United States. Benefits include a 401(k) with matching.',
+  'This role is open to candidates based in India and Southeast Asia.',
+  '',
+  'Candidates must be located in Canada or the US.',
+  'We are fully remote, with team members across 30 countries.',
+  'We hire globally, but we are not able to hire in India at this time.',
+  'This role can be done from anywhere in the United States.',
+];
 
 const PAY: Record<Area, (lvl: number) => string> = {
   in: (l) => '₹' + (6 + l * 6) + ' - ' + (10 + l * 9) + ' LPA',
@@ -141,6 +153,7 @@ export function sampleJobs(now: number): SampleJob[] {
       const prefSkills = role.pref.filter(() => r() < 0.8);
       const pay = r() < 0.55 ? PAY[area](lvl) : undefined;
       const visa = area === 'us' || area === 'uk' || area === 'eu' ? (r() < 0.3 ? 'We offer visa sponsorship for this role.' : r() < 0.5 ? 'We are unable to sponsor work visas for this role.' : '') : '';
+      const where = area === 'remote' && location === 'Remote' ? pick(REMOTE_WORDS) : '';
       const parts = [
         '<p><strong>About ' + c.name + '</strong></p><p>' + c.name + ' is a growing team building products people rely on every day. We value clear thinking, kindness and ownership.</p>',
         '<h3>What you will do</h3><ul>' + role.duties.map((d) => '<li>' + d + '</li>').join('') + '</ul>',
@@ -153,6 +166,7 @@ export function sampleJobs(now: number): SampleJob[] {
         pay ? '<h3>Compensation</h3><p>The salary range for this role is ' + pay + ', plus benefits.</p>' : '',
         '<h3>Benefits</h3><ul><li>Health insurance for you and your family</li><li>Learning budget every year</li><li>Flexible hours</li></ul>',
         visa ? '<p>' + visa + '</p>' : '',
+        where ? '<h3>Where you can work</h3><p>' + where + '</p>' : '',
         '<p>We are an equal opportunity employer and welcome people of every background.</p>',
       ];
       out.push({
@@ -179,6 +193,7 @@ export function sampleBoards(): Board[] {
     name: c.name,
   }));
   boards.push({ src: 'remotive', token: 'remotive', name: 'Remotive' }, { src: 'arbeitnow', token: 'arbeitnow', name: 'Arbeitnow' });
+  for (const id of ['himalayas', 'remotejobs', 'workingnomads', 'jobicy', 'remoteok', 'fourdayweek'] as const) boards.push({ src: id, token: id, name: id });
   return boards;
 }
 
@@ -213,7 +228,9 @@ export function sampleFetch(now: number): typeof fetch {
         return json({ jobAd: { sections: { jobDescription: { title: 'Job Description', text: j?.html || '' } } }, postingUrl: 'https://jobs.smartrecruiters.com/' + p[2] + '/' + p[4] });
       }
       const off = Number(u.searchParams.get('offset') || 0);
-      return json({ totalFound: list.length, offset: off, limit: 100, content: list.slice(off, off + 100).map((j) => ({ id: j.id, name: j.title, releasedDate: iso(j.posted), location: { city: j.location.split(',')[0], country: '', remote: j.remote }, department: { label: j.dept }, typeOfEmployment: { label: j.type }, company: { name: j.company.name } })) });
+      const cc = u.searchParams.get('country');
+      const pool = cc ? list.filter((j) => cc === 'in' && /India/.test(j.location)) : list;
+      return json({ totalFound: pool.length, offset: off, limit: 100, content: pool.slice(off, off + 100).map((j) => ({ id: j.id, name: j.title, releasedDate: iso(j.posted), location: { city: j.location.split(',')[0], country: /India/.test(j.location) ? 'in' : '', remote: j.remote }, department: { label: j.dept }, typeOfEmployment: { label: j.type }, company: { name: j.company.name } })) });
     }
     if (u.host === 'apply.workable.com') {
       return json({ name: by(p[4])[0]?.company.name, jobs: by(p[4]).map((j) => ({ title: j.title, shortcode: j.id, employment_type: j.type, telecommuting: j.remote, department: j.dept, url: 'https://apply.workable.com/' + p[4] + '/j/' + j.id + '/', published_on: iso(j.posted), city: j.location.split(',')[0], country: j.location.split(',').slice(-1)[0].trim(), description: j.html })) });
@@ -227,8 +244,18 @@ export function sampleFetch(now: number): typeof fetch {
       const list = by(tenant);
       if (init?.method === 'POST') {
         const body = JSON.parse(String(init.body || '{}'));
-        const page = list.slice(body.offset, body.offset + 20);
-        return json({ total: list.length, jobPostings: page.map((j) => ({ title: j.title, externalPath: '/job/' + encodeURIComponent(j.location.split(',')[0]) + '/' + j.title.replace(/\W+/g, '-') + '_' + j.id, locationsText: j.location, postedOn: now - j.posted < 86400 ? 'Posted Today' : 'Posted ' + Math.floor((now - j.posted) / 86400) + ' Days Ago' })) });
+        const inIndia = (j: SampleJob) => /India/.test(j.location);
+        const wantIndia = Array.isArray(body.appliedFacets?.locationCountry) && body.appliedFacets.locationCountry.includes('c4f78be1a8f14da0ab49ce1162348a5e');
+        const pool = wantIndia ? list.filter(inIndia) : list;
+        const page = pool.slice(body.offset, body.offset + 20);
+        const facets = [
+          { facetParameter: 'jobFamilyGroup', descriptor: 'Job Category', values: [{ descriptor: 'Engineering', id: 'f1', count: 3 }] },
+          { facetParameter: 'locationMainGroup', descriptor: 'Locations', values: [
+            { facetParameter: 'locationCountry', descriptor: 'Country', values: [{ descriptor: 'India', id: 'c4f78be1a8f14da0ab49ce1162348a5e', count: list.filter(inIndia).length }, { descriptor: 'United States of America', id: 'bc33aa3152ec42d4995f4791a106ed09', count: 5 }] },
+            { facetParameter: 'locations', descriptor: 'Location', values: [{ descriptor: 'Bengaluru, India', id: 'l1', count: 2 }] },
+          ] },
+        ];
+        return json({ total: pool.length, facets: body.offset === 0 ? facets : undefined, jobPostings: page.map((j) => ({ title: j.title, externalPath: '/job/' + encodeURIComponent(j.location.split(',')[0]) + '/' + j.title.replace(/\W+/g, '-') + '_' + j.id, locationsText: j.location, postedOn: now - j.posted < 86400 ? 'Posted Today' : 'Posted ' + Math.floor((now - j.posted) / 86400) + ' Days Ago' })) });
       }
       const id = u.pathname.split('_').pop();
       const j = list.find((x) => x.id === id);
@@ -251,6 +278,32 @@ export function sampleFetch(now: number): typeof fetch {
       const page = Number(u.searchParams.get('page') || 1);
       const roles = sampleJobs(now - 3600).filter((_, i) => i % 11 === 0).slice((page - 1) * 20, page * 20);
       return json({ data: roles.map((j, i) => ({ slug: 'sample-' + page + '-' + i, company_name: j.company.name + ' GmbH', title: j.title, description: j.html, remote: i % 4 === 0, url: 'https://www.arbeitnow.com/jobs/sample-' + page + '-' + i, tags: [], job_types: ['full time'], location: 'Berlin', created_at: j.posted })), links: { next: page < 2 ? 'next' : null } });
+    }
+    const feed = (salt: number, step: number) => sampleJobs(now - salt).filter((_, i) => i % step === 0).slice(0, 30);
+    const WHERE = ['Anywhere', 'India', 'United States', 'Europe, LATAM, APAC, the U.S., Canada', 'USA only', 'Time zone: CET (+/- 3 hours)'];
+    if (u.host === 'himalayas.app') {
+      const page = Number(u.searchParams.get('page') || 1);
+      const roles = page > 1 ? [] : feed(5400, 13);
+      return json({ jobs: roles.map((j, i) => ({ title: j.title, excerpt: 'Remote role', companyName: j.company.name + ' Labs', employmentType: 'Full Time', minSalary: null, maxSalary: null, currency: 'USD', seniority: ['Mid-level'], locationRestrictions: i % 3 === 0 ? [] : i % 3 === 1 ? ['India'] : ['United States'], timezoneRestrictions: i % 4 === 0 ? [-5, -4] : [], parentCategories: [j.dept], description: j.html, pubDate: j.posted - 3600, applicationLink: 'https://himalayas.app/companies/x/jobs/h' + i + '?utm_source=api', guid: 'https://himalayas.app/companies/x/jobs/h' + i })) });
+    }
+    if (u.host === 'remotejobs.org') {
+      const off = Number(u.searchParams.get('offset') || 0);
+      const roles = off > 0 ? [] : feed(6000, 17);
+      return json({ data: roles.map((j, i) => ({ id: 'r' + i, title: j.title, url: 'https://remotejobs.org/jobs/r' + i, apply_url: 'https://remotejobs.org/jobs/r' + i + '/apply', company: { name: j.company.name + ' Remote' }, category: { name: j.dept }, location: i % 2 ? 'Remote' : 'Remote - India', location_normalization: { status: i % 2 ? 'unknown' : 'known', scope: i % 2 ? '' : 'countries', allowed_countries: i % 2 ? [] : ['IN'], excluded_countries: [], regions: [], work_arrangement: 'remote' }, description: j.html, posted_at: iso(j.posted), type: 'Full-time' })), pagination: { total: roles.length, limit: 50, offset: off, has_more: false } });
+    }
+    if (u.host === 'www.workingnomads.com') {
+      return json(feed(6600, 19).map((j, i) => ({ url: 'https://www.workingnomads.com/job/go/' + (300 + i) + '/', title: j.title, description: j.html, company_name: j.company.name + ' Global', category_name: j.dept, tags: '', location: WHERE[i % WHERE.length], pub_date: iso(j.posted) })));
+    }
+    if (u.host === 'jobicy.com') {
+      return json({ jobCount: 10, jobs: feed(7200, 23).map((j, i) => ({ id: 7000 + i, url: 'https://jobicy.com/jobs/' + (7000 + i), jobSlug: String(7000 + i), jobTitle: j.title, companyName: j.company.name + ' Co', jobIndustry: [j.dept], jobType: ['full-time'], jobGeo: i % 2 ? 'Anywhere' : 'USA', jobLevel: 'Any', jobDescription: j.html, pubDate: iso(j.posted) })), nextCursor: null, hasMore: false });
+    }
+    if (u.host === 'remoteok.com') {
+      return json([{ legal: 'Sample legal notice' }, ...feed(7800, 29).map((j, i) => ({ id: 8000 + i, slug: 's' + i, epoch: j.posted, date: iso(j.posted), company: j.company.name + ' OK', position: j.title, tags: [], description: j.html, location: i % 2 ? 'Worldwide' : 'United States', apply_url: 'https://remoteok.com/l/' + (8000 + i), salary_min: 0, salary_max: 0, url: 'https://remoteok.com/remote-jobs/' + (8000 + i) }))]);
+    }
+    if (u.host === '4dayweek.io') {
+      const page = Number(u.searchParams.get('page') || 1);
+      const roles = page > 1 ? [] : feed(8400, 31);
+      return json({ data: roles.map((j, i) => ({ id: 'f' + i, slug: 'f' + i, title: j.title, description: 'A four day week role. ' + j.title, url: 'https://4dayweek.io/job/f' + i, category: j.dept, level: 'mid', contract_type: 'full-time', work_arrangement: i % 2 ? 'remote' : 'hybrid', locations: i % 2 ? [{ country: 'India', continent: 'Asia', work_arrangement: 'remote', is_primary: true }] : [{ country: 'United Kingdom', continent: 'Europe', work_arrangement: 'hybrid', is_primary: true }], timezones: [], posted_at: iso(j.posted), company: { name: j.company.name + ' 4DW' } })), page, limit: 100, total: roles.length, has_more: false });
     }
     return new Response('not found', { status: 404 });
   }) as typeof fetch;

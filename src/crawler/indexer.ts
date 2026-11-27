@@ -6,6 +6,9 @@ import { FLAG } from '../core/types.ts';
 import { encodeRow, type Row } from '../core/row.ts';
 import { label as placeLabel } from '../core/location.ts';
 import { mergeDuplicates } from '../core/normalize.ts';
+import { deniedIn, reachLabel, regionMembers } from '../core/reach.ts';
+import { UTC_OFFSETS, tzVerdict, type FitSummary } from '../core/fit.ts';
+import { kb } from '../core/kb.ts';
 import { bucketOf } from '../core/hash.ts';
 import { skillName } from '../core/kb.ts';
 
@@ -34,6 +37,117 @@ export interface Detail {
   src: SourceId;
   b: string;
   al?: string[];
+  /** The words in the posting that show where a remote job hires. */
+  ev?: string;
+}
+
+function andList(xs: string[]): string {
+  return xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+}
+
+/** The location line on a job card. Remote jobs say where they hire. */
+export function jobLabel(j: Job): string {
+  if (j.mode === 'remote' && j.reach) {
+    const r = j.reach;
+    if (r.allow.includes('*')) return r.deny?.length ? 'Remote, anywhere except ' + andList(r.deny.map((d) => reachLabel([d]))) : 'Remote, anywhere';
+    const placeCcs = new Set(j.places.map((p) => p.country).filter(Boolean));
+    if (r.allow.length && !r.weak && !r.allow.every((a) => placeCcs.has(a))) return 'Remote, ' + reachLabel(r.allow);
+    const base = j.places.length ? placeLabel(j.places, 'onsite', undefined, '') : '';
+    return base ? 'Remote, ' + base : 'Remote';
+  }
+  return placeLabel(j.places, j.mode, j.scope, j.locText);
+}
+
+export function fitSummary(jobs: Job[], now: number): FitSummary {
+  const out: FitSummary = { anywhere: { n: 0, d: 0, fam: {} }, unclear: { n: 0, d: 0, fam: {} }, unknown: 0, c: {} };
+  const companies = new Map<string, Set<string>>();
+  const anyCo = new Set<string>();
+  const bump = (o: Record<string, number>, k: string) => {
+    o[k] = (o[k] || 0) + 1;
+  };
+  const country = (cc: string) => (out.c[cc] = out.c[cc] || { n: 0, d: 0, co: 0, h: 0, fam: {}, where: {} });
+  const not = (cc: string) => ((out.not = out.not || {})[cc] = out.not[cc] || { a: 0, ad: 0, af: {}, u: 0 });
+  // Every country a deny list covers, regions spelled out.
+  const allCountries = Array.from(kb().countries.keys());
+  const deniedList = (deny: string[] | undefined) => (deny && deny.length ? allCountries.filter((cc) => deniedIn(deny, cc)) : []);
+  const add = (cc: string, j: Job, whereKey: string, fresh: boolean) => {
+    const c = country(cc);
+    c.n++;
+    if (fresh) c.d++;
+    bump(c.fam, j.family);
+    bump(c.where, whereKey);
+    if (!whereKey.startsWith('remote:')) c.h++;
+    let set = companies.get(cc);
+    if (!set) companies.set(cc, (set = new Set()));
+    set.add(j.company);
+  };
+  for (const j of jobs) {
+    const fresh = now - j.posted < 86400;
+    const ccs = Array.from(new Set(j.places.map((p) => p.country).filter((c): c is string => !!c)));
+    if (j.mode === 'remote') {
+      const allow = j.reach?.allow || [];
+      const denied = deniedList(j.reach?.deny);
+      if (allow.includes('*') && !j.reach?.weak) {
+        out.anywhere.n++;
+        if (fresh) out.anywhere.d++;
+        bump(out.anywhere.fam, j.family);
+        anyCo.add(j.company);
+        for (const cc of denied) {
+          const x = not(cc);
+          x.a++;
+          if (fresh) x.ad++;
+          bump(x.af, j.family);
+        }
+        continue;
+      }
+      if (!allow.length || (allow.includes('*') && j.reach?.weak)) {
+        const open = ccs.filter((cc) => !denied.includes(cc));
+        if (!open.length) {
+          out.unclear.n++;
+          if (fresh) out.unclear.d++;
+          bump(out.unclear.fam, j.family);
+          for (const cc of denied) not(cc).u++;
+          // Only working hours asked for: a yes for the countries inside them, and a no for those outside a window you must live in.
+          for (const cc of Object.keys(UTC_OFFSETS)) {
+            if (denied.includes(cc) || !j.reach) continue;
+            const v = tzVerdict(j.reach, [cc]);
+            if (v === 'yes') add(cc, j, 'remote:tz', fresh);
+            if (v) not(cc).u++;
+          }
+          continue;
+        }
+        for (const cc of open) add(cc, j, 'remote:' + cc, fresh);
+        continue;
+      }
+      const seen = new Set<string>(denied);
+      for (const a of allow) {
+        const members = a[0] === '@' ? Array.from(regionMembers(a)) : [a];
+        for (const cc of members) {
+          if (seen.has(cc)) continue;
+          seen.add(cc);
+          add(cc, j, 'remote:' + (allow.includes(cc) ? cc : a), fresh);
+        }
+      }
+      continue;
+    }
+    if (!ccs.length) {
+      out.unknown++;
+      continue;
+    }
+    for (const cc of ccs) {
+      const city = j.places.find((p) => p.country === cc && p.city)?.city;
+      add(cc, j, city ? 'city:' + city : 'country:' + cc, fresh);
+    }
+  }
+  // Keep the file small: the top places per country, and company counts that include anywhere jobs.
+  for (const [cc, c] of Object.entries(out.c)) {
+    c.where = Object.fromEntries(Object.entries(c.where).sort((a, b) => b[1] - a[1]).slice(0, 14));
+    const set = companies.get(cc) || new Set<string>();
+    let extra = 0;
+    for (const co of anyCo) if (!set.has(co)) extra++;
+    c.co = set.size + extra;
+  }
+  return out;
 }
 
 export interface IndexSummary {
@@ -94,7 +208,7 @@ export function buildIndex(all: Job[], o: IndexOptions): IndexSummary {
   const bySource: Record<string, number> = {};
   let newToday = 0;
   for (const j of jobs) {
-    const row = encodeRow(j, placeLabel(j.places, j.mode, j.scope, j.locText), dict);
+    const row = encodeRow(j, jobLabel(j), dict);
     rowsById.set(j.id, row);
     bySource[j.src] = (bySource[j.src] || 0) + 1;
     if (o.now - j.posted < 86400) newToday++;
@@ -114,6 +228,8 @@ export function buildIndex(all: Job[], o: IndexOptions): IndexSummary {
     if (j.salary?.text) d.st = j.salary.text;
     if (j.dept) d.dp = j.dept;
     if (j.also?.length) d.al = j.also;
+    // The location already shows what it says; quote only what was read from the description.
+    if (j.reach?.ev && j.reach.how === 1) d.ev = j.reach.ev;
     details[bucketOf(j.id, buckets)][j.id] = d;
   }
 
@@ -138,6 +254,7 @@ export function buildIndex(all: Job[], o: IndexOptions): IndexSummary {
     dict: { companies, currencies },
   };
   write('meta.json', meta);
+  write('fit.json', fitSummary(jobs, o.now));
   if (o.sources) write('sources.json', o.sources);
   write('stats.json', { builtAt: o.now, sample: !!o.sample, ...(o.stats || {}) });
   return { jobs: jobs.length, companies: companies.length, shards: shards.size, bytes };

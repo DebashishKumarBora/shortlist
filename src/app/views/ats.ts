@@ -7,7 +7,7 @@ import { detailOf, rowById, allLoadedRows } from '../data.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 let pdfjsPromise: Promise<any> | null = null;
-function loadPdfjs(): Promise<any> {
+export function loadPdfjs(): Promise<any> {
   if (!pdfjsPromise) {
     const url = new URL('vendor/pdf.min.mjs', document.baseURI).href;
     pdfjsPromise = import(/* runtime path */ url).then((m) => {
@@ -287,7 +287,8 @@ function matchOut(m: MatchResult, title: string): HTMLElement {
       h('ul', { class: 'ticks' }, ...m.searches.map((s) => h('li', { class: s.found ? 'ok' : 'no' }, icon(s.found ? 'check' : 'close', 'ico ico-xs'), h('code', null, s.query), s.found ? ' found you' : ' would miss you'))),
       m.keywords.missing.length ? h('p', null, h('b', null, 'Job words missing from your CV: '), m.keywords.missing.join(', ')) : null,
     ),
-    m.tips.length ? h('section', { class: 'card' }, h('h3', null, 'What to change for this job'), h('ul', { class: 'plain tips' }, ...m.tips.map((t) => h('li', null, t))), h('p', { class: 'muted small' }, 'Only add what is true. Phase 2 adds a CV studio that tailors a copy for each job from your real experience.')) : null,
+    m.tips.length ? h('section', { class: 'card' }, h('h3', null, 'What to change for this job'), h('ul', { class: 'plain tips' }, ...m.tips.map((t) => h('li', null, t))), h('p', { class: 'muted small' }, 'Only add what is true. The CV studio tailors a copy for this job from your real experience, with a truth check.')) : null,
+    h('div', { class: 'row-wrap' }, h('button', { class: 'btn primary', onclick: () => nav(matchFor && matchFor !== 'pasted' ? 'studio?job=' + matchFor : 'studio') }, icon('studio'), 'Tailor my CV for this job')),
   );
 }
 

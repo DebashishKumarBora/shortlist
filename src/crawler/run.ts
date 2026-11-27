@@ -4,7 +4,7 @@ import path from 'node:path';
 import { ADAPTERS, SOURCE_LABELS, detectBoard } from '../sources/index.ts';
 import type { Board } from '../sources/types.ts';
 import { createHttp, HttpError, type Http } from '../sources/http.ts';
-import { normalizeJob } from '../core/normalize.ts';
+import { normalizeJob, refreshReach, NORM_VERSION } from '../core/normalize.ts';
 import { hash53, shortId } from '../core/hash.ts';
 import type { RawJob, SourceId } from '../core/types.ts';
 import { FLAG } from '../core/types.ts';
@@ -28,6 +28,30 @@ export interface RadarConfig {
   jobBoards: SourceId[];
   detailBuckets: number;
   latest: number;
+  /** countries to read in full first where a source can filter by country */
+  focus?: string[];
+  focusPages?: Partial<Record<SourceId, number>>;
+}
+
+/** A seed name that is only the board code ("alphagrepsecurities", "Uobgroup") needs a real one. */
+export function looksLikeCode(name: string, token: string): boolean {
+  const n = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const t = token.split('|')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+  return !!n && (n === t || (/^[a-z0-9]+$/.test(name) && n.length > 2));
+}
+
+/** Pulls a company name out of a careers page title: "Jobs at Acme", "Acme Careers", "Acme - Jobs". */
+export function nameFromTitle(html: string): string | undefined {
+  const og = html.match(/<meta[^>]+property=["']og:(?:site_name|title)["'][^>]+content=["']([^"']{2,80})["']/i)?.[1];
+  const t = og || html.match(/<title[^>]*>([^<]{2,120})<\/title>/i)?.[1];
+  if (!t) return undefined;
+  let s = t.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
+  s = s.replace(/^(?:jobs|careers|open positions|current openings|work)\s+(?:at|with)\s+/i, '');
+  s = s.replace(/\s*[|\-–:]\s*(?:jobs|careers|career site|job board|open roles|open positions|lever|ashby|powered by.*)$/i, '');
+  s = s.replace(/^(?:jobs|careers)\s*[|\-–:]\s*/i, '');
+  s = s.replace(/\s+(?:jobs|careers|career page)$/i, '').trim();
+  if (!s || s.length > 60 || /^(?:jobs|careers|home|lever|ashby)$/i.test(s) || /\b(?:404|not found|error|access denied|just a moment|forbidden|sign in|log in)\b/i.test(s)) return undefined;
+  return s;
 }
 
 export interface RunOptions {
@@ -89,7 +113,7 @@ export function loadBoards(root: string, cfg: RadarConfig, st: State): { boards:
 }
 
 function rawHash(r: RawJob): string {
-  return hash53([r.title, r.location || '', (r.locations || []).join('|'), r.company, (r.descHtml || r.descText || '').length, r.updated || '', r.salary ? JSON.stringify(r.salary) : ''].join('\u0001')).toString(36);
+  return hash53([NORM_VERSION, r.title, r.location || '', (r.locations || []).join('|'), r.company, (r.descHtml || r.descText || '').length, r.updated || '', r.salary ? JSON.stringify(r.salary) : ''].join('\u0001')).toString(36);
 }
 
 async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>, deadline: number): Promise<void> {
@@ -157,9 +181,10 @@ export async function runRadar(o: RunOptions): Promise<RunReport> {
     st.jobs.set(job.id, stored);
   };
 
-  await pool(due, cfg.concurrency, async (b) => {
-    const key = boardKey(b);
+  await pool(due, cfg.concurrency, async (b0) => {
+    const key = boardKey(b0);
     const bs = (st.boards[key] = st.boards[key] || { added: now });
+    const b: Board = bs.name ? { ...b0, name: bs.name } : b0;
     const adapter = ADAPTERS[b.src];
     try {
       const res = await adapter.list(b, {
@@ -168,7 +193,21 @@ export async function runRadar(o: RunOptions): Promise<RunReport> {
         maxPages: cfg.maxPages[b.src] ?? 3,
         cursor: bs.cursor,
         known: (sid) => !!st.jobs.get(shortId(b.src + '|' + b.token + '|' + sid))?.desc,
+        focus: cfg.focus,
+        focusState: bs.fx,
+        focusPages: cfg.focusPages?.[b.src],
       });
+      if (res.focusState) bs.fx = res.focusState;
+      // Boards known only by a short code get their real name once, from the careers page title.
+      if (!bs.name && !bs.nameAt && (b.src === 'lever' || b.src === 'ashby') && looksLikeCode(b0.name, b0.token)) {
+        bs.nameAt = now;
+        try {
+          const found = nameFromTitle(await http.text(adapter.pageUrl(b)));
+          if (found) bs.name = found;
+        } catch {
+          /* keep the code name */
+        }
+      }
       const seen = new Set<string>();
       for (const raw of res.jobs) {
         if (!raw.title || !raw.url || !raw.sid) continue;
@@ -224,6 +263,8 @@ export async function runRadar(o: RunOptions): Promise<RunReport> {
   await pool(detailQueue, cfg.concurrency, async ({ board, raw, key }) => {
     try {
       const extra = await ADAPTERS[board.src].detail!(board, raw, http);
+      const bs = st.boards[key];
+      if (bs && !bs.name && extra.company && extra.company !== board.name && looksLikeCode(board.name, board.token)) bs.name = String(extra.company).slice(0, 80);
       keep({ ...raw, ...Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== undefined)) } as RawJob, key, st.jobs.get(shortId(raw.src + '|' + raw.board + '|' + raw.sid)));
       report.details++;
     } catch {
@@ -247,13 +288,22 @@ export async function runRadar(o: RunOptions): Promise<RunReport> {
     }
   }
   for (const [fp, t] of Object.entries(st.tomb)) if (now - t > 60 * 86400) delete st.tomb[fp];
+  // Jobs saved by an older version learn where they hire from what was kept. Fresh copies replace them as boards are re-read.
+  let upgraded = 0;
+  for (const j of st.jobs.values()) {
+    if (j.nv !== NORM_VERSION) {
+      refreshReach(j);
+      upgraded++;
+    }
+  }
+  if (upgraded) log('Upgraded ' + upgraded + ' saved jobs to version ' + NORM_VERSION);
 
   const sources = boards.map((b) => {
     const s = st.boards[boardKey(b)] || {};
     return {
       k: boardKey(b),
       s: b.src,
-      n: b.name,
+      n: s.name || b.name,
       u: ADAPTERS[b.src].pageUrl(b),
       st: s.gone ? 'gone' : s.errs ? 'error' : s.last ? 'ok' : 'new',
       j: s.jobs || 0,

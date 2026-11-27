@@ -5,6 +5,7 @@ import path from 'node:path';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { evaluate } from '../scripts/ats-eval.ts';
 import { readCv } from '../src/ats/read.ts';
+import { readTxt } from '../src/ats/doc.ts';
 import { analyze } from '../src/ats/report.ts';
 import { matchJob } from '../src/ats/match.ts';
 import { findRanges, totalYears } from '../src/ats/dates.ts';
@@ -59,4 +60,11 @@ test('dates and headings', () => {
   assert.equal(sectionOf('E X P E R I E N C E'), 'experience');
   assert.equal(sectionOf('Technical Skills:'), 'skills');
   assert.equal(sectionOf('Led the team to success.'), null);
+});
+
+test('names in any alphabet are names', () => {
+  for (const name of ['José Ñúñez', 'Søren Kierkegaard', 'Zoë Saldaña', "Siobhán O'Brien", 'Priya Sharma']) {
+    const p = analyze(readTxt(name + '\nme@example.com\nEXPERIENCE\nAnalyst\nAcme | Jan 2020 – Present\n• Built models', 'x.txt', 10)).profile;
+    assert.equal(p.name, name);
+  }
 });

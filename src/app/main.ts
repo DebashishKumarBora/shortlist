@@ -1,7 +1,8 @@
 // Shortlist dashboard: the app shell, shared state and navigation.
 import { h, icon, clear, toast } from './ui.ts';
-import { store, type FilterSet, type SavedJob } from './store.ts';
-import { loadMeta, loadStats, loadLatest, shardsFor, loadShards, rowsFor, type Meta, type Stats } from './data.ts';
+import { store, type FilterSet, type SavedJob, type WorkPrefs } from './store.ts';
+import { loadMeta, loadStats, loadLatest, loadFit, shardsFor, loadShards, rowsFor, type Meta, type Stats } from './data.ts';
+import { fitOf, type FitResult, type FitSummary } from '../core/fit.ts';
 import { compile, emptyFilters, type Filters } from '../core/filters.ts';
 import type { JobRow } from '../core/row.ts';
 import { quickMatch, type CvReport, type CvSummary } from '../ats/index.ts';
@@ -10,8 +11,9 @@ import { renderJobs } from './views/jobs.ts';
 import { renderAts } from './views/ats.ts';
 import { renderSources } from './views/sources.ts';
 import { renderSettings, applyTheme } from './views/settings.ts';
+import { renderStudio } from './views/studio.ts';
 
-export type RouteName = 'home' | 'jobs' | 'ats' | 'sources' | 'settings';
+export type RouteName = 'home' | 'jobs' | 'studio' | 'ats' | 'sources' | 'settings';
 
 export interface AppState {
   route: RouteName;
@@ -26,9 +28,11 @@ export interface AppState {
   saved: SavedJob[];
   hidden: Set<string>;
   hiddenCo: Set<string>;
-  jobs: { list: JobRow[]; loading: boolean; shown: number; scope: 'latest' | 'full'; available: number; progress: string };
+  jobs: { list: JobRow[]; loading: boolean; shown: number; scope: 'latest' | 'full'; available: number; progress: string; unclear: number };
   matchCache: Map<string, number>;
   lastVisit: number;
+  work: WorkPrefs | null;
+  fit: FitSummary | null;
 }
 
 export const S: AppState = {
@@ -44,17 +48,34 @@ export const S: AppState = {
   saved: store.saved(),
   hidden: new Set(store.hidden()),
   hiddenCo: new Set(store.hiddenCompanies()),
-  jobs: { list: [], loading: false, shown: 40, scope: 'latest', available: 0, progress: '' },
+  jobs: { list: [], loading: false, shown: 40, scope: 'latest', available: 0, progress: '', unclear: 0 },
   matchCache: new Map(),
   lastVisit: store.lastVisit(),
+  work: store.work(),
+  fit: null,
 };
 
-const TABS: { id: RouteName; label: string; icon: string }[] = [
-  { id: 'home', label: 'Home', icon: 'home' },
-  { id: 'jobs', label: 'Jobs', icon: 'jobs' },
-  { id: 'ats', label: 'ATS', icon: 'ats' },
-  { id: 'sources', label: 'Sources', icon: 'sources' },
-  { id: 'settings', label: 'Settings', icon: 'settings' },
+/** The countries someone can work in, or none when they chose to see everything. */
+export function home(): string[] {
+  return S.work?.countries || [];
+}
+
+export function fitRow(r: JobRow): FitResult {
+  return fitOf(r, home());
+}
+
+export function setWork(w: WorkPrefs | null): void {
+  S.work = w;
+  store.setWork(w);
+}
+
+const TABS: { id: RouteName; label: string; icon: string; phone: boolean }[] = [
+  { id: 'home', label: 'Home', icon: 'home', phone: true },
+  { id: 'jobs', label: 'Jobs', icon: 'jobs', phone: true },
+  { id: 'studio', label: 'CV studio', icon: 'studio', phone: true },
+  { id: 'ats', label: 'ATS', icon: 'ats', phone: true },
+  { id: 'sources', label: 'Sources', icon: 'sources', phone: false },
+  { id: 'settings', label: 'Settings', icon: 'settings', phone: true },
 ];
 
 let mainEl: HTMLElement;
@@ -141,7 +162,7 @@ const BIG = 30000;
 export async function refreshJobs(onDone?: () => void): Promise<void> {
   if (!S.meta) return;
   const f = S.filters;
-  const plan = shardsFor(f);
+  const plan = shardsFor(f, home());
   const total = S.meta.totals.jobs;
   const wantFull = plan.keys.length > 0 && (plan.narrowed ? plan.size <= 80000 : total <= BIG);
   S.jobs.loading = wantFull;
@@ -164,8 +185,14 @@ export async function refreshJobs(onDone?: () => void): Promise<void> {
   const pool = S.jobs.scope === 'full' ? rowsFor(plan.keys) : rowsFor([]);
   S.jobs.available = S.jobs.scope === 'full' ? pool.length : total;
   const now = Math.floor(Date.now() / 1000);
-  const test = compile(f, now).test;
+  const test = compile(f, now, home()).test;
   let list = pool.filter((r) => test(r) && !S.hidden.has(r.id) && !S.hiddenCo.has(r.company));
+  // How many more there would be with unclear remote jobs included, for the "show them" line.
+  S.jobs.unclear = 0;
+  if (f.fit === 'yes' && home().length) {
+    const wider = compile({ ...f, fit: 'maybe' }, now, home()).test;
+    for (const r of pool) if (!S.hidden.has(r.id) && !S.hiddenCo.has(r.company) && fitRow(r).fit === 'maybe' && wider(r)) S.jobs.unclear++;
+  }
   if (f.sort === 'match' && S.cv) list.sort((a, b) => (matchOf(b) || 0) - (matchOf(a) || 0) || b.seen - a.seen);
   else if (f.sort === 'salary') list.sort((a, b) => (b.sal?.amax || b.sal?.amin || 0) - (a.sal?.amax || a.sal?.amin || 0) || b.seen - a.seen);
   else list.sort((a, b) => b.posted - a.posted || b.seen - a.seen);
@@ -188,19 +215,21 @@ function frame(): void {
     brand('Job Radar and ATS'),
     ...TABS.map((t) => h('button', { class: 'side-tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), t.label)),
     h('div', { class: 'side-foot' },
-      h('p', null, 'Phase 1. Your CV and searches stay in this browser.'),
+      h('p', null, 'Phase 2. Your CV, facts and searches stay in this browser.'),
       h('a', { class: 'credit', href: 'https://debashishkumarbora.github.io/', target: '_blank', rel: 'noopener' }, 'Made by Debashish Kumar Bora'),
     ),
   );
   const top = h('header', { class: 'top' }, brand('Job Radar and ATS'));
   mainEl = h('main', { class: 'main', id: 'main', tabindex: '-1' });
-  navEl = h('nav', { class: 'nav', 'aria-label': 'Main' }, ...TABS.map((t) => h('button', { class: 'tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), h('span', null, t.label))));
+  navEl = h('nav', { class: 'nav', 'aria-label': 'Main' }, ...TABS.filter((t) => t.phone).map((t) => h('button', { class: 'tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), h('span', null, t.id === 'studio' ? 'Studio' : t.label))));
   app.appendChild(h('div', { class: 'frame' }, sideEl, h('div', { class: 'col' }, top, mainEl), navEl));
 }
 
 export function rerender(): void {
   for (const el of [...Array.from(sideEl.querySelectorAll('[data-tab]')), ...Array.from(navEl.querySelectorAll('[data-tab]'))]) {
-    if ((el as HTMLElement).dataset.tab === S.route) el.setAttribute('aria-current', 'page');
+    const tab = (el as HTMLElement).dataset.tab;
+    // Sources lives under Settings on phones.
+    if (tab === S.route || (S.route === 'sources' && tab === 'settings' && el.classList.contains('tab'))) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   }
   if (topSub && S.meta) topSub.textContent = S.meta.sample ? 'Sample data' : 'Live job radar';
@@ -213,6 +242,7 @@ export function rerender(): void {
   mainEl.appendChild(view);
   if (S.route === 'home') renderHome(view);
   else if (S.route === 'jobs') renderJobs(view);
+  else if (S.route === 'studio') renderStudio(view);
   else if (S.route === 'ats') renderAts(view);
   else if (S.route === 'sources') renderSources(view);
   else renderSettings(view);
@@ -245,8 +275,9 @@ async function boot(): Promise<void> {
   route();
   try {
     S.meta = await loadMeta();
-    S.stats = await loadStats();
-    await loadLatest();
+    const [stats, fit] = await Promise.all([loadStats(), loadFit(), loadLatest()]);
+    S.stats = stats;
+    S.fit = fit;
   } catch (e) {
     S.error = (e as Error).message;
   }

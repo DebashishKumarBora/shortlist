@@ -3,6 +3,14 @@ import { emptyFilters, type Filters } from '../core/filters.ts';
 import type { CvReport, CvSummary } from '../ats/index.ts';
 
 const P = 'shortlist.';
+const WIPE_KEYS = ['filters', 'sets', 'activeSet', 'saved', 'hidden', 'hiddenCo', 'cv', 'theme', 'lastVisit', 'work'];
+
+/** Other modules register their own keys so "Delete everything" really deletes everything. */
+export function registerKeys(...keys: string[]): void {
+  for (const k of keys) if (!WIPE_KEYS.includes(k)) WIPE_KEYS.push(k);
+}
+
+export const raw = { get, set, del };
 const memory = new Map<string, string>();
 
 function get<T>(key: string, fallback: T): T {
@@ -43,6 +51,12 @@ export interface FilterSet {
   name: string;
   filters: Filters;
   seenAt: number;
+}
+
+/** Where a person can work. An empty list means they chose to see every job. */
+export interface WorkPrefs {
+  countries: string[];
+  at: number;
 }
 
 export interface SavedJob {
@@ -96,6 +110,13 @@ export const store = {
     if (v) set('cv', v);
     else del('cv');
   },
+  work(): WorkPrefs | null {
+    return get<WorkPrefs | null>('work', null);
+  },
+  setWork(w: WorkPrefs | null) {
+    if (w) set('work', w);
+    else del('work');
+  },
   theme(): string {
     return get<string>('theme', 'system');
   },
@@ -109,9 +130,44 @@ export const store = {
     set('lastVisit', t);
   },
   wipe() {
-    for (const k of ['filters', 'sets', 'activeSet', 'saved', 'hidden', 'hiddenCo', 'cv', 'theme', 'lastVisit']) del(k);
+    for (const k of WIPE_KEYS) del(k);
   },
   exportAll(): Record<string, unknown> {
-    return { filters: this.filters(), sets: this.sets(), saved: this.saved(), hidden: this.hidden(), hiddenCompanies: this.hiddenCompanies(), cv: this.cv() ? { file: this.cv()!.report.file, summary: this.cv()!.summary } : null };
+    return {
+      app: 'shortlist',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      work: this.work(),
+      filters: this.filters(),
+      sets: this.sets(),
+      saved: this.saved(),
+      hidden: this.hidden(),
+      hiddenCompanies: this.hiddenCompanies(),
+      facts: get('facts', null),
+      variants: get('variants', []),
+      studioPrefs: get('studioPrefs', null),
+      cv: this.cv() ? { file: this.cv()!.report.file, summary: this.cv()!.summary } : null,
+    };
+  },
+  /** Restores a backup from "Download my data". Your CV file itself is not in it: add it again in the ATS check. */
+  importAll(data: Record<string, unknown>): string[] {
+    if (!data || data.app !== 'shortlist') throw new Error('This is not a Shortlist backup.');
+    const done: string[] = [];
+    const put = (key: string, value: unknown, label: string, ok: (v: unknown) => boolean) => {
+      if (value !== undefined && value !== null && ok(value)) {
+        set(key, value);
+        done.push(label);
+      }
+    };
+    put('work', data.work, 'where you can work', (v) => typeof v === 'object' && Array.isArray((v as { countries?: unknown }).countries));
+    put('filters', data.filters, 'filters', (v) => typeof v === 'object');
+    put('sets', data.sets, 'saved searches', Array.isArray);
+    put('saved', data.saved, 'saved jobs', Array.isArray);
+    put('hidden', data.hidden, 'hidden jobs', Array.isArray);
+    put('hiddenCo', data.hiddenCompanies, 'hidden companies', Array.isArray);
+    put('facts', data.facts, 'your facts', (v) => typeof v === 'object' && Array.isArray((v as { roles?: unknown }).roles));
+    put('variants', data.variants, 'tailored CVs', Array.isArray);
+    put('studioPrefs', data.studioPrefs, 'studio settings', (v) => typeof v === 'object');
+    return done;
   },
 };

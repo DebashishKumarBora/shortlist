@@ -42,7 +42,7 @@ try {
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
       const bad = [];
-      for (const route of ['home', 'jobs', 'ats', 'sources', 'settings']) {
+      for (const route of ['home', 'jobs', 'studio', 'ats', 'sources', 'settings']) {
         await page.goto(BASE + '#/' + route);
         await page.waitForSelector('.view-' + route, { timeout: 8000 });
         await page.waitForTimeout(350);
@@ -136,12 +136,138 @@ try {
     const det = await page.textContent('.detect-row');
     check(width + ' sources detects a Lever board', /Lever board/.test(det || '') && /Acme Robotics/.test(det || ''), det || '');
 
+    // Where you can work: India plus remote jobs open to India.
+    await page.goto(BASE + '#/home');
+    await page.waitForSelector('.work-ask', { timeout: 8000 });
+    await page.click('.work-ask .btn.primary');
+    await page.waitForTimeout(900);
+    const hero = await page.textContent('.hero-num');
+    check(width + ' home counts jobs you can apply to', /jobs you can apply to/.test(hero || '') && Number((hero || '').replace(/\D/g, '')) > 0, (hero || '').trim());
+    await page.goto(BASE + '#/jobs');
+    await page.waitForSelector('.job-card', { timeout: 10000 });
+    await page.click('.chip-row.sets .chip:has-text("All jobs")');
+    await page.waitForTimeout(900);
+    const fitOn = await page.$$eval('.chip-row.quick .chip.on', (els) => els.map((e) => e.textContent || ''));
+    const mine = Number(((await page.textContent('.result-line b')) || '').replace(/\D/g, ''));
+    const outside = await page.$$eval('.tag.bad', (els) => els.length);
+    check(width + ' jobs default to Can apply', fitOn.some((t) => /Can apply/.test(t)) && mine > 0 && outside === 0, mine + ' jobs, ' + outside + ' not open');
+    await page.click('.chip-row.quick .chip:has-text("Can apply")');
+    await page.waitForTimeout(900);
+    const all = Number(((await page.textContent('.result-line b')) || '').replace(/\D/g, ''));
+    check(width + ' switching Can apply off shows more jobs', all > mine, mine + ' -> ' + all);
+    // A remote job that rules India out says so, in the list and in the detail.
+    await page.click('.chip-row.quick .chip:has-text("Remote")');
+    await page.waitForTimeout(700);
+    const notOpen = await page.$('.job-card:has(.tag.bad:has-text("Not open to India"))');
+    if (notOpen) {
+      await notOpen.click();
+      await page.waitForSelector('.fit-box', { timeout: 5000 });
+      const noText = (await page.textContent('.fit-box')) || '';
+      check(width + ' a job that rules India out says so', /Not open to you/.test(noText) && /not open to India/.test(noText), noText.slice(0, 90));
+      if (width === 390) {
+        await page.waitForTimeout(600);
+        await page.screenshot({ path: 'dist/e2e-not-open-390.png' });
+      }
+      await page.click('button[data-act="close-sheet"]');
+      await page.waitForTimeout(300);
+    } else check(width + ' a job that rules India out says so', false, 'no such card in the first page');
+    await page.click('.chip-row.quick .chip:has-text("Remote")');
+    await page.waitForTimeout(500);
+    await page.click('.chip-row.quick .chip:has-text("Can apply")');
+    await page.waitForTimeout(700);
+    const remoteCard = await page.$('.job-card:has(.tag.good)');
+    if (remoteCard) {
+      await remoteCard.click();
+      await page.waitForSelector('.fit-box', { timeout: 5000 });
+      const fitText = await page.textContent('.fit-box');
+      check(width + ' job detail says who can apply', /You can apply/.test(fitText || ''), (fitText || '').slice(0, 80));
+      await page.click('button[data-act="close-sheet"]');
+      await page.waitForTimeout(300);
+    }
+
+    // CV studio: facts, tailoring, the truth check, a verified PDF and a letter.
+    await page.goto(BASE + '#/studio');
+    await page.click('button:has-text("Use my CV")');
+    await page.waitForSelector('input[aria-label="Name"]', { timeout: 5000 });
+    check(width + ' studio facts come from the CV', (await page.inputValue('input[aria-label="Name"]')) === 'Priya Sharma');
+    await page.goto(BASE + '#/studio?tab=tailor');
+    await page.waitForSelector('.pick-row .btn', { timeout: 8000 });
+    await page.click('.pick-row .btn');
+    await page.waitForSelector('.paper .p-name', { timeout: 10000 });
+    const truthOk = await page.textContent('.st-truth b');
+    check(width + ' studio tailors with a passing truth check', /Truth check passed/.test(truthOk || ''), truthOk || '');
+    await page.click('.paper .p-bullet.p-edit');
+    await page.waitForSelector('.sheet textarea', { timeout: 5000 });
+    await page.fill('.sheet textarea', 'Grew revenue by 999% for 77 clients');
+    await page.waitForTimeout(200);
+    const warn = await page.textContent('.sheet .st-check');
+    check(width + ' an invented number is blocked', /999/.test(warn || '') && /not in your facts/.test(warn || ''), (warn || '').slice(0, 90));
+    await page.click('button[data-act="close-sheet"]');
+    await page.waitForTimeout(300);
+    const dl = page.waitForEvent('download', { timeout: 30000 });
+    await page.click('button:has-text("Download PDF")');
+    const file = await dl;
+    await page.waitForFunction(() => /PDF 100/.test(document.querySelector('.st-verify')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
+    const verify = await page.textContent('.st-verify');
+    check(width + ' downloaded PDF reads back at 100', /\.pdf$/.test(file.suggestedFilename()) && /PDF 100/.test(verify || ''), file.suggestedFilename() + ' ' + (verify || '').replace(/\s+/g, ' ').slice(-40));
+    await page.click('.st-letter .seg:has-text("Formal")');
+    await page.waitForTimeout(500);
+    const letter = await page.textContent('.st-letter .letter');
+    check(width + ' formal cover letter', /^\s*Dear Hiring Team at/.test(letter || '') && !/\u2014/.test(letter || ''), (letter || '').slice(0, 60));
+    check(width + ' no sideways scroll on the studio', (await ov()) <= 0, String(await ov()));
+    await page.goto(BASE + '#/studio?tab=saved');
+    await page.waitForSelector('.saved-item', { timeout: 5000 });
+    check(width + ' tailored CV is saved', (await page.$$('.saved-item')).length === 1);
+
+    // Moving to another device: a backup from this browser restores facts and tailored CVs in a fresh one.
+    await page.goto(BASE + '#/settings');
+    const bdl = page.waitForEvent('download', { timeout: 10000 });
+    await page.click('button:has-text("Download my data")');
+    const backupPath = await (await bdl).path();
+    const ctx2 = await browser.newContext({ viewport: { width, height: 860 } });
+    const page2 = await ctx2.newPage();
+    await page2.goto(BASE + '#/settings');
+    await page2.waitForSelector('input[type="file"][accept*="json"]', { state: 'attached', timeout: 8000 });
+    await page2.setInputFiles('input[type="file"][accept*="json"]', backupPath);
+    await page2.waitForTimeout(2600);
+    await page2.goto(BASE + '#/studio?tab=saved');
+    await page2.waitForSelector('.saved-item', { timeout: 8000 }).catch(() => {});
+    const restored = (await page2.$$('.saved-item')).length;
+    await page2.goto(BASE + '#/studio?tab=facts');
+    await page2.waitForSelector('input[aria-label="Name"]', { timeout: 8000 }).catch(() => {});
+    const restoredName = await page2.inputValue('input[aria-label="Name"]').catch(() => '');
+    check(width + ' backup restores facts and tailored CVs on another device', restored === 1 && restoredName === 'Priya Sharma', restored + ' saved, ' + restoredName);
+    await ctx2.close();
+
     await page.goto(BASE + '#/settings');
     await page.click('.seg:has-text("Dark")');
     await page.waitForTimeout(200);
     check(width + ' theme switch', (await page.getAttribute('html', 'data-theme')) === 'dark');
     check(width + ' no JavaScript errors in flows', !errors.length, errors.join('; '));
     await ctx.close();
+  }
+
+  // 3. The tailored CV screen at every width, light and dark.
+  for (const theme of ['light', 'dark']) {
+    for (const width of [360, 768, 1024, 1440]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 860 }, colorScheme: theme });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto(BASE + '#/ats');
+      await page.click('text=Single-column CV');
+      await page.waitForSelector('.score-cards', { timeout: 20000 });
+      await page.goto(BASE + '#/studio');
+      await page.click('button:has-text("Use my CV")');
+      await page.goto(BASE + '#/studio?tab=tailor');
+      await page.waitForSelector('.pick-row .btn', { timeout: 8000 });
+      await page.click('.pick-row .btn');
+      await page.waitForSelector('.paper .p-name', { timeout: 10000 });
+      await page.waitForTimeout(400);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      check('studio result ' + theme + ' ' + width, over <= 0 && !errors.length, (over > 0 ? '+' + over + 'px ' : '') + errors.join('; '));
+      await ctx.close();
+    }
   }
 } finally {
   await browser.close();

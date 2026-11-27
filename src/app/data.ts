@@ -4,6 +4,7 @@ import { bucketOf } from '../core/hash.ts';
 import type { Filters } from '../core/filters.ts';
 import type { Area, Family } from '../core/types.ts';
 import { kb } from '../core/kb.ts';
+import type { FitSummary } from '../core/fit.ts';
 
 export interface Meta {
   v: number;
@@ -49,6 +50,7 @@ export interface Detail {
   src: string;
   b: string;
   al?: string[];
+  ev?: string;
 }
 
 const BASE = 'data/';
@@ -82,6 +84,17 @@ export async function loadStats(): Promise<Stats | null> {
   }
 }
 
+let fitSummary: FitSummary | null = null;
+export async function loadFit(): Promise<FitSummary | null> {
+  if (fitSummary) return fitSummary;
+  try {
+    fitSummary = await getJson<FitSummary>('fit.json');
+  } catch {
+    fitSummary = null;
+  }
+  return fitSummary;
+}
+
 export async function loadSources(): Promise<SourceRow[]> {
   try {
     return await getJson<SourceRow[]>('sources.json');
@@ -105,15 +118,25 @@ export async function loadLatest(): Promise<JobRow[]> {
 }
 
 /** Which shard files a set of filters needs. */
-export function shardsFor(f: Filters): { keys: string[]; size: number; narrowed: boolean } {
+export function shardsFor(f: Filters, home: string[] = []): { keys: string[]; size: number; narrowed: boolean } {
   if (!meta) return { keys: [], size: 0, narrowed: false };
   const K = kb();
-  const areas = new Set<Area>(f.areas);
+  let areas = new Set<Area>(f.areas);
   for (const c of f.countries) {
     const a = K.countries.get(c.toUpperCase())?.area;
     if (a) areas.add(a);
   }
   if (areas.size && (f.modes.includes('remote') || f.countries.length)) areas.add('remote');
+  if (home.length && f.fit !== 'any') {
+    // Jobs you can apply to live in your countries' shards plus the remote shard: regions always include their members' areas.
+    const fitAreas = new Set<Area>(['remote']);
+    for (const c of home) {
+      const a = K.countries.get(c)?.area;
+      if (a) fitAreas.add(a);
+    }
+    const both = new Set(Array.from(areas).filter((a) => fitAreas.has(a)));
+    areas = areas.size && both.size ? both : fitAreas;
+  }
   const fams = new Set<Family>(f.families);
   const narrowed = areas.size > 0 || fams.size > 0;
   const keys: string[] = [];

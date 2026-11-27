@@ -17,6 +17,18 @@ export interface ListResult {
   discovered?: Board[];
   /** where to continue next time, for sources read a few pages per run */
   cursor?: number;
+  /** progress of the focus pass (the countries read in full first) */
+  focusState?: FocusState;
+}
+
+/** For sources that can filter by country: which filter to apply, and where the last pass stopped. */
+export interface FocusState {
+  /** the source's filter name, such as Workday's "locationCountry" */
+  p?: string;
+  ids?: string[];
+  /** when the filter was looked up */
+  at: number;
+  off: number;
 }
 
 export interface ListContext {
@@ -26,6 +38,10 @@ export interface ListContext {
   known(sid: string): boolean;
   maxPages: number;
   cursor?: number;
+  /** countries to read in full first, where the source can filter by country */
+  focus?: string[];
+  focusState?: FocusState;
+  focusPages?: number;
 }
 
 export interface Adapter {

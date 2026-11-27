@@ -27,10 +27,17 @@ export const MODE_LABEL: Record<Exclude<WorkMode, ''>, string> = { remote: 'Remo
 export const SOURCE_LABEL: Record<SourceId, string> = {
   greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', workable: 'Workable',
   recruitee: 'Recruitee', workday: 'Workday', site: 'Company websites', remotive: 'Remotive', arbeitnow: 'Arbeitnow',
+  himalayas: 'Himalayas', remotejobs: 'RemoteJobs.org', workingnomads: 'Working Nomads', jobicy: 'Jobicy', remoteok: 'Remote OK', fourdayweek: '4 Day Week',
 };
 
 export const COMPANY_SITES: SourceId[] = ['greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'site'];
-export const JOB_BOARDS: SourceId[] = ['remotive', 'arbeitnow'];
+export const JOB_BOARDS: SourceId[] = ['himalayas', 'remotejobs', 'remotive', 'workingnomads', 'jobicy', 'remoteok', 'fourdayweek', 'arbeitnow'];
+
+/** Home pages of the job boards, for the credit line on each of their listings. */
+export const BOARD_HOME: Partial<Record<SourceId, string>> = {
+  himalayas: 'https://himalayas.app/', remotejobs: 'https://remotejobs.org/', remotive: 'https://remotive.com/', workingnomads: 'https://www.workingnomads.com/',
+  jobicy: 'https://jobicy.com/', remoteok: 'https://remoteok.com/', fourdayweek: 'https://4dayweek.io/', arbeitnow: 'https://www.arbeitnow.com/',
+};
 export const LATER_BOARDS = ['LinkedIn', 'Indeed', 'Naukri', 'Glassdoor', 'Foundit', 'Wellfound'];
 
 export const POSTED_CHOICES: [number | null, string][] = [[1, 'Last hour'], [24, 'Last 24 hours'], [72, 'Last 3 days'], [168, 'Last week'], [720, 'Last 30 days'], [null, 'Any time']];

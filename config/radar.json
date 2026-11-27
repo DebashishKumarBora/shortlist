@@ -1,5 +1,5 @@
 {
-  "userAgent": "ShortlistBot/0.1 (job search dashboard; +https://github.com/debashishkumarbora/shortlist)",
+  "userAgent": "ShortlistBot/0.2 (job search dashboard; +https://github.com/debashishkumarbora/shortlist)",
   "timeBudgetMinutes": 28,
   "windowDays": 45,
   "oldAfterDays": 30,
@@ -18,25 +18,56 @@
     "workday": 6,
     "site": 6,
     "remotive": 6,
-    "arbeitnow": 3
+    "arbeitnow": 3,
+    "himalayas": 3,
+    "remotejobs": 3,
+    "workingnomads": 6,
+    "jobicy": 6,
+    "remoteok": 6,
+    "fourdayweek": 6
   },
   "maxPages": {
     "smartrecruiters": 5,
     "workday": 8,
     "site": 4,
-    "arbeitnow": 3
+    "arbeitnow": 3,
+    "himalayas": 10,
+    "remotejobs": 6,
+    "fourdayweek": 3
   },
   "maxDetailsPerRun": {
     "smartrecruiters": 600,
-    "workday": 900
+    "workday": 1500
   },
   "staleHours": {
     "workday": 96,
     "site": 72,
     "remotive": 72,
-    "arbeitnow": 72
+    "arbeitnow": 72,
+    "himalayas": 240,
+    "remotejobs": 168,
+    "workingnomads": 168,
+    "jobicy": 192,
+    "remoteok": 168,
+    "fourdayweek": 240
   },
-  "jobBoards": ["remotive", "arbeitnow"],
+  "jobBoards": [
+    "remotive",
+    "arbeitnow",
+    "himalayas",
+    "remotejobs",
+    "workingnomads",
+    "jobicy",
+    "remoteok",
+    "fourdayweek"
+  ],
   "detailBuckets": 0,
-  "latest": 1500
+  "latest": 1500,
+  "focus": [
+    "IN"
+  ],
+  "focusPages": {
+    "workday": 10,
+    "smartrecruiters": 3
+  }
 }

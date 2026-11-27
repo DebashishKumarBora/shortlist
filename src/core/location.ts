@@ -1,5 +1,6 @@
 // Reads free-text job locations ("Bengaluru, India", "Remote - US", "New York, NY | London") into places and areas.
 import { kb } from './kb.ts';
+import { stripTz } from './reach.ts';
 import { cleanChars, plainDashes } from './text.ts';
 import type { Area, Place, WorkMode } from './types.ts';
 
@@ -12,7 +13,11 @@ export interface LocationInfo {
   label: string;
 }
 
-const REMOTE = /\b(remote|anywhere|work from home|work-from-home|wfh|distributed|telecommute|telework|virtual|home[- ]based|work from anywhere)\b/i;
+const REMOTE = /\b(remote|anywhere|worldwide|world-wide|work from home|work-from-home|wfh|distributed|telecommute|telework|virtual|home[- ]based|work from anywhere)\b/i;
+// A location that is only "Global" or "International" means anywhere; "Global Capability Centre, Pune" does not.
+const ONLY_GLOBAL = /^[^A-Za-z]*(?:global|international)[^A-Za-z]*$/i;
+// "Worldwide (excluding India)": the places after "except" are where the job is not.
+const EXCEPT_PART = /\s*[(,\-–]?\s*\b(?:except(?:\s+for)?|excluding|excl\.?|other than|apart from|but not|not including)\b[^)|;]*\)?/gi;
 const HYBRID = /\bhybrid\b/i;
 const ONSITE = /\b(on-?site|in[- ]office|office[- ]based|in[- ]person)\b/i;
 const GLOBAL = /\b(worldwide|global(ly)?|anywhere|international|all locations|any location|earth)\b/i;
@@ -31,11 +36,12 @@ const REGIONS: [RegExp, Area[], string][] = [
   [/\b(oceania|anz)\b/i, ['apac'], 'Oceania'],
 ];
 
-const NOISE = /\b(remote|hybrid|on-?site|in[- ]office|office|anywhere|work from home|wfh|flexible|multiple locations|various locations|various|locations?|based|only|preferred|optional|or|time ?zones?|tz|first|friendly|position|role|country|city|area|metro(politan)?|greater|region|hq|headquarters|home|virtual|distributed|telecommute|work from anywhere|full[- ]time|part[- ]time)\b/gi;
+const NOISE = /\b(remote|hybrid|on-?site|in[- ]office|office|anywhere|work from home|wfh|flexible|multiple locations|various locations|various|locations?|based|only|preferred|optional|time ?zones?|tz|first|friendly|position|role|country|city|area|metro(politan)?|greater|region|hq|headquarters|home|virtual|distributed|telecommute|work from anywhere|full[- ]time|part[- ]time)\b/gi;
 
 function resolvePart(part: string): { place: Place | null; region?: { areas: Area[]; label: string }; global: boolean } {
   const K = kb();
-  const raw = plainDashes(part);
+  // "US time zones" are working hours, not a place.
+  const raw = stripTz(plainDashes(part).replace(EXCEPT_PART, ' '));
   let region: { areas: Area[]; label: string } | undefined;
   for (const [re, areas, label] of REGIONS) {
     if (re.test(raw)) {
@@ -44,7 +50,8 @@ function resolvePart(part: string): { place: Place | null; region?: { areas: Are
     }
   }
   const global = GLOBAL.test(raw);
-  const cleaned = raw.replace(/[()[\]]/g, ',').replace(NOISE, ' ').replace(/\s+-\s+|\s+–\s+/g, ',');
+  // "or" between places in lower case only: "Salem, OR" is Oregon.
+  const cleaned = raw.replace(/[()[\]]/g, ',').replace(/\s+or\s+/g, ' , ').replace(NOISE, ' ').replace(/\s+-\s+|\s+–\s+/g, ',');
   const comps = cleaned.split(/,|\s-\s|^-|-$/).map((c) => c.replace(/[.\s-]+$/g, '').replace(/^[\s:.-]+/, '').trim()).filter(Boolean);
   let city: { name: string; cc: string; state?: string } | undefined;
   let state: { cc: string; code: string; name: string } | undefined;
@@ -54,7 +61,9 @@ function resolvePart(part: string): { place: Place | null; region?: { areas: Are
     const c = comps[i];
     const lc = c.toLowerCase().replace(/\./g, '');
     if (/^[A-Z]{2,3}$/.test(c)) {
-      const local = city || country ? pickState(c, city?.cc || country) : undefined;
+      let local = city || country ? pickState(c, city?.cc || country) : undefined;
+      // "Salem, OR": a city we know in another country (Salem, Tamil Nadu) is a different town when the state code says so.
+      if (local && city && city.state && local.code !== city.state) local = undefined;
       if (local) {
         state = local;
         continue;
@@ -138,12 +147,13 @@ export function parseLocation(input: string | string[] | undefined, hints: { cou
   else if (/on-?site|office/.test(wp)) mode = 'onsite';
   if (!mode) {
     if (HYBRID.test(all)) mode = 'hybrid';
-    else if (REMOTE.test(all)) mode = 'remote';
+    else if (REMOTE.test(all) || texts.some((t) => ONLY_GLOBAL.test(t))) mode = 'remote';
     else if (ONSITE.test(all)) mode = 'onsite';
   }
   const parts: string[] = [];
   for (const t of texts) {
-    for (const p of t.split(/\s*(?:;|\||\n|\/\s|\s\/|\bor\b|·|•)\s*/i)) if (p.trim()) parts.push(p.trim());
+    // "Bengaluru or Pune" splits; "Salem, OR" (Oregon) does not.
+    for (const p of t.split(/\s*(?:;|\||\n|\/\s|\s\/|\sor\s|·|•)\s*/)) if (p.trim()) parts.push(p.trim());
   }
   const places: Place[] = [];
   const areas = new Set<Area>();
@@ -166,6 +176,11 @@ export function parseLocation(input: string | string[] | undefined, hints: { cou
     places.push({ country: cc, area: K.countries.get(cc)!.area });
     areas.add(K.countries.get(cc)!.area);
   }
+  // "Americas, EMEA, APAC" or "Asia, Europe": only regions, no city or office. That is a remote job.
+  if (!mode && scope && !places.length && parts.every((pt) => {
+    const r = resolvePart(pt);
+    return !!r.region && !r.place;
+  })) mode = 'remote';
   if (mode === 'remote') {
     if (sawGlobal || (!places.length && !scope)) {
       scope = 'global';

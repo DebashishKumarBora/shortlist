@@ -1,0 +1,2682 @@
+[
+ {
+  "loc": "Remote",
+  "desc": "Acme is an equal opportunity employer. We do not discriminate on the basis of race, religion, color, national origin, sex, age, veteran status, or disability, as protected under the laws of the United States.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "As a federal contractor, Acme complies with all applicable federal, state and local laws in the United States regarding nondiscrimination and affirmative action.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Pursuant to the San Francisco Fair Chance Ordinance, we will consider for employment qualified applicants with arrest and conviction records.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We have offices in the US, UK and India, and a team of 300 people.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our customers include leading banks in India, Singapore and the UAE.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You will need at least 4 hours of overlap with US Eastern Time (EST).",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates must be able to work in US time zones.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You will need at least 4 hours of overlap with IST.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote (Global, US timezones)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - US Time Zones",
+  "desc": "",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You can work from anywhere, as long as you have 4 hours of overlap with EST.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You must be located in a time zone between UTC-8 and UTC-3.",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - Anywhere in North America",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You can live anywhere in North America.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Work remotely from anywhere in North America.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "United States (Remote)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote — US/Canada",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote (US or India)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates must be based in the US or India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We're open to US-based or India-based candidates.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - US | Remote - India",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We can hire in the following countries: United States, Canada, United Kingdom, Germany, Netherlands, Poland, Portugal, Spain.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We can hire in the following countries: United States, Canada, United Kingdom, Poland, India, the Philippines.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote (US; Canada; UK)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is open to candidates anywhere in the world, except for countries under US sanctions (Cuba, Iran, North Korea, Syria).",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Worldwide (excluding India)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - Worldwide (excl. India)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - APAC (excluding India)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Open to candidates across APAC, excluding India and China.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We hire from anywhere, except India and Pakistan, due to payroll limitations.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Anywhere except the US and Canada",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This position is open to candidates in India only.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Compensation: ₹25,00,000 – ₹35,00,000 per annum.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "CTC: 30-40 LPA depending on experience.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Bengaluru, India (Remote)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "IND - Remote",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Work from anywhere in India!",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote (Must be in IST timezone)",
+  "desc": "",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is not open to candidates outside the EU.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is not open to candidates in India.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Please note we are not currently hiring in India.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are hiring in the US and UK. We are not currently hiring in India.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Please note: India-based applicants are not eligible for this role.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Unfortunately, we cannot hire candidates outside the US at this time.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are unable to consider applicants located outside of the United States.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates based in India are not eligible for this position.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Location: Remote – anywhere in the continental US.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is open to candidates anywhere in the United States.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We're hiring from anywhere in the US.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "100% remote - anywhere in Canada.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Location: Remote (anywhere in the EU)",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We offer the same pay band regardless of where you live in the US.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "There are no location restrictions within the United States.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Although we're a globally distributed company, this particular role requires you to be based in the United States.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We hire globally, but this role is only open to candidates in the US.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You can work from anywhere, as long as you are based in the United States.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We hire globally. However, this role is only open to candidates in the US.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Come join us and help us build the future of payments. Tell us about yourself.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - Indianapolis, Indiana",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You must be based in one of our Indian Ocean hubs: Mauritius or Seychelles.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We work remotely but meet in office twice a year for planning.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must reside in one of the following states: IL, IN, OH, MI.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - Indonesia",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Experience with Indian payment systems such as UPI is a plus.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You will work closely with our India-based team members and US stakeholders.",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "INDUSTRY: Fintech. IN SHORT: we build tools for US small businesses.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Benefits vary by country: US employees receive medical, dental and vision coverage and a 401(k); employees in India receive group health insurance.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Benefits: medical, dental & vision. CTC: 30 LPA.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We use Deel to pay our contractors.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - United Kingdom",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote (Europe)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - LATAM",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote – South Asia",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote — Southeast Asia",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote (India, Middle East and Africa)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - MENA",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "US-Remote",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote, Germany or India",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote (U.S. only)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - Asia Pacific (excluding India and China)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote, Americas or India",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - Global, except India",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote (APAC timezone)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - Indianapolis, IN",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote; Must be authorized to work in the US",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants must be authorized to work in the United States. We do not sponsor visas.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants must be legally authorized to work in the country where they reside.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must have a valid work permit for India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our offices are in New York, London and Bengaluru. Remote employees can be based anywhere in the US.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants from India are welcome to apply.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is remote in the US.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This position is only open to residents of the United States. Our compensation is the same regardless of location.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is open to US residents. We pay the same salary regardless of location.",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We do not hire in India.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are a remote-first company. You may live anywhere in India or Sri Lanka.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Remote within Germany, Austria or Switzerland only.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Anywhere",
+  "desc": "Note: you must be a US citizen due to ITAR requirements.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "Candidates must currently reside in the European Union.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our team has been working remotely across India, the UK and the US since 2019.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are unable to hire in the following countries: India, Brazil and Nigeria.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Note: residents of India are not eligible for this role.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are unable to hire residents of Cuba, Iran, North Korea, Syria or Russia.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "U.S. citizenship is not required for this role.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "No security clearance required.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is open to candidates worldwide. No security clearance is required.",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Anywhere (US citizens only)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "🌏 Worldwide",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "USA Only",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "UK, Europe, India",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - USA - Any State",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote - Pan India",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote, Anywhere - Must be authorized to work in the US",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates must be located in the U.S., or be able to work U.S. hours from India.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be authorized to work in the U.S. Our engineering team is in Bengaluru.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is open to applicants in all countries except India.",
+  "want": [
+   "no"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Indiana University alumni are encouraged to apply.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants who are not authorized to work in the US will not be considered.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We cannot hire candidates who are not based in the US.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are not able to offer visa sponsorship.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This position is not eligible for relocation assistance.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We do not accept unsolicited resumes from agencies.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are not hiring in the following states: CA, NY, WA.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is not open to agencies.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We do not discriminate on the basis of national origin.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Unfortunately we're not able to consider candidates who are located outside the US or Canada at this time.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We cannot accept applications from outside the EU.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You don't need to be in the US to apply.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "There's no need to relocate; you can work from anywhere in India.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Not open to candidates outside Germany.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We cannot sponsor work visas for this position in the UK.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role can be done from anywhere, but we cannot hire in India due to payroll restrictions.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are a US company but hire globally.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our product is not available in China.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Interns are not eligible for benefits in the US.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We work with US clients but not UK ones.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be an Indian citizen.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Open to Indian residents only.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "American citizens only due to contract requirements.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our remote team works from anywhere in the US.",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Work from anywhere in the world, as long as you can overlap with US Eastern time.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You will work in the US healthcare market.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Experience selling to US customers is a plus.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are hiring across India and Southeast Asia.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates from India, Indonesia and Vietnam are welcome.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is open to candidates in India only. We are unable to hire outside India.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We can hire in most countries where Deel operates, except India.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We support remote work in Europe; we are not currently able to hire in Asia.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are not hiring in APAC at this time.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be within UTC+4 to UTC+8.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be within UTC-1 to UTC+3.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be within UTC-8 to UTC+8.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote (US only)",
+  "desc": "We hire globally for other roles.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote - India",
+  "desc": "Must be authorized to work in the US.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote - APAC",
+  "desc": "We are unable to hire in India.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote, Europe",
+  "desc": "We also hire in India.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Global",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Global Capability Centre, Pune",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "This role is open to candidates worldwide.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote (Global)",
+  "desc": "Must reside in the European Union.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Anywhere",
+  "desc": "We are unable to hire residents of Cuba, Iran, North Korea, Syria or Russia.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our team is spread across 20 countries.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are a globally distributed company.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We hire globally. We are not able to hire in India or Pakistan.",
+  "want": [
+   "no"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Location: Remote (anywhere in Asia)",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "The pay is the same regardless of where you live.",
+  "want": [
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You must be based in India, the UAE or Singapore.",
+  "want": [
+   "yes"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must reside in the US. India-based candidates will be considered for our Bengaluru office instead.",
+  "want": [
+   "no",
+   "maybe"
+  ],
+  "from": "ours"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Due to export control requirements, Indian nationals are not eligible for this position.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal-demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Indian citizens are not eligible for this role.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal-demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Indian residents are not eligible for this contract.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal-demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are unable to consider Indian nationals for this position due to export regulations.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal-demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is not open to Indian residents.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal-demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants who don't live in India will not be considered.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "double-neg"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We can't hire people who aren't based in India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "double-neg"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates who do not reside in the United States will not be considered.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "double-neg"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "Candidates who do not live in the US will not be considered.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "double-neg"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We're not able to hire anyone who is not located in India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "double-neg"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Unfortunately we cannot consider applications from candidates located outside India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We do not currently hire in India, Pakistan or Bangladesh.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Hiring in India is currently paused.",
+  "want": [
+   "no",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote - APAC",
+  "desc": "We've paused hiring in India for now.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are no longer accepting applications from India.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "Please do not apply if you are located in India.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "If you are based in India, this role is not for you.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role isn't open to candidates in India.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "We can't currently support employees in India.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are unable to employ people in India.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote - APAC",
+  "desc": "India is not a supported location for this role.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This position cannot be performed from India.",
+  "want": [
+   "no",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We do not require candidates to be located in the US.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You don't need to live in the US to apply.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is not restricted to the US; we welcome applicants from anywhere in the world.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is not limited to candidates in the US.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates in India are not required to relocate.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants from India will not be disadvantaged in any way.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "India-based candidates are not required to overlap with US hours.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We will not reject candidates simply because they are based in India.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "There's no requirement to be based in the United States.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Not sure if you are eligible? We hire in the US, the UK and India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "U.S. work authorization is not required.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "not-refusal"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Work from anywhere (within the US).",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "anywhere-in"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Work from anywhere – in the United States.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "anywhere-in"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Live anywhere you like, as long as it's in the EU.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "anywhere-in"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You can work from anywhere, provided you have the right to work in India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "anywhere-in"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Remote from anywhere in Asia.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "anywhere-in"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Work from anywhere in Latin America.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "anywhere-in"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You can be anywhere in the world as long as you are within 3 hours of IST.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "anywhere-in"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Work from anywhere you want, as long as you're located in a US time zone.",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "review2",
+  "why": "anywhere-in"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Location: Anywhere except India",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "exclusion"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We can hire in all countries except India, China and Russia.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "exclusion"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We hire in most countries, except India and Brazil.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "exclusion"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "We hire in most countries, except India and Brazil.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "exclusion"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "Excluded countries: India, Pakistan, Bangladesh.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "exclusion"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "Ineligible locations: India, Brazil.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "exclusion"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Open to candidates worldwide, with the exception of India.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "exclusion"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "We cannot hire in certain countries (e.g. India and Pakistan) due to payroll limits.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "exclusion"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Eligible countries: United States, Canada, United Kingdom, Ireland.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "list"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Eligible countries: India, Philippines, Vietnam.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "list"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We can employ people in: the US, Canada, the UK, Germany, Spain, Portugal and the Netherlands.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "list"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We hire in the following countries: India, Poland, Brazil, Mexico.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "list"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Countries where we can hire: US, UK, Canada, Australia.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "list"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We're currently able to hire in India and the Philippines only.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "list"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Working hours: 10am to 7pm IST.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You'll need to overlap at least 4 hours with CET (UTC+1).",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Team hours are 9am–5pm GMT+5:30, with occasional calls in the US evening.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be available 9am–1pm Pacific Time.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our core hours are 2pm–6pm UTC; anyone between UTC+3 and UTC+10 is welcome.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates must be located between UTC-3 and UTC+3.",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote (UTC+5 to UTC+9)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote - GMT+8 ±2h",
+  "desc": "",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Please note this role works on Australian Eastern time (AEST).",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be able to work EST hours from anywhere in the world.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is US-based; our Bengaluru team works IST hours.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is US-based. You will collaborate daily with our Bengaluru engineers (IST).",
+  "want": [
+   "no",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "tz"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our mission is to help companies hire talent anywhere in the world.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We build tools that let distributed teams work from anywhere.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our platform lets businesses hire globally and pay contractors in 150 countries.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our app is available to users anywhere in the world.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our customers are mainly in India and Southeast Asia.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We serve over 2,000 customers across the US, Europe and India.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our engineering hub is in Bengaluru and our sales team is in New York.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Founded in Pune, we now have offices in London and Singapore.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You'll partner with clients across India, the Middle East and Africa.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Our benefits are the same regardless of where you live.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Everyone gets the same equipment budget, regardless of location.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "company"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We do not discriminate on the basis of race, religion, national origin, citizenship status or any other protected characteristic.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "boilerplate"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Visa sponsorship is not available; you must have the right to work in India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "boilerplate"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are unable to sponsor visas for candidates outside the US.",
+  "want": [
+   "maybe",
+   "no"
+  ],
+  "from": "review2",
+  "why": "boilerplate"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Relocation support is not available for candidates outside India.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "boilerplate"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Benefits (US only): medical, dental, vision and a 401(k).",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "boilerplate"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Health insurance for you and your family (India employees) and a 401(k) for US employees.",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "boilerplate"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Residents of the EU are eligible for relocation support to our Berlin office.",
+  "want": [
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "boilerplate"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This posting requires US work authorization.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "boilerplate"
+ },
+ {
+  "loc": "Remote - APAC (Singapore, Australia, Japan)",
+  "desc": "",
+  "want": [
+   "no",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Asia (Japan, South Korea)",
+  "desc": "",
+  "want": [
+   "no",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - East Asia",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - North Asia",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - West Asia & North Africa",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - Worldwide (India excluded)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote – EMEA/APAC (no India)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - Asia Pacific (ex-India)",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Anywhere but India",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - Salem, OR",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - Winston-Salem, NC",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "India; Philippines; Remote",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - Hyderabad, Telangana",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote (Bangalore/Chennai/Pune)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - Kerala",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "USA, Canada, Mexico",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Americas, EMEA, APAC",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Asia, Europe",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote (US preferred)",
+  "desc": "",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Worldwide (US citizens preferred)",
+  "desc": "",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - UTC+3 to UTC+10",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - India (must overlap with PST)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - Indian Wells, CA",
+  "desc": "",
+  "want": [
+   "no",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote, Pacific Northwest",
+  "desc": "",
+  "want": [
+   "no",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Gurugram / Remote",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "North America Only",
+  "desc": "",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote - Global (excl. sanctioned countries)",
+  "desc": "",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "loc-field"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This is a contractor role; we can engage contractors in India via Deel.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "eor"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Contractors outside the US are paid via Deel.",
+  "want": [
+   "maybe",
+   "yes"
+  ],
+  "from": "review2",
+  "why": "eor"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We use an employer of record to hire full-time employees in India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "eor"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Through our EOR partner we can hire in 150+ countries, including India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "eor"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "We can only engage contractors in the US and Canada.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "eor"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Indian nationals only.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Open to Indian passport holders.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must hold an Indian passport.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Indian citizens and OCI cardholders are welcome to apply.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We cannot sponsor visas, so applicants must be Indian citizens or permanent residents.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "demonym"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This role is remote, but you must be based in Pune, Mumbai or Bengaluru.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "city"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You can work remotely from Pune, Mumbai or Bengaluru.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "city"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Remote within Karnataka.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "city"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be based in Hyderabad, Telangana.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "city"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be based in Salem or Coimbatore.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "city"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants must be based in Salem, OR or Portland, OR.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "city"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Candidates must be located in the US. We are also hiring in India for other roles.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "mixed"
+ },
+ {
+  "loc": "Remote - US",
+  "desc": "We're also hiring in India; check our careers page for those roles.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "mixed"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are a fully distributed team and hire globally. For this position, candidates must also be located in the US.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "mixed"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Additionally, you must be based in the UK.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "mixed"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must be able to obtain a Public Trust clearance.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "clearance"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants must be a U.S. Person as defined by export regulations.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "clearance"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We are an Indian company hiring remotely across India.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Join our remote team in India!",
+  "want": [
+   "yes",
+   "maybe"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Remote",
+  "desc": "We're hiring in India! This is a fully remote role.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants must reside in India, Nepal or Bangladesh.",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Applicants must reside in Nepal or Bangladesh.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must currently reside in Asia-Pacific (excluding mainland China).",
+  "want": [
+   "yes"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Remote",
+  "desc": "Must reside in the Middle East (UAE, Saudi Arabia or Qatar).",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Remote",
+  "desc": "This is a US-based role.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Remote",
+  "desc": "You must be in the US to apply.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "misc"
+ },
+ {
+  "loc": "Worldwide",
+  "desc": "You must be in the United States to be considered.",
+  "want": [
+   "no"
+  ],
+  "from": "review2",
+  "why": "misc"
+ }
+]

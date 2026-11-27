@@ -68,6 +68,14 @@ const PATHS: Record<string, string> = {
   repeat: 'M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4',
   globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18',
   star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
+  studio: 'M7 3h7l5 5v5M14 3v5h5M6 4v16a1 1 0 0 0 1 1h5M14.5 21l1-3.5 5-5a1.8 1.8 0 0 1 2.5 2.5l-5 5z',
+  pen: 'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM14 6l4 4',
+  copy: 'M9 9h10v12H9zM5 15V4a1 1 0 0 1 1-1h10',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  shield: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M8.5 12l2.5 2.5 4.5-5',
+  up: 'M12 19V5M6 11l6-6 6 6',
+  down: 'M12 5v14M6 13l6 6 6-6',
+  undo: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
 };
 
 export function icon(name: string, cls = 'ico'): SVGSVGElement {
