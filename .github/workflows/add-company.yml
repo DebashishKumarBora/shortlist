@@ -1,0 +1,52 @@
+# "Track it every hour" in the Sources screen opens an issue. When the repository owner sends it,
+# this adds the link to config/sources.txt. Requests from anyone else are politely closed.
+name: Add company
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  add:
+    if: startsWith(github.event.issue.title, 'Add company')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const reply = async (body) => {
+              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });
+              await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+            };
+            if (issue.user.login.toLowerCase() !== owner.toLowerCase()) {
+              await reply('Thanks! Only the owner of this dashboard can add companies here.');
+              return;
+            }
+            const match = String(issue.body || '').match(/https?:\/\/[^\s<>"'\x60]+/);
+            let url;
+            try { url = new URL(match ? match[0] : ''); } catch (e) { url = null; }
+            if (!url || url.href.length > 300) {
+              await reply('I could not find a valid careers link in this request.');
+              return;
+            }
+            const path = 'config/sources.txt';
+            const file = await github.rest.repos.getContent({ owner, repo, path });
+            const text = Buffer.from(file.data.content, 'base64').toString('utf8');
+            if (text.split(/\r?\n/).some((l) => l.trim() === url.href)) {
+              await reply('Already tracked: ' + url.href);
+              return;
+            }
+            const next = text.replace(/\s*$/, '\n') + url.href + '\n';
+            await github.rest.repos.createOrUpdateFileContents({
+              owner, repo, path, sha: file.data.sha,
+              message: 'Track ' + url.hostname + ' in Job Radar',
+              content: Buffer.from(next, 'utf8').toString('base64'),
+            });
+            await reply('Added ' + url.href + '. The next hourly crawl will pick it up.');
