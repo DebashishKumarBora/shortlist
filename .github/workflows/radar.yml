@@ -1,0 +1,65 @@
+# Job Radar: crawls company career sites every hour and publishes the dashboard to GitHub Pages.
+name: Job Radar
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['config/**', 'src/**', 'app/**', 'data/**', '.github/workflows/radar.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: job-radar
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Restore what the radar remembers
+        uses: actions/cache/restore@v4
+        with:
+          path: .radar
+          key: radar-state-${{ github.run_id }}
+          restore-keys: radar-state-
+
+      - name: Build the dashboard
+        run: npm run build
+
+      - name: Crawl career sites and build the job index
+        run: npm run radar
+
+      - name: Save what the radar remembers
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .radar
+          key: radar-state-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
