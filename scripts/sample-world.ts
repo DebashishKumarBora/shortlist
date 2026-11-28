@@ -201,6 +201,9 @@ const iso = (t: number) => new Date(t * 1000).toISOString();
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** A fetch() that answers like the real job feeds, from the pretend market. */
+// Job boards publish a logo link per company; the sample ones point at a domain that never resolves.
+const logoUrl = (name: string) => 'https://logos.example/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.png';
+
 export function sampleFetch(now: number): typeof fetch {
   const jobs = sampleJobs(now);
   const by = (token: string) => jobs.filter((j) => j.company.token === token);
@@ -213,7 +216,7 @@ export function sampleFetch(now: number): typeof fetch {
     if (u.host === 'boards-api.greenhouse.io') {
       const list = by(p[2]);
       if (!list.length) return new Response('not found', { status: 404 });
-      return json({ jobs: list.map((j) => ({ id: Number(j.id.split('-').pop()), title: j.title, updated_at: iso(j.posted), first_published: iso(j.posted), location: { name: j.location }, absolute_url: 'https://job-boards.greenhouse.io/' + p[2] + '/jobs/' + j.id, content: esc(j.html), departments: [{ name: j.dept }], metadata: [{ name: 'Employment Type', value: j.type }] })), meta: { total: list.length } });
+      return json({ jobs: list.map((j) => ({ id: Number(j.id.split('-').pop()), title: j.title, updated_at: iso(j.posted), first_published: iso(j.posted), location: { name: j.location }, absolute_url: (p[2].length % 2 ? 'https://careers.' + p[2] + '.example/jobs/' : 'https://job-boards.greenhouse.io/' + p[2] + '/jobs/') + j.id, content: esc(j.html), departments: [{ name: j.dept }], metadata: [{ name: 'Employment Type', value: j.type }] })), meta: { total: list.length } });
     }
     if (u.host === 'api.lever.co') {
       return json(by(p[2]).map((j) => ({ id: j.id, text: j.title, categories: { location: j.location, commitment: j.type, team: j.dept, allLocations: [j.location] }, createdAt: j.posted * 1000, description: j.html, lists: [], additional: '', hostedUrl: 'https://jobs.lever.co/' + p[2] + '/' + j.id, applyUrl: 'https://jobs.lever.co/' + p[2] + '/' + j.id + '/apply', workplaceType: j.remote ? 'remote' : 'on-site' })));
@@ -272,7 +275,7 @@ export function sampleFetch(now: number): typeof fetch {
     }
     if (u.host === 'remotive.com') {
       const roles = sampleJobs(now - 7200).filter((_, i) => i % 9 === 0).slice(0, 40);
-      return json({ 'job-count': roles.length, jobs: roles.map((j, i) => ({ id: 900000 + i, url: 'https://remotive.com/remote-jobs/sample-' + i, title: j.title, company_name: j.company.name + ' Remote', category: j.dept, job_type: 'full_time', publication_date: iso(j.posted - 86400), candidate_required_location: i % 3 ? 'Worldwide' : 'India', salary: j.pay || '', description: j.html })) });
+      return json({ 'job-count': roles.length, jobs: roles.map((j, i) => ({ id: 900000 + i, url: 'https://remotive.com/remote-jobs/sample-' + i, title: j.title, company_name: j.company.name + ' Remote', company_logo: logoUrl(j.company.name), category: j.dept, job_type: 'full_time', publication_date: iso(j.posted - 86400), candidate_required_location: i % 3 ? 'Worldwide' : 'India', salary: j.pay || '', description: j.html })) });
     }
     if (u.host === 'www.arbeitnow.com') {
       const page = Number(u.searchParams.get('page') || 1);
@@ -284,21 +287,21 @@ export function sampleFetch(now: number): typeof fetch {
     if (u.host === 'himalayas.app') {
       const page = Number(u.searchParams.get('page') || 1);
       const roles = page > 1 ? [] : feed(5400, 13);
-      return json({ jobs: roles.map((j, i) => ({ title: j.title, excerpt: 'Remote role', companyName: j.company.name + ' Labs', employmentType: 'Full Time', minSalary: null, maxSalary: null, currency: 'USD', seniority: ['Mid-level'], locationRestrictions: i % 3 === 0 ? [] : i % 3 === 1 ? ['India'] : ['United States'], timezoneRestrictions: i % 4 === 0 ? [-5, -4] : [], parentCategories: [j.dept], description: j.html, pubDate: j.posted - 3600, applicationLink: 'https://himalayas.app/companies/x/jobs/h' + i + '?utm_source=api', guid: 'https://himalayas.app/companies/x/jobs/h' + i })) });
+      return json({ jobs: roles.map((j, i) => ({ title: j.title, excerpt: 'Remote role', companyName: j.company.name + ' Labs', companyLogo: logoUrl(j.company.name + ' Labs'), employmentType: 'Full Time', minSalary: null, maxSalary: null, currency: 'USD', seniority: ['Mid-level'], locationRestrictions: i % 3 === 0 ? [] : i % 3 === 1 ? ['India'] : ['United States'], timezoneRestrictions: i % 4 === 0 ? [-5, -4] : [], parentCategories: [j.dept], description: j.html, pubDate: j.posted - 3600, applicationLink: 'https://himalayas.app/companies/x/jobs/h' + i + '?utm_source=api', guid: 'https://himalayas.app/companies/x/jobs/h' + i })) });
     }
     if (u.host === 'remotejobs.org') {
       const off = Number(u.searchParams.get('offset') || 0);
       const roles = off > 0 ? [] : feed(6000, 17);
-      return json({ data: roles.map((j, i) => ({ id: 'r' + i, title: j.title, url: 'https://remotejobs.org/jobs/r' + i, apply_url: 'https://remotejobs.org/jobs/r' + i + '/apply', company: { name: j.company.name + ' Remote' }, category: { name: j.dept }, location: i % 2 ? 'Remote' : 'Remote - India', location_normalization: { status: i % 2 ? 'unknown' : 'known', scope: i % 2 ? '' : 'countries', allowed_countries: i % 2 ? [] : ['IN'], excluded_countries: [], regions: [], work_arrangement: 'remote' }, description: j.html, posted_at: iso(j.posted), type: 'Full-time' })), pagination: { total: roles.length, limit: 50, offset: off, has_more: false } });
+      return json({ data: roles.map((j, i) => ({ id: 'r' + i, title: j.title, url: 'https://remotejobs.org/jobs/r' + i, apply_url: 'https://remotejobs.org/jobs/r' + i + '/apply', company: { name: j.company.name + ' Remote', logo: logoUrl(j.company.name) }, category: { name: j.dept }, location: i % 2 ? 'Remote' : 'Remote - India', location_normalization: { status: i % 2 ? 'unknown' : 'known', scope: i % 2 ? '' : 'countries', allowed_countries: i % 2 ? [] : ['IN'], excluded_countries: [], regions: [], work_arrangement: 'remote' }, description: j.html, posted_at: iso(j.posted), type: 'Full-time' })), pagination: { total: roles.length, limit: 50, offset: off, has_more: false } });
     }
     if (u.host === 'www.workingnomads.com') {
       return json(feed(6600, 19).map((j, i) => ({ url: 'https://www.workingnomads.com/job/go/' + (300 + i) + '/', title: j.title, description: j.html, company_name: j.company.name + ' Global', category_name: j.dept, tags: '', location: WHERE[i % WHERE.length], pub_date: iso(j.posted) })));
     }
     if (u.host === 'jobicy.com') {
-      return json({ jobCount: 10, jobs: feed(7200, 23).map((j, i) => ({ id: 7000 + i, url: 'https://jobicy.com/jobs/' + (7000 + i), jobSlug: String(7000 + i), jobTitle: j.title, companyName: j.company.name + ' Co', jobIndustry: [j.dept], jobType: ['full-time'], jobGeo: i % 2 ? 'Anywhere' : 'USA', jobLevel: 'Any', jobDescription: j.html, pubDate: iso(j.posted) })), nextCursor: null, hasMore: false });
+      return json({ jobCount: 10, jobs: feed(7200, 23).map((j, i) => ({ id: 7000 + i, url: 'https://jobicy.com/jobs/' + (7000 + i), jobSlug: String(7000 + i), jobTitle: j.title, companyName: j.company.name + ' Co', companyLogo: logoUrl(j.company.name + ' Co'), jobIndustry: [j.dept], jobType: ['full-time'], jobGeo: i % 2 ? 'Anywhere' : 'USA', jobLevel: 'Any', jobDescription: j.html, pubDate: iso(j.posted) })), nextCursor: null, hasMore: false });
     }
     if (u.host === 'remoteok.com') {
-      return json([{ legal: 'Sample legal notice' }, ...feed(7800, 29).map((j, i) => ({ id: 8000 + i, slug: 's' + i, epoch: j.posted, date: iso(j.posted), company: j.company.name + ' OK', position: j.title, tags: [], description: j.html, location: i % 2 ? 'Worldwide' : 'United States', apply_url: 'https://remoteok.com/l/' + (8000 + i), salary_min: 0, salary_max: 0, url: 'https://remoteok.com/remote-jobs/' + (8000 + i) }))]);
+      return json([{ legal: 'Sample legal notice' }, ...feed(7800, 29).map((j, i) => ({ id: 8000 + i, slug: 's' + i, epoch: j.posted, date: iso(j.posted), company: j.company.name + ' OK', company_logo: i % 2 ? logoUrl(j.company.name) : '', position: j.title, tags: [], description: j.html, location: i % 2 ? 'Worldwide' : 'United States', apply_url: 'https://remoteok.com/l/' + (8000 + i), salary_min: 0, salary_max: 0, url: 'https://remoteok.com/remote-jobs/' + (8000 + i) }))]);
     }
     if (u.host === '4dayweek.io') {
       const page = Number(u.searchParams.get('page') || 1);

@@ -215,3 +215,45 @@ export async function detailOf(id: string): Promise<Detail | null> {
 export function allLoadedRows(): JobRow[] {
   return Array.from(rows.values());
 }
+
+/** How many jobs are loaded, without copying them. */
+export function loadedCount(): number {
+  return rows.size;
+}
+
+let logoMap: Map<string, string> | null = null;
+/** A company's site or feed logo from the index, or '' when there is none. */
+export function logoOf(company: string): string {
+  if (!meta) return '';
+  if (!logoMap) {
+    logoMap = new Map();
+    const logos = meta.dict.logos || [];
+    meta.dict.companies.forEach((n, i) => {
+      if (logos[i]) logoMap!.set(n, logos[i]);
+    });
+  }
+  return logoMap.get(company) || '';
+}
+
+export interface CompanyInfo {
+  name: string;
+  jobs: number;
+  keys: string[];
+}
+let companiesP: Promise<Map<string, CompanyInfo>> | null = null;
+/** Open jobs per company and the shard files that hold them. */
+export function loadCompanies(): Promise<Map<string, CompanyInfo>> {
+  if (!companiesP) {
+    companiesP = getJson<{ v: number; list: [number, string][] }>('companies.json')
+      .then((d) => {
+        const out = new Map<string, CompanyInfo>();
+        d.list.forEach(([n, keys], i) => {
+          const name = meta?.dict.companies[i];
+          if (name) out.set(name, { name, jobs: n, keys: keys ? keys.split(',') : [] });
+        });
+        return out;
+      })
+      .catch(() => new Map());
+  }
+  return companiesP;
+}

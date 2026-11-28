@@ -48,6 +48,8 @@ export interface JobRow {
 export interface Dicts {
   companies: string[];
   currencies: string[];
+  /** Per company: its site ("acme.com"), a logo link from a job feed, or ''. Older indexes have none. */
+  logos?: string[];
 }
 
 export function encodeRow(j: Job, label: string, dict: { company(n: string): number; currency(c: string): number }): Row {

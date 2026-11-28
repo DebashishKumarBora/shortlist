@@ -22,6 +22,19 @@ test('the full crawl runs on every source and builds the index', async () => {
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'meta.json'), 'utf8'));
   for (const src of ['greenhouse', 'lever', 'ashby', 'smartrecruiters', 'workable', 'recruitee', 'workday', 'site', 'remotive', 'arbeitnow', 'himalayas', 'remotejobs', 'workingnomads', 'jobicy', 'remoteok', 'fourdayweek']) assert.ok(meta.bySource[src] > 0, 'missing ' + src);
   assert.ok(fs.readdirSync(path.join(dir, 'data', 'shards')).includes('in-data.json'));
+  // Company marks and pages: a site or logo slot for every company, never a job board, and the files that hold its jobs.
+  const companies: string[] = meta.dict.companies;
+  const logos: string[] = meta.dict.logos;
+  assert.equal(logos.length, companies.length);
+  assert.ok(logos.filter(Boolean).length > 5, 'company sites found: ' + logos.filter(Boolean).length);
+  assert.ok(logos.every((l) => !l || /^https:\/\//.test(l) || !/greenhouse|lever|ashby|workday|smartrecruiters|workable|recruitee/.test(l)), 'no applicant tracking system as a company site');
+  const coIndex = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'companies.json'), 'utf8'));
+  assert.equal(coIndex.list.length, companies.length);
+  const shardFiles = new Set(fs.readdirSync(path.join(dir, 'data', 'shards')));
+  for (const [n, keys] of coIndex.list as [number, string][]) {
+    assert.ok(n > 0);
+    for (const k of keys.split(',')) assert.ok(shardFiles.has(k + '.json'), 'shard ' + k);
+  }
   // Where-you-can-apply counts, and the evidence behind remote jobs.
   const fit = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'fit.json'), 'utf8'));
   assert.ok(fit.c.IN.n > 50, 'India jobs ' + fit.c.IN.n);

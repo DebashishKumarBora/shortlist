@@ -1,17 +1,21 @@
-// Jobs: search, filter sets, the filter sheet and the job detail sheet.
-import { h, icon, ring, sheet, chip, empty, timeAgo, payRange, fmtInt, toast } from '../ui.ts';
-import { S, rerender, refreshJobs, setFilters, useSet, saveSets, matchOf, toggleSaved, hideJob, hideCompany, nav, home, fitRow } from '../main.ts';
-import { fitTag, openWorkSheet, countryName } from './work.ts';
+// Jobs: search, saved searches, quick filters and the filter sheet. Wide screens show the list and the
+// selected job side by side; phones open a job as a sheet.
+import { h, icon, sheet, chip, empty, fmtInt, toast, clear } from '../ui.ts';
+import { S, rerender, refreshJobs, setFilters, useSet, saveSets, home } from '../main.ts';
+import { openWorkSheet, countryName } from './work.ts';
 import { activeCount, emptyFilters, type Filters } from '../../core/filters.ts';
 import type { JobRow } from '../../core/row.ts';
 import { AREAS, FAMILIES, SENIORITY } from '../../core/row.ts';
-import { kb, skillName } from '../../core/kb.ts';
-import { detailOf, getMeta } from '../data.ts';
-import { AREA_LABEL, FAMILY_LABEL, SENIORITY_LABEL, TYPE_LABEL, MODE_LABEL, SOURCE_LABEL, COMPANY_SITES, JOB_BOARDS, LATER_BOARDS, POSTED_CHOICES, CURRENCIES, BOARD_HOME } from '../labels.ts';
+import { kb } from '../../core/kb.ts';
+import { getMeta, rowById } from '../data.ts';
+import { AREA_LABEL, FAMILY_LABEL, SENIORITY_LABEL, TYPE_LABEL, MODE_LABEL, SOURCE_LABEL, COMPANY_SITES, JOB_BOARDS, LATER_BOARDS, POSTED_CHOICES, CURRENCIES } from '../labels.ts';
 import type { Area, Family, JobType, Seniority, SourceId, WorkMode } from '../../core/types.ts';
-import { DEGREE_NAMES } from '../../core/types.ts';
+import { jobCard } from './cards.ts';
+import { openJob, jobDetail, setPane, WIDE } from './detail.ts';
 
 let searchTimer = 0;
+let selected = '';
+let watching = false;
 
 function apply(f: Filters): void {
   setFilters(f);
@@ -19,7 +23,18 @@ function apply(f: Filters): void {
   refreshJobs(rerender);
 }
 
+const isWide = () => window.matchMedia(WIDE).matches;
+
 export function renderJobs(view: HTMLElement): void {
+  if (!watching) {
+    watching = true;
+    // Crossing the wide breakpoint switches between the side-by-side view and sheets.
+    try {
+      window.matchMedia(WIDE).addEventListener('change', () => S.route === 'jobs' && rerender());
+    } catch {
+      /* older browsers keep the layout they opened with */
+    }
+  }
   const f = S.filters;
   const input = h('input', { type: 'search', class: 'search-input', placeholder: 'Search titles, skills or companies', value: f.q, 'aria-label': 'Search jobs', enterkeyhint: 'search' }) as HTMLInputElement;
   input.addEventListener('input', () => {
@@ -29,15 +44,11 @@ export function renderJobs(view: HTMLElement): void {
       refreshJobs(() => {
         const list = document.querySelector('.job-list-wrap');
         if (list) list.replaceWith(listBlock());
+        syncPane();
       });
     }, 220);
   });
   const n = activeCount(f) - (f.q.trim() ? 1 : 0);
-  const sort = h('select', { class: 'select', 'aria-label': 'Sort jobs', onchange: (e: Event) => apply({ ...S.filters, sort: (e.target as HTMLSelectElement).value as Filters['sort'] }) },
-    h('option', { value: 'new', selected: f.sort === 'new' }, 'Newest first'),
-    h('option', { value: 'match', selected: f.sort === 'match', disabled: !S.cv }, S.cv ? 'Best match' : 'Best match (add a CV)'),
-    h('option', { value: 'salary', selected: f.sort === 'salary' }, 'Highest pay'),
-  );
   view.append(
     h('div', { class: 'page-head' },
       h('div', null, h('h1', null, 'Jobs'), h('p', { class: 'muted' }, !S.meta ? 'Loading the job index' : home().length && f.fit !== 'any' ? 'Jobs you can apply to from ' + home().map(countryName).join(' or ') + ', refreshed every hour' : fmtInt(S.meta.totals.jobs) + ' open jobs from ' + fmtInt(S.meta.totals.companies) + ' companies, refreshed every hour')),
@@ -45,16 +56,51 @@ export function renderJobs(view: HTMLElement): void {
     h('div', { class: 'jobs-bar' },
       h('label', { class: 'searchbar' }, icon('search'), input),
       h('button', { class: 'btn filter-btn', onclick: () => openFilters() }, icon('filter'), 'Filters', n ? h('span', { class: 'count' }, String(n)) : null),
-      sort,
     ),
-    setsRow(),
-    quickRow(),
-    listBlock(),
   );
+  // Saved searches, and the way back to all jobs, only when there is something to show.
+  if (S.sets.length || activeCount(f) > 0) view.append(setsRow());
+  view.append(quickRow());
+  if (isWide()) {
+    const pane = h('aside', { class: 'jobs-pane', 'aria-label': 'Selected job' });
+    view.append(h('div', { class: 'jobs-split' }, listBlock(), pane));
+    setPane(pane, showInPane);
+    syncPane();
+  } else {
+    setPane(null, null);
+    view.append(listBlock());
+  }
   const open = S.params.get('job');
   if (open) {
-    const r = S.jobs.list.find((x) => x.id === open);
+    const r = S.jobs.list.find((x) => x.id === open) || rowById(open);
     if (r) openJob(r);
+  }
+}
+
+/** Shows a job in the panel beside the list. */
+function showInPane(r: JobRow): void {
+  const pane = document.querySelector('.jobs-pane') as HTMLElement | null;
+  if (!pane) return;
+  selected = r.id;
+  clear(pane);
+  pane.append(jobDetail(r));
+  pane.scrollTop = 0;
+  for (const el of Array.from(document.querySelectorAll('.job-list .jcard'))) {
+    const on = (el as HTMLElement).dataset.id === r.id;
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-current', on ? 'true' : 'false');
+  }
+}
+
+/** Keeps the panel on the selected job, or the first one when the list changes under it. */
+function syncPane(): void {
+  const pane = document.querySelector('.jobs-pane') as HTMLElement | null;
+  if (!pane) return;
+  const r = S.jobs.list.find((x) => x.id === selected) || S.jobs.list[0];
+  if (r) showInPane(r);
+  else {
+    clear(pane);
+    pane.append(h('div', { class: 'pane-empty' }, icon('jobs'), h('p', { class: 'muted' }, S.jobs.loading ? 'Loading jobs' : 'Pick a job to see it here.')));
   }
 }
 
@@ -84,7 +130,7 @@ function saveCurrent(): void {
   const s = sheet('Save this search');
   const inp = h('input', { class: 'input', value: name, 'aria-label': 'Search name', maxlength: '40' }) as HTMLInputElement;
   s.body.append(
-    h('p', { class: 'muted' }, 'Saved searches sit at the top of Jobs and on Home, with a count of new jobs since you last looked.'),
+    h('p', { class: 'muted' }, 'Saved searches sit at the top of Jobs and on For you, with a count of new jobs since you last looked.'),
     h('label', { class: 'field' }, h('span', null, 'Name'), inp),
     h('div', { class: 'row-end' }, h('button', { class: 'btn primary', onclick: () => {
       const id = Math.random().toString(36).slice(2, 9);
@@ -107,6 +153,7 @@ function suggestName(f: Filters): string {
   if (f.countries.length) parts.push(kb().countries.get(f.countries[0])?.name || f.countries[0]);
   else if (f.areas.length) parts.push(AREA_LABEL[f.areas[0]]);
   if (f.modes.length === 1) parts.push(MODE_LABEL[f.modes[0] as Exclude<WorkMode, ''>]);
+  if (f.companyInc.length === 1 && !parts.length) parts.push(f.companyInc[0]);
   return (parts.join(', ') || 'My search').slice(0, 40);
 }
 
@@ -128,14 +175,22 @@ function listBlock(): HTMLElement {
   const wrap = h('div', { class: 'job-list-wrap' });
   const J = S.jobs;
   const meta = getMeta();
+  const wide = isWide();
   let note = '';
   if (J.scope === 'latest' && meta && meta.totals.jobs > J.available) note = 'Showing matches among the newest jobs. Pick a region or job field in Filters to search all ' + fmtInt(meta.totals.jobs) + '.';
+  const f = S.filters;
+  const sort = h('select', { class: 'select sort-select', 'aria-label': 'Sort jobs', onchange: (e: Event) => apply({ ...S.filters, sort: (e.target as HTMLSelectElement).value as Filters['sort'] }) },
+    h('option', { value: 'match', selected: f.sort === 'match' && !!S.cv, disabled: !S.cv }, S.cv ? 'Best match' : 'Best match (add a CV)'),
+    h('option', { value: 'new', selected: f.sort === 'new' || (f.sort === 'match' && !S.cv) }, 'Newest first'),
+    h('option', { value: 'salary', selected: f.sort === 'salary' }, 'Highest pay'),
+  );
   wrap.append(
-    h('div', { class: 'result-line', 'aria-live': 'polite' },
-      J.loading ? h('span', { class: 'loading' }, 'Loading jobs' + (J.progress ? ' (' + J.progress + ')' : '')) : h('b', null, fmtInt(J.list.length) + (J.list.length === 1 ? ' job' : ' jobs')),
-      note ? h('span', { class: 'muted' }, note) : null,
+    h('div', { class: 'result-line' },
+      h('span', { 'aria-live': 'polite' }, J.loading ? h('span', { class: 'loading' }, 'Loading jobs' + (J.progress ? ' (' + J.progress + ')' : '')) : h('b', null, fmtInt(J.list.length) + (J.list.length === 1 ? ' job' : ' jobs'))),
+      sort,
     ),
   );
+  if (note) wrap.append(h('p', { class: 'muted small' }, note));
   if (!J.loading && home().length && S.filters.fit === 'yes' && J.unclear) {
     wrap.append(h('div', { class: 'notice info slim' }, icon('info'), h('div', null, fmtInt(J.unclear) + (J.unclear === 1 ? ' more remote job does' : ' more remote jobs do') + ' not say where they hire. ', h('button', { class: 'link', onclick: () => apply({ ...S.filters, fit: 'maybe' }) }, 'Show them too'))));
   } else if (!J.loading && home().length && S.filters.fit === 'maybe') {
@@ -146,7 +201,17 @@ function listBlock(): HTMLElement {
     return wrap;
   }
   const list = h('div', { class: 'job-list' });
-  for (const r of J.list.slice(0, J.shown)) list.append(card(r));
+  const onHide = (r: JobRow, el: HTMLElement) => {
+    const next = (el.nextElementSibling || el.previousElementSibling) as HTMLElement | null;
+    el.remove();
+    S.jobs.list = S.jobs.list.filter((x) => x.id !== r.id);
+    if (wide && selected === r.id) {
+      const nr = next?.dataset.id ? S.jobs.list.find((x) => x.id === next.dataset.id) : S.jobs.list[0];
+      if (nr) showInPane(nr);
+      else syncPane();
+    }
+  };
+  for (const r of J.list.slice(0, J.shown)) list.append(jobCard(r, { onOpen: openJob, onHide, selected: wide && r.id === selected, compact: wide }));
   wrap.append(list);
   if (J.list.length > J.shown) {
     wrap.append(h('button', { class: 'btn more', onclick: () => {
@@ -155,140 +220,6 @@ function listBlock(): HTMLElement {
     } }, 'Show more (' + fmtInt(J.list.length - J.shown) + ' left)'));
   }
   return wrap;
-}
-
-export function tags(r: JobRow): HTMLElement[] {
-  const out: HTMLElement[] = [];
-  const now = Date.now() / 1000;
-  if (now - r.posted < 86400 && !(r.flags & 2)) out.push(h('span', { class: 'tag new' }, 'New'));
-  const ft = fitTag(r);
-  if (ft) out.push(ft);
-  if (r.mode && !(r.mode === 'remote' && ft)) out.push(h('span', { class: 'tag' }, MODE_LABEL[r.mode as Exclude<WorkMode, ''>]));
-  if (r.visa === 'yes') out.push(h('span', { class: 'tag good' }, 'Visa sponsor'));
-  if (r.type && r.type !== 'full-time') out.push(h('span', { class: 'tag' }, TYPE_LABEL[r.type as Exclude<JobType, ''>]));
-  if (r.flags & 1) out.push(h('span', { class: 'tag warn', title: 'This company closed and reopened the same job recently' }, 'Reposted'));
-  if (r.flags & 2) out.push(h('span', { class: 'tag warn', title: 'Posted more than 30 days ago' }, 'Older than 30 days'));
-  if (r.also) out.push(h('span', { class: 'tag' }, 'Also on ' + r.also + (r.also === 1 ? ' other site' : ' other sites')));
-  return out;
-}
-
-function uniqTags(list: HTMLElement[]): HTMLElement[] {
-  const seen = new Set<string>();
-  return list.filter((t) => (seen.has(t.textContent || '') ? false : (seen.add(t.textContent || ''), true)));
-}
-
-function card(r: JobRow): HTMLElement {
-  const m = matchOf(r);
-  const saved = S.saved.some((s) => s.id === r.id);
-  const el = h('article', { class: 'job-card', tabindex: '0', role: 'button', 'aria-label': r.title + ' at ' + r.company, onclick: () => openJob(r), onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter') openJob(r); } },
-    h('div', { class: 'jc-main' },
-      h('div', { class: 'jc-top' }, h('span', { class: 'jc-company' }, r.company), h('span', { class: 'jc-src' }, SOURCE_LABEL[r.src])),
-      h('h3', { class: 'jc-title' }, r.title),
-      h('div', { class: 'jc-meta' },
-        h('span', null, icon('pin', 'ico ico-xs'), r.loc),
-        r.sal ? h('span', null, icon('money', 'ico ico-xs'), payRange(r.sal)) : null,
-        h('span', null, icon('clock', 'ico ico-xs'), timeAgo(r.posted)),
-      ),
-      h('div', { class: 'jc-tags' }, ...tags(r)),
-    ),
-    h('div', { class: 'jc-side' },
-      m !== null ? ring(m, 46, 'Match') : null,
-      h('div', { class: 'jc-actions' },
-        h('button', { class: 'icon-btn' + (saved ? ' on' : ''), 'aria-label': saved ? 'Remove from saved' : 'Save job', 'aria-pressed': saved ? 'true' : 'false', onclick: (e: Event) => {
-          e.stopPropagation();
-          const now = toggleSaved(r);
-          toast(now ? 'Saved' : 'Removed from saved');
-          (e.currentTarget as HTMLElement).classList.toggle('on', now);
-        } }, icon('bookmark')),
-        h('button', { class: 'icon-btn', 'aria-label': 'Hide this job', onclick: (e: Event) => {
-          e.stopPropagation();
-          hideJob(r.id);
-          el.remove();
-          toast('Hidden. Undo it in Settings.');
-        } }, icon('hide')),
-      ),
-    ),
-  );
-  return el;
-}
-
-export async function openJob(r: JobRow): Promise<void> {
-  const m = matchOf(r);
-  const s = sheet(r.title, { wide: true });
-  const det = h('div', { class: 'detail-text' }, h('p', { class: 'muted loading' }, 'Loading the job details'));
-  const mine = new Set(S.cv?.summary.skills || []);
-  const req = r.req.length ? r.req : [];
-  const others = r.skills.filter((id) => !req.includes(id) && kb().skills[id]?.cat !== 'soft').slice(0, 14);
-  const skillChips = (ids: number[]) => h('div', { class: 'skill-chips' }, ...ids.map((id) => h('span', { class: 'skill' + (S.cv ? (mine.has(id) ? ' have' : ' miss') : '') }, S.cv ? icon(mine.has(id) ? 'check' : 'close', 'ico ico-xs') : null, skillName(id))));
-  const saved = S.saved.some((x) => x.id === r.id);
-  const applyBtn = h('a', { class: 'btn primary', href: '#', target: '_blank', rel: 'noopener' }, icon('link'), 'Open the job posting');
-  s.body.append(
-    h('div', { class: 'detail-head' },
-      h('div', null,
-        h('p', { class: 'detail-company' }, r.company),
-        h('div', { class: 'jc-meta' },
-          h('span', null, icon('pin', 'ico ico-xs'), r.loc),
-          r.sal ? h('span', null, icon('money', 'ico ico-xs'), payRange(r.sal)) : null,
-          h('span', null, icon('clock', 'ico ico-xs'), 'Posted ' + timeAgo(r.posted)),
-        ),
-        h('div', { class: 'jc-tags' }, ...uniqTags([h('span', { class: 'tag' }, SENIORITY_LABEL[r.seniority]), h('span', { class: 'tag' }, FAMILY_LABEL[r.family]), ...tags(r)])),
-      ),
-      m !== null ? h('div', { class: 'detail-match' }, ring(m, 64, 'Match'), h('span', null, 'Quick match')) : null,
-    ),
-    h('div', { class: 'row-wrap' },
-      applyBtn,
-      h('button', { class: 'btn', onclick: () => { s.close(); nav('studio?job=' + r.id); } }, icon('studio'), 'Tailor my CV'),
-      h('button', { class: 'btn' + (saved ? ' on' : ''), onclick: (e: Event) => {
-        const now = toggleSaved(r);
-        (e.currentTarget as HTMLElement).lastChild!.textContent = now ? 'Saved' : 'Save';
-        toast(now ? 'Saved' : 'Removed from saved');
-      } }, icon('bookmark'), saved ? 'Saved' : 'Save'),
-      S.cv ? h('button', { class: 'btn ghost', onclick: () => { s.close(); nav('ats?job=' + r.id); } }, icon('ats'), 'Full ATS match') : h('button', { class: 'btn ghost', onclick: () => { s.close(); nav('ats'); } }, icon('upload'), 'Add your CV to see your match'),
-    ),
-    h('section', { class: 'detail-sec' },
-      h('h3', null, 'What they ask for'),
-      h('ul', { class: 'facts' },
-        home().length ? h('li', { class: 'fact-fit' }, h('span', null, 'Who can apply'), whoCanApply(r)) : null,
-        h('li', null, h('span', null, 'Experience'), h('b', null, r.years >= 0 ? (r.years === 0 ? 'No minimum' : r.years + '+ years') : 'Not stated')),
-        h('li', null, h('span', null, 'Education'), h('b', null, r.degree >= 0 ? DEGREE_NAMES[r.degree] : 'Not stated')),
-        h('li', null, h('span', null, 'Visa sponsorship'), h('b', null, r.visa === 'yes' ? 'Offered' : r.visa === 'no' ? 'Not offered' : 'Not stated')),
-        h('li', null, h('span', null, 'Found on'), h('b', null, SOURCE_LABEL[r.src])),
-      ),
-      req.length ? [h('h4', null, 'Required skills'), skillChips(req)] : null,
-      others.length ? [h('h4', null, req.length ? 'Also mentioned' : 'Skills mentioned'), skillChips(others)] : null,
-    ),
-    h('section', { class: 'detail-sec' }, h('h3', null, 'About the job'), det),
-    h('div', { class: 'row-wrap subtle' },
-      h('button', { class: 'btn ghost', onclick: () => { hideJob(r.id); s.close(); refreshJobs(rerender); toast('Job hidden'); } }, icon('hide'), 'Hide this job'),
-      h('button', { class: 'btn ghost', onclick: () => { hideCompany(r.company); s.close(); refreshJobs(rerender); toast('Hiding all jobs from ' + r.company); } }, icon('building'), 'Hide ' + r.company),
-    ),
-  );
-  const d = await detailOf(r.id);
-  det.innerHTML = '';
-  const evBox = s.body.querySelector('.fit-ev');
-  if (d?.ev && evBox) evBox.textContent = 'The posting says: "' + d.ev + '"';
-  if (d) {
-    applyBtn.setAttribute('href', d.a || d.u);
-    if (d.d) for (const block of d.d.split(/\n{2,}/)) det.append(h('p', null, ...block.split('\n').flatMap((l, i) => (i ? [h('br'), l] : [l]))));
-    else det.append(h('p', { class: 'muted' }, 'The full description is on the company site.'));
-    if (d.p?.length) det.append(h('h4', null, 'Nice to have'), h('div', { class: 'skill-chips' }, ...d.p.map((x) => h('span', { class: 'skill' }, x))));
-    if (JOB_BOARDS.includes(d.src as SourceId)) det.append(h('p', { class: 'muted small credit-line' }, 'Listing from ', h('a', { href: BOARD_HOME[d.src as SourceId] || d.u, target: '_blank', rel: 'noopener' }, SOURCE_LABEL[d.src as SourceId]), '. ', h('a', { href: d.u, target: '_blank', rel: 'noopener' }, 'View it on ' + SOURCE_LABEL[d.src as SourceId])));
-  } else {
-    applyBtn.setAttribute('href', '#');
-    det.append(h('p', { class: 'muted' }, 'Details for this job are not in the index yet.'));
-  }
-}
-
-function whoCanApply(r: JobRow): HTMLElement {
-  const f = fitRow(r);
-  const tone = f.fit === 'yes' ? 'ok' : f.fit === 'maybe' ? 'warn' : 'bad';
-  const head = f.fit === 'yes' ? 'You can apply' : f.fit === 'maybe' ? 'Check before you apply' : 'Not open to you';
-  const how = f.basis === 'remote-stated' ? 'From the job location.' : f.basis === 'remote-read' ? 'From the job description.' : f.basis === 'remote-guess' ? 'A guess from clues in the description.' : f.basis === 'remote-hours' ? 'The posting asks only for working hours, and yours fit.' : '';
-  return h('div', { class: 'fit-box tone-' + tone },
-    h('b', null, head),
-    h('span', null, f.why + '. ' + how),
-    h('small', { class: 'fit-ev muted' }),
-  );
 }
 
 // ---------- filter sheet ----------

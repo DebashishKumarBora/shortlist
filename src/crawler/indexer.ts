@@ -11,6 +11,7 @@ import { UTC_OFFSETS, tzVerdict, type FitSummary } from '../core/fit.ts';
 import { kb } from '../core/kb.ts';
 import { bucketOf } from '../core/hash.ts';
 import { skillName } from '../core/kb.ts';
+import { companyDomain } from '../core/company.ts';
 
 export interface IndexOptions {
   outDir: string;
@@ -201,6 +202,17 @@ export function buildIndex(all: Job[], o: IndexOptions): IndexSummary {
     },
   };
 
+  // Company sites and feed logos, for the company marks in the app: read from every job's links before merging.
+  const urlsBy = new Map<string, string[]>();
+  const logoBy = new Map<string, string>();
+  for (const j of fresh) {
+    let l = urlsBy.get(j.company);
+    if (!l) urlsBy.set(j.company, (l = []));
+    if (l.length < 60) l.push(j.url, j.applyUrl || '');
+    if (j.logo && !logoBy.has(j.company)) logoBy.set(j.company, j.logo);
+  }
+  const coInfo: { n: number; keys: Set<string> }[] = [];
+
   const shards = new Map<string, Row[]>();
   const counts: Record<string, Record<string, number>> = {};
   const details: Record<string, Detail>[] = Array.from({ length: buckets }, () => ({}));
@@ -212,8 +224,11 @@ export function buildIndex(all: Job[], o: IndexOptions): IndexSummary {
     rowsById.set(j.id, row);
     bySource[j.src] = (bySource[j.src] || 0) + 1;
     if (o.now - j.posted < 86400) newToday++;
+    const ci = (coInfo[row[2]] ||= { n: 0, keys: new Set<string>() });
+    ci.n++;
     for (const a of new Set(j.areas)) {
       const key = a + '-' + j.family;
+      ci.keys.add(key);
       let s = shards.get(key);
       if (!s) shards.set(key, (s = []));
       s.push(row);
@@ -251,9 +266,11 @@ export function buildIndex(all: Job[], o: IndexOptions): IndexSummary {
     counts,
     bySource,
     buckets,
-    dict: { companies, currencies },
+    dict: { companies, currencies, logos: companies.map((n) => logoBy.get(n) || companyDomain(urlsBy.get(n) || [], n)) },
   };
   write('meta.json', meta);
+  // Per company: open jobs and the shard files that hold them, so a company page loads only those.
+  write('companies.json', { v: 1, list: companies.map((_, i) => [coInfo[i]?.n || 0, Array.from(coInfo[i]?.keys || []).join(',')]) });
   write('fit.json', fitSummary(jobs, o.now));
   if (o.sources) write('sources.json', o.sources);
   write('stats.json', { builtAt: o.now, sample: !!o.sample, ...(o.stats || {}) });

@@ -187,18 +187,59 @@ export function matchJob(p: CvProfile, readability: number, job: { title: string
   };
 }
 
+/** A job card's match, with what it is made of: the reason line under each job comes from here. */
+export interface QuickMatch {
+  score: number;
+  /** The job's key skills on your CV, and the ones missing. */
+  have: number[];
+  missing: number[];
+  /** Years the job asks for, or that its level implies; -1 when neither says. */
+  need: number;
+  needStated: boolean;
+  /** The closest of your titles, 0 to 1. */
+  title: number;
+  /** 'over' when the job sits below your experience, 'under' when well above it. */
+  level: 'ok' | 'under' | 'over';
+}
+
+// Years a level usually asks for when the posting does not say.
+const LEVEL_YEARS: Record<string, number> = { intern: 0, entry: 0, mid: 2, senior: 5, lead: 7, manager: 5, director: 10, exec: 15 };
+
 /** Instant match for a job card, from the index row alone. */
-export function quickMatch(r: JobRow, cv: CvSummary): number {
-  const req = r.req.length ? r.req : r.skills.filter((id) => kb().skills[id]?.cat !== 'soft').slice(0, 8);
+export function matchInfo(r: JobRow, cv: CvSummary): QuickMatch {
+  const K = kb();
+  const hard = (id: number) => K.skills[id]?.cat !== 'soft';
+  const key = r.req.length ? r.req : r.skills.filter(hard).slice(0, 8);
+  const keySet = new Set(key);
   const mine = new Set(cv.skills);
-  const reqS = req.length ? req.filter((id) => mine.has(id)).length / req.length : 0.5;
+  const have = key.filter((id) => mine.has(id));
+  const missing = key.filter((id) => !mine.has(id));
+  const reqS = key.length ? have.length / key.length : 0.5;
+  // Other tools the job mentions count a little, so knowing its three key tools but none of the ten others is not a perfect match.
+  const others = r.skills.filter((id) => !keySet.has(id) && hard(id)).slice(0, 12);
+  const otherS = others.length ? others.filter((id) => mine.has(id)).length / others.length : reqS;
+  const skillS = 0.8 * reqS + 0.2 * otherS;
   let t = 0;
   for (const x of cv.titles) t = Math.max(t, titleSimilarity(x, r.title));
-  const yrs = r.years < 0 ? 1 : r.years === 0 ? 1 : Math.min(1, cv.years / r.years);
-  const deg = r.degree < 0 ? 1 : cv.degree < 0 ? 0.6 : cv.degree >= r.degree ? 1 : 0.4;
   const fam = cv.families.includes(r.family) ? 1 : 0;
-  let score = 100 * (0.5 * reqS + 0.25 * Math.max(t, fam * 0.6) + 0.17 * yrs + 0.08 * deg);
-  // An internship is a poor fit for someone with real experience, however well the skills line up.
-  if (r.seniority === 'intern' && cv.years >= 1.5) score *= 0.72;
-  return Math.round(score);
+  const needStated = r.years >= 0;
+  const need = needStated ? r.years : LEVEL_YEARS[r.seniority] ?? -1;
+  // A level's usual years count for less than years the posting states.
+  const yrs = need <= 0 ? 1 : needStated ? Math.min(1, cv.years / need) : Math.min(1, 0.35 + (0.65 * cv.years) / need);
+  const deg = r.degree < 0 ? 1 : cv.degree < 0 ? 0.6 : cv.degree >= r.degree ? 1 : 0.4;
+  let score = 100 * (0.5 * skillS + 0.25 * Math.max(t, fam * 0.6) + 0.17 * yrs + 0.08 * deg);
+  let level: QuickMatch['level'] = 'ok';
+  // An internship or a first job is a poor fit for someone with real experience, however well the skills line up.
+  if (r.seniority === 'intern' && cv.years >= 1.5) {
+    score *= 0.72;
+    level = 'over';
+  } else if (r.seniority === 'entry' && cv.years >= 6) {
+    score *= 0.85;
+    level = 'over';
+  } else if (need > 0 && cv.years < need * 0.6) level = 'under';
+  return { score: Math.round(score), have, missing, need, needStated, title: t, level };
+}
+
+export function quickMatch(r: JobRow, cv: CvSummary): number {
+  return matchInfo(r, cv).score;
 }

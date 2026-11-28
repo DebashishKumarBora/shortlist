@@ -1,19 +1,22 @@
 // Shortlist dashboard: the app shell, shared state and navigation.
 import { h, icon, clear, toast } from './ui.ts';
-import { store, type FilterSet, type SavedJob, type WorkPrefs } from './store.ts';
+import { store, type FilterSet, type SavedJob, type Stage, type WorkPrefs } from './store.ts';
 import { loadMeta, loadStats, loadLatest, loadFit, shardsFor, loadShards, rowsFor, type Meta, type Stats } from './data.ts';
 import { fitOf, type FitResult, type FitSummary } from '../core/fit.ts';
 import { compile, emptyFilters, type Filters } from '../core/filters.ts';
 import type { JobRow } from '../core/row.ts';
-import { quickMatch, type CvReport, type CvSummary } from '../ats/index.ts';
+import { matchInfo, type CvReport, type CvSummary, type QuickMatch } from '../ats/index.ts';
 import { renderHome } from './views/home.ts';
 import { renderJobs } from './views/jobs.ts';
 import { renderAts } from './views/ats.ts';
 import { renderSources } from './views/sources.ts';
 import { renderSettings, applyTheme } from './views/settings.ts';
 import { renderStudio } from './views/studio.ts';
+import { renderTracker } from './views/tracker.ts';
+import { renderCompany } from './views/company.ts';
+import { studioStore } from './studio-store.ts';
 
-export type RouteName = 'home' | 'jobs' | 'studio' | 'ats' | 'sources' | 'settings';
+export type RouteName = 'home' | 'jobs' | 'tracker' | 'studio' | 'ats' | 'company' | 'sources' | 'settings';
 
 export interface AppState {
   route: RouteName;
@@ -29,7 +32,9 @@ export interface AppState {
   hidden: Set<string>;
   hiddenCo: Set<string>;
   jobs: { list: JobRow[]; loading: boolean; shown: number; scope: 'latest' | 'full'; available: number; progress: string; unclear: number };
-  matchCache: Map<string, number>;
+  matchCache: Map<string, QuickMatch>;
+  /** Show company logos from the web (an icon service), or monograms only. */
+  logos: boolean;
   lastVisit: number;
   work: WorkPrefs | null;
   fit: FitSummary | null;
@@ -50,6 +55,7 @@ export const S: AppState = {
   hiddenCo: new Set(store.hiddenCompanies()),
   jobs: { list: [], loading: false, shown: 40, scope: 'latest', available: 0, progress: '', unclear: 0 },
   matchCache: new Map(),
+  logos: store.logos(),
   lastVisit: store.lastVisit(),
   work: store.work(),
   fit: null,
@@ -69,14 +75,17 @@ export function setWork(w: WorkPrefs | null): void {
   store.setWork(w);
 }
 
-const TABS: { id: RouteName; label: string; icon: string; phone: boolean }[] = [
-  { id: 'home', label: 'Home', icon: 'home', phone: true },
-  { id: 'jobs', label: 'Jobs', icon: 'jobs', phone: true },
-  { id: 'studio', label: 'CV studio', icon: 'studio', phone: true },
-  { id: 'ats', label: 'ATS', icon: 'ats', phone: true },
-  { id: 'sources', label: 'Sources', icon: 'sources', phone: false },
-  { id: 'settings', label: 'Settings', icon: 'settings', phone: true },
+const TABS: { id: RouteName; label: string; short: string; icon: string; phone: boolean }[] = [
+  { id: 'home', label: 'For you', short: 'For you', icon: 'spark', phone: true },
+  { id: 'jobs', label: 'Jobs', short: 'Jobs', icon: 'jobs', phone: true },
+  { id: 'tracker', label: 'Tracker', short: 'Tracker', icon: 'board', phone: true },
+  { id: 'studio', label: 'CV studio', short: 'Studio', icon: 'studio', phone: true },
+  { id: 'ats', label: 'My CV', short: 'My CV', icon: 'ats', phone: false },
+  { id: 'sources', label: 'Sources', short: 'Sources', icon: 'sources', phone: false },
+  { id: 'settings', label: 'Profile', short: 'Profile', icon: 'user', phone: true },
 ];
+// Routes that are not tabs, and the tab that stays lit for them.
+const PARENT: Partial<Record<RouteName, RouteName>> = { company: 'jobs' };
 
 let mainEl: HTMLElement;
 let sideEl: HTMLElement;
@@ -91,18 +100,30 @@ export function nav(to: string): void {
 function parseHash(): { name: RouteName; params: URLSearchParams } {
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, query] = raw.split('?');
-  const name = (TABS.find((t) => t.id === path)?.id || 'home') as RouteName;
+  const name = (TABS.find((t) => t.id === path)?.id || (path === 'company' ? 'company' : 'home')) as RouteName;
   return { name, params: new URLSearchParams(query || '') };
 }
 
-export function matchOf(r: JobRow): number | null {
+/** Your match for a job, with what it is made of; null without a CV. */
+export function infoOf(r: JobRow): QuickMatch | null {
   if (!S.cv) return null;
   let m = S.matchCache.get(r.id);
-  if (m === undefined) {
-    m = quickMatch(r, S.cv.summary);
+  if (!m) {
+    m = matchInfo(r, S.cv.summary);
     S.matchCache.set(r.id, m);
   }
   return m;
+}
+
+export function matchOf(r: JobRow): number | null {
+  return infoOf(r)?.score ?? null;
+}
+
+/** Your first name from your CV, for greetings. */
+export function firstName(): string {
+  const n = (S.cv?.report.profile.name || '').trim();
+  const first = n.split(/\s+/)[0] || '';
+  return /^[A-Za-z\u00C0-\u024F][\w\u00C0-\u024F'-]*$/.test(first) && first.length > 1 ? first.charAt(0).toUpperCase() + first.slice(1).toLowerCase() : '';
 }
 
 export function setFilters(f: Filters, opts: { keepSet?: boolean } = {}): void {
@@ -132,12 +153,79 @@ export function saveSets(): void {
   store.setSets(S.sets);
 }
 
-export function toggleSaved(r: JobRow): boolean {
-  const i = S.saved.findIndex((s) => s.id === r.id);
-  if (i >= 0) S.saved.splice(i, 1);
-  else S.saved.unshift({ id: r.id, title: r.title, company: r.company, at: Math.floor(Date.now() / 1000) });
+// ---------- the tracker: saved jobs and where each application stands ----------
+
+export function trackedOf(id: string): SavedJob | undefined {
+  return S.saved.find((x) => x.id === id);
+}
+
+export function stageOf(id: string): Stage | null {
+  const t = trackedOf(id);
+  return t ? t.stage || 'saved' : null;
+}
+
+/** Puts a job on the tracker at a stage, or moves it there. */
+export function track(r: { id: string; title: string; company: string; loc?: string }, stage: Stage): SavedJob {
+  const now = Math.floor(Date.now() / 1000);
+  let t = trackedOf(r.id);
+  if (t) {
+    if ((t.stage || 'saved') !== stage) {
+      t.stage = stage;
+      t.moved = now;
+    }
+  } else {
+    const row = r as JobRow;
+    t = { id: r.id, title: r.title, company: r.company, loc: r.loc, at: now, stage, moved: now, match: row.req ? matchOf(row) ?? undefined : undefined };
+    S.saved.unshift(t);
+  }
   store.setSaved(S.saved);
-  return i < 0;
+  paintCounts();
+  return t;
+}
+
+export function untrack(id: string): void {
+  const i = S.saved.findIndex((x) => x.id === id);
+  if (i >= 0) S.saved.splice(i, 1);
+  store.setSaved(S.saved);
+  paintCounts();
+}
+
+export function noteOn(id: string, note: string): void {
+  const t = trackedOf(id);
+  if (!t) return;
+  t.note = note.trim().slice(0, 600) || undefined;
+  store.setSaved(S.saved);
+}
+
+/** Save or unsave. A job you have applied to stays on the tracker. */
+export function toggleSaved(r: JobRow): boolean {
+  const st = stageOf(r.id);
+  if (st === 'saved') {
+    untrack(r.id);
+    return false;
+  }
+  if (st) return true;
+  track(r, 'saved');
+  return true;
+}
+
+/** CVs marked applied in the studio show on the tracker too. */
+function syncApplied(): void {
+  let changed = false;
+  for (const v of studioStore.variants()) {
+    if (v.status !== 'applied') continue;
+    const id = v.jobId || v.id;
+    const t = trackedOf(id);
+    if (!t) {
+      S.saved.push({ id, title: v.job.title, company: v.job.company || '', loc: v.job.location, at: v.updatedAt, stage: 'applied', moved: v.updatedAt });
+      changed = true;
+    } else if (!t.stage || t.stage === 'saved') {
+      t.stage = 'applied';
+      t.moved = v.updatedAt;
+      changed = true;
+    }
+  }
+  if (changed) store.setSaved(S.saved);
 }
 
 export function hideJob(id: string): void {
@@ -212,27 +300,37 @@ function frame(): void {
       h('div', null, h('b', null, 'Shortlist'), (topSub = h('span', null, sub))),
     );
   sideEl = h('nav', { class: 'side', 'aria-label': 'Main' },
-    brand('Job Radar and ATS'),
-    ...TABS.map((t) => h('button', { class: 'side-tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), t.label)),
+    brand('Your job agent'),
+    ...TABS.map((t) => h('button', { class: 'side-tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), h('span', null, t.label), h('i', { class: 'side-count', 'data-count': t.id }))),
     h('div', { class: 'side-foot' },
-      h('p', null, 'Phase 2. Your CV, facts and searches stay in this browser.'),
+      h('p', null, 'Your CV, facts and searches stay in this browser.'),
       h('a', { class: 'credit', href: 'https://debashishkumarbora.github.io/', target: '_blank', rel: 'noopener' }, 'Made by Debashish Kumar Bora'),
     ),
   );
-  const top = h('header', { class: 'top' }, brand('Job Radar and ATS'));
+  const top = h('header', { class: 'top' }, brand('Your job agent'));
   mainEl = h('main', { class: 'main', id: 'main', tabindex: '-1' });
-  navEl = h('nav', { class: 'nav', 'aria-label': 'Main' }, ...TABS.filter((t) => t.phone).map((t) => h('button', { class: 'tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), h('span', null, t.id === 'studio' ? 'Studio' : t.label))));
+  navEl = h('nav', { class: 'nav', 'aria-label': 'Main' }, ...TABS.filter((t) => t.phone).map((t) => h('button', { class: 'tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), h('span', null, t.short))));
   app.appendChild(h('div', { class: 'frame' }, sideEl, h('div', { class: 'col' }, top, mainEl), navEl));
 }
 
+/** The count beside Tracker in the side bar: applications still in progress. */
+function paintCounts(): void {
+  const active = S.saved.filter((x) => x.stage === 'applied' || x.stage === 'interview' || x.stage === 'offer').length;
+  const c = sideEl?.querySelector('[data-count="tracker"]');
+  if (c) c.textContent = active ? String(active) : '';
+}
+
 export function rerender(): void {
+  const lit = PARENT[S.route] || S.route;
   for (const el of [...Array.from(sideEl.querySelectorAll('[data-tab]')), ...Array.from(navEl.querySelectorAll('[data-tab]'))]) {
     const tab = (el as HTMLElement).dataset.tab;
-    // Sources lives under Settings on phones.
-    if (tab === S.route || (S.route === 'sources' && tab === 'settings' && el.classList.contains('tab'))) el.setAttribute('aria-current', 'page');
+    // My CV and Sources live under Profile on phones.
+    const phoneParent = el.classList.contains('tab') && (S.route === 'sources' || S.route === 'ats') && tab === 'settings';
+    if (tab === lit || phoneParent) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   }
-  if (topSub && S.meta) topSub.textContent = S.meta.sample ? 'Sample data' : 'Live job radar';
+  paintCounts();
+  if (topSub && S.meta) topSub.textContent = S.meta.sample ? 'Sample data' : 'Your job agent';
   clear(mainEl);
   if (S.error && !S.meta) {
     mainEl.appendChild(h('div', { class: 'view' }, h('div', { class: 'card notice bad' }, h('h2', null, 'The job index could not load'), h('p', null, S.error), h('p', { class: 'muted' }, 'If you just set this up, the first hourly crawl may still be running. Open this page again in a few minutes.'))));
@@ -243,6 +341,8 @@ export function rerender(): void {
   if (S.route === 'home') renderHome(view);
   else if (S.route === 'jobs') renderJobs(view);
   else if (S.route === 'studio') renderStudio(view);
+  else if (S.route === 'tracker') renderTracker(view);
+  else if (S.route === 'company') renderCompany(view);
   else if (S.route === 'ats') renderAts(view);
   else if (S.route === 'sources') renderSources(view);
   else renderSettings(view);
@@ -262,6 +362,7 @@ function route(): void {
 
 async function boot(): Promise<void> {
   applyTheme(store.theme());
+  syncApplied();
   try {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(store.theme()));
   } catch {

@@ -59,7 +59,8 @@ The first crawl after an update can take the full 28 minutes: it reads new board
 
 ## Good to know
 
-- **Your data:** your CV, your facts, your tailored CVs, saved searches and saved jobs stay in each browser. Nothing is uploaded. Settings, Your data, Download my data keeps a copy.
+- **Your data:** your CV, your facts, your tailored CVs, your tracker, saved searches and hidden jobs stay in each browser. Nothing is uploaded. Profile, Your data, Download my data keeps a copy, and Import a backup restores it on another phone or computer.
+- **Company logos** load from Google's free site icon service. To keep every page free of outside requests, open Profile and switch off **Show company logos**: companies then show their initials.
 - **Auto-pause:** GitHub pauses scheduled workflows in a repository that has had no changes for 60 days. Adding a company through the Sources screen counts as a change. If the radar ever pauses, open Actions and click **Enable workflow**.
 - **Try it on your computer first (optional):**
   1. On your personal laptop, click **Code**, then **Download ZIP**, and unzip it.

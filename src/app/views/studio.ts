@@ -1,7 +1,7 @@
 // CV studio: a tailored CV and cover letter for each job, written only from facts you confirm, with a truth check,
 // a visible diff and files proven to read cleanly in ATS software.
 import { h, icon, ring, sheet, toast, timeAgo, chip, fmtInt } from '../ui.ts';
-import { S, nav, rerender, matchOf, fitRow, home } from '../main.ts';
+import { S, nav, rerender, matchOf, fitRow, home, track, trackedOf, stageOf } from '../main.ts';
 import { studioStore, type Variant } from '../studio-store.ts';
 import { factsFromCv, factGaps, newId, factsText, datesOf, type Facts, type FRole, type FBullet } from '../../studio/facts.ts';
 import { tailor, type JobInput, type Tailored, type HeadlineMode, type SummaryMode } from '../../studio/tailor.ts';
@@ -18,7 +18,8 @@ import { analyze, matchJob } from '../../ats/index.ts';
 import { kb } from '../../core/kb.ts';
 import type { JobRow } from '../../core/row.ts';
 import { rowById, detailOf, allLoadedRows } from '../data.ts';
-import { loadPdfjs } from './ats.ts';
+import { loadPdfjs } from '../cv.ts';
+import { companyMark } from './cards.ts';
 
 interface Result {
   t: Tailored;
@@ -40,7 +41,11 @@ const ST: {
   busy: string;
   ai: AiState | null;
   loadingJob: string;
-} = { facts: null, v: null, result: null, verify: {}, busy: '', ai: null, loadingJob: '' };
+  /** Facts made from your CV in one tap, not yet looked at. */
+  autoFacts: boolean;
+  /** Which part of the apply kit a phone shows. */
+  pane: 'cv' | 'letter' | 'email' | 'choices';
+} = { facts: null, v: null, result: null, verify: {}, busy: '', ai: null, loadingJob: '', autoFacts: false, pane: 'cv' };
 
 function facts(): Facts | null {
   if (!ST.facts) ST.facts = studioStore.facts();
@@ -52,6 +57,16 @@ function saveFacts(f: Facts): void {
   studioStore.setFacts(f);
   ST.result = null;
   ST.verify = {};
+}
+
+/** Your facts, made from your CV the first time you open an apply kit. */
+export function ensureFacts(): Facts | null {
+  const f = facts();
+  if (f || !S.cv) return f;
+  const nf = factsFromCv(S.cv.report.profile, S.cv.report.file.name);
+  saveFacts(nf);
+  ST.autoFacts = true;
+  return nf;
 }
 
 /** Called when the facts change elsewhere (a new CV in the ATS check). */
@@ -137,20 +152,23 @@ async function openForJob(jobId: string): Promise<void> {
     return;
   }
   const row = rowById(jobId);
+  const t = trackedOf(jobId);
+  const title = row?.title || t?.title || '';
+  const company = row?.company || t?.company || '';
   ST.loadingJob = jobId;
   rerender();
   const d = await detailOf(jobId);
   ST.loadingJob = '';
   const text = [d?.r ? 'Requirements\n' + d.r : '', d?.d || ''].join('\n').trim();
-  if (!row || text.length < 60) {
+  if (!title || text.length < 60) {
     toast('This job has no description in the index yet. Paste it instead.');
-    nav('studio?tab=tailor&paste=1&title=' + encodeURIComponent(row?.title || '') + '&company=' + encodeURIComponent(row?.company || ''));
+    nav('studio?tab=tailor&paste=1&title=' + encodeURIComponent(title) + '&company=' + encodeURIComponent(company));
     return;
   }
   const v: Variant = {
     id: newId('v'),
     jobId,
-    job: { id: jobId, title: row.title, company: row.company, text, url: d?.a || d?.u, location: row.loc },
+    job: { id: jobId, title, company, text, url: d?.a || d?.u || t?.url, location: row?.loc || t?.loc },
     createdAt: Math.floor(Date.now() / 1000),
     updatedAt: Math.floor(Date.now() / 1000),
     status: 'draft',
@@ -275,8 +293,9 @@ function paintBusy(): void {
 // ---------- the screen ----------
 
 export function renderStudio(view: HTMLElement): void {
-  const f = facts();
   const tab = S.params.get('tab') || 'tailor';
+  // An apply kit opened from a job: facts come from your CV in the same tap.
+  const f = facts() || (tab === 'tailor' && (S.params.get('job') || S.params.get('v')) ? ensureFacts() : null);
   view.append(h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'CV studio'), h('p', { class: 'muted' }, 'A tailored CV and cover letter for each job, written only from facts you confirm.'))));
   if (!f) {
     view.append(startCard(), howCard());
@@ -288,7 +307,10 @@ export function renderStudio(view: HTMLElement): void {
   const body = h('div', { class: 'tab-body' });
   view.append(body);
   if (ST.busy) body.append(h('div', { class: 'notice info st-busy', role: 'status' }, ST.busy));
-  if (tab === 'facts') renderFacts(body, f);
+  if (tab === 'facts') {
+    ST.autoFacts = false;
+    renderFacts(body, f);
+  }
   else if (tab === 'saved') renderSaved(body);
   else {
     const jobId = S.params.get('job') || '';
@@ -451,37 +473,78 @@ function renderResult(body: HTMLElement): void {
   const f = facts()!;
   if (!r) return;
   const prefs = studioStore.prefs();
-  const status = (s: Variant['status'], label: string) => chip(label, v.status === s, () => updateVariant((x) => { x.status = s; }));
-  body.append(
-    h('section', { class: 'card st-job' },
-      h('div', { class: 'grow' },
-        h('p', { class: 'muted small' }, 'Tailored for'),
-        h('h2', null, v.job.title),
-        h('p', { class: 'muted' }, [v.job.company, v.job.location].filter(Boolean).join(', ')),
-      ),
-      h('div', { class: 'st-job-actions' },
-        h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Status' }, status('draft', 'Draft'), status('ready', 'Ready'), status('applied', 'Applied')),
-        h('div', { class: 'row-wrap' },
-          v.job.url ? h('a', { class: 'btn small', href: v.job.url, target: '_blank', rel: 'noopener' }, icon('link', 'ico ico-xs'), 'Job posting') : null,
-          h('button', { class: 'btn small ghost', onclick: () => { ST.v = null; ST.result = null; nav('studio?tab=tailor'); } }, 'Another job'),
-        ),
+  // The kit needs the full width on big screens: CV on the left, everything you send with it on the right.
+  body.parentElement?.classList.add('view-kit');
+  const tabs: [typeof ST.pane, string][] = [['cv', 'CV'], ['letter', 'Letter'], ['email', 'Email'], ['choices', 'Choices']];
+  const segs = h('div', { class: 'segs kit-tabs', role: 'tablist', 'aria-label': 'Apply kit parts' });
+  const kit = h('div', { class: 'kit', 'data-pane': ST.pane },
+    segs,
+    h('div', { class: 'kit-main' },
+      preview(r, prefs.style),
+      changesCard(r.changes),
+      gapsCard(r.t, f),
+    ),
+    h('aside', { class: 'kit-side' },
+      h('div', { class: 'st-scores', 'data-p': 'cv' }, scoreTile(r), truthTile(r.truth), verifyTile()),
+      downloadBar(),
+      letterCard(r, v),
+      emailCard(r),
+      controls(r, prefs),
+    ),
+  );
+  for (const [id, label] of tabs) {
+    segs.append(h('button', { class: 'seg' + (ST.pane === id ? ' on' : ''), role: 'tab', 'aria-selected': ST.pane === id ? 'true' : 'false', 'data-pane': id, onclick: () => {
+      ST.pane = id;
+      kit.dataset.pane = id;
+      for (const b of Array.from(segs.children)) {
+        const on = (b as HTMLElement).dataset.pane === id;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    } }, label));
+  }
+  body.append(kitHead(v));
+  if (ST.autoFacts) body.append(h('div', { class: 'notice info slim' }, icon('info'), h('div', null, 'Made from your CV in one tap. Check your facts once, so every kit says only what is true. ', h('button', { class: 'link', onclick: () => nav('studio?tab=facts') }, 'Open My facts'))));
+  body.append(kit);
+}
+
+/** Marks the kit's status. Applied puts the job on your tracker too. */
+function setStatus(s: Variant['status']): void {
+  const v = ST.v;
+  if (!v) return;
+  updateVariant((x) => { x.status = s; });
+  if (s === 'applied') {
+    const id = v.jobId || v.id;
+    const now = stageOf(id);
+    if (now !== 'interview' && now !== 'offer') track({ id, title: v.job.title, company: v.job.company || '', loc: v.job.location }, 'applied');
+    toast('Marked applied. It is on your tracker.');
+  }
+}
+
+function kitHead(v: Variant): HTMLElement {
+  const status = (s: Variant['status'], label: string) => chip(label, v.status === s, () => setStatus(s));
+  return h('section', { class: 'card st-job kit-head' },
+    companyMark(v.job.company || v.job.title, 52),
+    h('div', { class: 'grow' },
+      h('p', { class: 'muted small' }, 'Apply kit for'),
+      h('h2', null, v.job.title),
+      h('p', { class: 'muted' }, [v.job.company, v.job.location].filter(Boolean).join(', ')),
+    ),
+    h('div', { class: 'st-job-actions' },
+      h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Status' }, status('draft', 'Draft'), status('ready', 'Ready'), status('applied', 'Applied')),
+      h('div', { class: 'row-wrap' },
+        v.job.url ? h('a', { class: 'btn small', href: v.job.url, target: '_blank', rel: 'noopener' }, icon('link', 'ico ico-xs'), 'Job posting') : null,
+        h('button', { class: 'btn small ghost', onclick: () => { ST.v = null; ST.result = null; ST.pane = 'cv'; nav('studio?tab=tailor'); } }, 'Another job'),
       ),
     ),
-    h('div', { class: 'st-scores' }, scoreTile(r), truthTile(r.truth), verifyTile()),
-    downloadBar(),
-    controls(r, prefs),
-    preview(r, prefs.style),
-    changesCard(r.changes),
-    gapsCard(r.t, f),
-    letterCard(r, v),
   );
 }
 
 function scoreTile(r: Result): HTMLElement {
   const up = r.after - r.before;
   return h('section', { class: 'card st-tile' },
-    h('div', { class: 'st-rings' }, ring(r.before, 46, 'Match before'), icon('chevron', 'ico ico-sm muted'), ring(r.after, 58, 'Match after')),
-    h('div', null, h('b', null, 'Job match'), h('span', { class: 'muted small' }, up > 0 ? 'Up ' + up + ' points from your current CV' : 'Same as your CV. Close the gaps below to raise it.')),
+    h('div', { class: 'st-rings' }, ring(r.before, 46, 'ATS match before'), icon('chevron', 'ico ico-sm muted'), ring(r.after, 58, 'ATS match after')),
+    h('div', null, h('b', null, 'ATS match'), h('span', { class: 'muted small' }, up > 0 ? 'Up ' + up + ' points from your current CV, read from the full job description.' : 'From the full job description. The same as your current CV until you close a gap below.')),
   );
 }
 
@@ -514,7 +577,7 @@ function verifyTile(): HTMLElement {
 
 function downloadBar(): HTMLElement {
   const blocked = ST.result && !ST.result.truth.ok;
-  return h('div', { class: 'st-download' },
+  return h('div', { class: 'st-download', 'data-p': 'cv' },
     h('button', { class: 'btn primary', disabled: !!ST.busy || !!blocked, onclick: () => downloadCv('pdf') }, icon('download'), 'Download PDF'),
     h('button', { class: 'btn', disabled: !!ST.busy || !!blocked, onclick: () => downloadCv('docx') }, icon('doc'), 'Word'),
     h('button', { class: 'btn', disabled: !!blocked, onclick: () => ST.result && copy(docText(ST.result.doc), 'CV text') }, icon('copy'), 'Copy text'),
@@ -529,7 +592,7 @@ function controls(r: Result, prefs: ReturnType<typeof studioStore.prefs>): HTMLE
     studioStore.setPrefs({ ...prefs, ...p });
     recompute();
   };
-  return h('section', { class: 'card st-controls' },
+  return h('section', { class: 'card st-controls', 'data-p': 'choices' },
     h('h3', null, 'Choices for this job'),
     h('div', { class: 'st-control' }, h('span', null, 'Headline'), h('div', { class: 'segs' }, ...r.t.headline.options.map((o) => seg(hMode === o.mode, hLabels[o.mode], () => updateVariant((x) => { x.opts.headline = o.mode; if (x.opts.edits) delete x.opts.edits.headline; }), o.note)))),
     h('p', { class: 'muted small st-note' }, r.t.headline.options.find((o) => o.mode === hMode)?.note || ''),
@@ -593,7 +656,7 @@ function preview(r: Result, style: string): HTMLElement {
     } else paper.append(h('div', { class: cls('p-line') }, b.text));
   });
   flushDropped();
-  return h('section', { class: 'card st-preview' },
+  return h('section', { class: 'card st-preview', 'data-p': 'cv' },
     h('div', { class: 'card-head' }, h('h3', null, 'Your tailored CV'), h('span', { class: 'muted small' }, 'Tap any line to see why it is there, edit it or leave it out')),
     paper,
   );
@@ -606,7 +669,7 @@ function opsView(ops: Op[] | undefined): HTMLElement {
 function changesCard(cs: Change[]): HTMLElement {
   const n = changeCounts(cs);
   const parts = [n.moved && n.moved + ' moved up', n.reworded && n.reworded + ' reworded', n.dropped && n.dropped + ' left out', n.added && n.added + ' added by you'].filter(Boolean);
-  return h('section', { class: 'card' },
+  return h('section', { class: 'card st-changes', 'data-p': 'cv' },
     h('div', { class: 'card-head' }, h('h3', null, 'What changed from your CV'), h('span', { class: 'muted small' }, parts.join(', ') || 'Nothing yet')),
     cs.length ? h('ul', { class: 'changes' }, ...cs.slice(0, 40).map((c) => h('li', { class: 'ch ch-' + c.kind },
       h('div', { class: 'ch-head' }, h('span', { class: 'ch-kind' }, KIND[c.kind]), h('span', { class: 'muted small' }, c.where)),
@@ -621,9 +684,9 @@ const KIND: Record<Change['kind'], string> = { headline: 'Headline', summary: 'S
 function gapsCard(t: Tailored, f: Facts): HTMLElement {
   const g = t.gaps;
   const anything = g.req.length || g.pref.length || g.implied.length || g.certs.length || g.years || g.degree;
-  if (!anything) return h('section', { class: 'card' }, h('h3', null, 'Gaps'), h('p', { class: 'muted' }, 'Your facts cover everything this job asks for.'));
+  if (!anything) return h('section', { class: 'card st-gaps', 'data-p': 'cv' }, h('h3', null, 'Gaps'), h('p', { class: 'muted' }, 'Your facts cover everything this job asks for.'));
   const chipList = (items: string[], cls: string, onclick: (s: string) => void) => h('div', { class: 'skill-chips' }, ...items.map((s) => h('button', { class: 'skill ' + cls, onclick: () => onclick(s) }, icon('plus', 'ico ico-xs'), s)));
-  return h('section', { class: 'card st-gaps' },
+  return h('section', { class: 'card st-gaps', 'data-p': 'cv' },
     h('h3', null, 'Gaps: what the job asks for that your facts do not show'),
     h('p', { class: 'muted small' }, 'The studio never adds these by itself. If one is true, add it to your facts with a line about where you used it: every future CV gets it too.'),
     g.implied.length ? [h('h4', null, 'Your own words point to these. Add them to your skills?'), chipList(g.implied, 'have', (s) => addSkill(f, s, false))] : null,
@@ -779,8 +842,7 @@ function droppedSheet(roleId: string): void {
 function letterCard(r: Result, v: Variant): HTMLElement {
   const tones: [Tone, string][] = [['warm', 'Warm'], ['formal', 'Formal'], ['short', 'Short']];
   const blocked = r.letterTruth.issues.filter((i) => i.level === 'blocked');
-  const mail = 'mailto:?subject=' + encodeURIComponent(r.email.subject) + '&body=' + encodeURIComponent(r.email.body);
-  return h('section', { class: 'card st-letter' },
+  return h('section', { class: 'card st-letter', 'data-p': 'letter' },
     h('div', { class: 'card-head' }, h('h3', null, 'Cover letter'), h('div', { class: 'segs' }, ...tones.map(([t, l]) => h('button', { class: 'seg' + (v.tone === t ? ' on' : ''), 'aria-pressed': v.tone === t ? 'true' : 'false', onclick: () => { studioStore.setPrefs({ ...studioStore.prefs(), tone: t }); updateVariant((x) => { x.tone = t; if (x.opts.edits) delete x.opts.edits.letter; }); } }, l)))),
     blocked.length ? h('div', { class: 'notice warn slim' }, icon('alert'), h('div', null, ...blocked.map((i) => h('p', null, h('b', null, i.claim + ': '), i.fix)))) : h('p', { class: 'muted small' }, icon('shield', 'ico ico-xs'), ' Every claim in this letter comes from your facts.'),
     h('div', { class: 'letter' }, ...r.letter.split(/\n{2,}/).map((p) => h('p', null, ...p.split('\n').flatMap((l, i) => (i ? [h('br'), l] : [l]))))),
@@ -790,14 +852,19 @@ function letterCard(r: Result, v: Variant): HTMLElement {
       h('button', { class: 'btn', onclick: () => downloadLetter('docx') }, icon('doc'), 'Word'),
       h('button', { class: 'btn ghost', onclick: () => letterEdit(r.letter) }, icon('pen'), 'Edit'),
     ),
-    h('details', { class: 'st-email' },
-      h('summary', null, 'A short note to the recruiter'),
-      h('p', { class: 'muted small' }, 'Subject: ' + r.email.subject),
-      h('pre', { class: 'email-body' }, r.email.body),
-      h('div', { class: 'row-wrap' },
-        h('button', { class: 'btn small', onclick: () => copy(r.email.subject + '\n\n' + r.email.body, 'Email') }, icon('copy', 'ico ico-xs'), 'Copy'),
-        h('a', { class: 'btn small', href: mail }, icon('mail', 'ico ico-xs'), 'Open in my email app'),
-      ),
+  );
+}
+
+/** A short note to the recruiter, from the same facts as the letter. */
+function emailCard(r: Result): HTMLElement {
+  const mail = 'mailto:?subject=' + encodeURIComponent(r.email.subject) + '&body=' + encodeURIComponent(r.email.body);
+  return h('section', { class: 'card st-email-card', 'data-p': 'email' },
+    h('div', { class: 'card-head' }, h('h3', null, 'Email to the recruiter'), h('span', { class: 'muted small' }, 'Short, from your facts')),
+    h('p', { class: 'email-subject' }, h('span', { class: 'muted' }, 'Subject: '), r.email.subject),
+    h('pre', { class: 'email-body' }, r.email.body),
+    h('div', { class: 'row-wrap' },
+      h('button', { class: 'btn', onclick: () => copy(r.email.subject + '\n\n' + r.email.body, 'Email') }, icon('copy'), 'Copy'),
+      h('a', { class: 'btn', href: mail }, icon('mail'), 'Open in my email app'),
     ),
   );
 }

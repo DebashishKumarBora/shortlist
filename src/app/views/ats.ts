@@ -1,69 +1,30 @@
 // ATS check: upload a CV, see what parsers read, fix what they miss, and match it to any job.
 import { h, icon, ring, toast, timeAgo } from '../ui.ts';
 import { S, setCv, nav, rerender, refreshJobs } from '../main.ts';
-import { analyze, matchJob, readCv, summarize, fmtYM, READ_LABELS, CvFileError, type CvReport, type Finding, type MatchResult, type ReadName } from '../../ats/index.ts';
+import { matchJob, fmtYM, READ_LABELS, type CvReport, type Finding, type MatchResult, type ReadName } from '../../ats/index.ts';
+import { cvJob, importCv } from '../cv.ts';
+import { uploadZone, progressCard } from './upload.ts';
 import { skillName } from '../../core/kb.ts';
 import { detailOf, rowById, allLoadedRows } from '../data.ts';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
-let pdfjsPromise: Promise<any> | null = null;
-export function loadPdfjs(): Promise<any> {
-  if (!pdfjsPromise) {
-    const url = new URL('vendor/pdf.min.mjs', document.baseURI).href;
-    pdfjsPromise = import(/* runtime path */ url).then((m) => {
-      m.GlobalWorkerOptions.workerSrc = new URL('vendor/pdf.worker.min.mjs', document.baseURI).href;
-      return m;
-    });
-  }
-  return pdfjsPromise;
-}
-
-let busy = '';
 let match: MatchResult | null = null;
 let matchFor = '';
-
-async function handleFile(file: File | Blob, name: string): Promise<void> {
-  busy = 'Reading ' + name + ' in your browser';
-  rerender();
-  try {
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const isPdf = /\.pdf$/i.test(name) || String.fromCharCode(...bytes.slice(0, 4)) === '%PDF';
-    const pdfjs = isPdf ? await loadPdfjs() : undefined;
-    const doc = await readCv(bytes, name, pdfjs);
-    const report = analyze(doc);
-    setCv({ report, summary: summarize(report.profile), at: Math.floor(Date.now() / 1000) });
-    match = null;
-    matchFor = '';
-    busy = '';
-    toast('Done. Your CV stayed on this device.');
-    rerender();
-    refreshJobs();
-  } catch (e) {
-    busy = '';
-    rerender();
-    toast(e instanceof CvFileError ? e.message : 'That file could not be read. Try a PDF or Word (.docx) export.');
-  }
-}
-
-async function trySample(file: string, label: string): Promise<void> {
-  try {
-    const res = await fetch('samples/' + file);
-    if (!res.ok) throw new Error();
-    await handleFile(await res.blob(), label);
-  } catch {
-    toast('The sample CV could not load.');
-  }
-}
+let matchCv = 0;
 
 export function renderAts(view: HTMLElement): void {
   view.append(h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'ATS check'), h('p', { class: 'muted' }, 'See your CV the way applicant tracking systems read it, then fix what they miss.'))));
-  if (busy) {
-    view.append(h('div', { class: 'card busy', 'aria-busy': 'true' }, h('div', { class: 'spinner' }), h('p', null, busy)));
+  if (cvJob.active) {
+    view.append(progressCard());
     return;
   }
   if (!S.cv) {
     view.append(uploadCard(), howItWorks());
     return;
+  }
+  if (matchCv !== S.cv.at) {
+    match = null;
+    matchFor = '';
+    matchCv = S.cv.at;
   }
   const r = S.cv.report;
   const tab = S.params.get('tab') || (S.params.get('job') ? 'match' : 'fixes');
@@ -72,8 +33,8 @@ export function renderAts(view: HTMLElement): void {
     h('div', { class: 'file-bar card' },
       icon('doc'),
       h('div', { class: 'grow' }, h('b', null, r.file.name), h('span', { class: 'muted small' }, r.file.pages + (r.file.pages === 1 ? ' page, ' : ' pages, ') + r.file.words + ' words, checked ' + timeAgo(S.cv.at))),
-      h('label', { class: 'btn small' }, icon('upload', 'ico ico-xs'), 'Replace', h('input', { type: 'file', accept: '.pdf,.docx,.txt,.doc', class: 'sr', onchange: (e: Event) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) handleFile(f, f.name); } })),
-      h('button', { class: 'btn small ghost', onclick: () => { setCv(null); match = null; rerender(); toast('CV removed from this device'); } }, icon('trash', 'ico ico-xs'), 'Remove'),
+      h('label', { class: 'btn small' }, icon('upload', 'ico ico-xs'), 'Replace', h('input', { type: 'file', accept: '.pdf,.docx,.txt,.doc', class: 'sr', onchange: (e: Event) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) importCv(f, f.name); } })),
+      h('button', { class: 'btn small ghost', onclick: () => { setCv(null); match = null; rerender(); refreshJobs(); toast('CV removed from this device'); } }, icon('trash', 'ico ico-xs'), 'Remove'),
     ),
     h('div', { class: 'score-cards' },
       scoreCard('ATS readability', r.readability.score, r.readability.label, 'Scored on the strictest reading, so a high score here holds up in any ATS.'),
@@ -103,27 +64,7 @@ function scoreCard(title: string, score: number, label: string, about: string): 
 }
 
 function uploadCard(): HTMLElement {
-  const input = h('input', { type: 'file', accept: '.pdf,.docx,.txt,.doc', class: 'sr', id: 'cv-file', onchange: (e: Event) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) handleFile(f, f.name); } });
-  const zone = h('label', { class: 'dropzone', for: 'cv-file' },
-    h('div', { class: 'drop-icon' }, icon('upload')),
-    h('b', null, 'Drop your CV here, or choose a file'),
-    h('span', { class: 'muted' }, 'PDF, Word (.docx) or text. It is read inside your browser and never uploaded.'),
-    input,
-  );
-  zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('over'); });
-  zone.addEventListener('dragleave', () => zone.classList.remove('over'));
-  zone.addEventListener('drop', (e) => {
-    e.preventDefault();
-    zone.classList.remove('over');
-    const f = (e as DragEvent).dataTransfer?.files?.[0];
-    if (f) handleFile(f, f.name);
-  });
-  return h('section', { class: 'card upload' }, zone,
-    h('div', { class: 'samples' },
-      h('span', { class: 'muted' }, 'No CV handy? Try one of ours:'),
-      h('button', { class: 'btn small', onclick: () => trySample('sample-cv-single-column.pdf', 'Sample CV, single column.pdf') }, 'Single-column CV'),
-      h('button', { class: 'btn small', onclick: () => trySample('sample-cv-two-column.pdf', 'Sample CV, two columns.pdf') }, 'Two-column CV'),
-    ),
+  return h('section', { class: 'card upload' }, uploadZone(),
     h('p', { class: 'privacy' }, icon('lock', 'ico ico-xs'), 'Private by design: no account, no upload, no server. Remove it any time.'),
   );
 }
@@ -297,4 +238,3 @@ export function resetMatch(): void {
   matchFor = '';
 }
 
-void refreshJobs;

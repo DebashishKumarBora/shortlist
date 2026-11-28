@@ -21,7 +21,7 @@ await build({
   legalComments: 'none',
   sourcemap: false,
   logLevel: 'warning',
-  banner: { js: '/* Shortlist, Phase 2. Source: https://github.com/debashishkumarbora/shortlist (MIT) */' },
+  banner: { js: '/* Shortlist 0.3. Source: https://github.com/debashishkumarbora/shortlist (MIT) */' },
 });
 
 const copyDir = (from, to) => {

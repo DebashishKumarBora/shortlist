@@ -9,6 +9,7 @@ import { normalizeJob, mergeDuplicates } from '../src/core/normalize.ts';
 import { compile, emptyFilters, parseQuery } from '../src/core/filters.ts';
 import { encodeRow, decodeRow } from '../src/core/row.ts';
 import { detectBoard } from '../src/sources/detect.ts';
+import { registrable, namedLike, companyDomain, cleanLogo } from '../src/core/company.ts';
 
 const names = (t: string) => findSkills(t).map((h) => skillName(h.skill));
 
@@ -106,4 +107,29 @@ test('detect any careers link', () => {
   assert.equal(detectBoard('https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/x')?.token, 'nvidia|wd5|NVIDIAExternalCareerSite');
   assert.equal(detectBoard('https://acme.recruitee.com/o/role')?.token, 'acme');
   assert.equal(detectBoard('careers.example.com/jobs')?.src, 'site');
+});
+
+test("company sites for logos: only the company's own site, never a job board", () => {
+  assert.equal(registrable('careers.acme.co.in'), 'acme.co.in');
+  assert.equal(registrable('www.acme.com'), 'acme.com');
+  assert.equal(registrable('jobs.eu.acme.io'), 'acme.io');
+  assert.ok(namedLike('acme.com', 'Acme Labs'));
+  assert.ok(namedLike('tcs.com', 'Tata Consultancy Services'));
+  assert.ok(namedLike('zephyrlogistics.in', 'Zephyr Logistics Pvt Ltd'));
+  assert.ok(!namedLike('google.com', 'Acme Labs'));
+  assert.ok(!namedLike('io.com', 'Ion Energy'));
+  assert.ok(namedLike('joinacme.com', 'Acme Robotics'));
+  assert.ok(namedLike('lifeatspotify.com', 'Spotify'));
+  assert.ok(!namedLike('notacme-partner.com', 'Acme Robotics'));
+  // Applicant tracking systems and job boards never count, and the company's own site wins a vote.
+  assert.equal(companyDomain(['https://boards.greenhouse.io/acme/jobs/1', 'https://jobs.lever.co/acme/2'], 'Acme'), '');
+  assert.equal(companyDomain(['https://careers.acme.com/jobs/1', 'https://acme.com/careers/2', 'https://jobs.lever.co/acme/3'], 'Acme'), 'acme.com');
+  assert.equal(companyDomain(['https://www.linkedin.com/jobs/view/1', 'https://acme.myworkdayjobs.com/x'], 'Acme'), '');
+  assert.equal(companyDomain(['https://bit.ly/abc', 'https://notacme-partner.com/jobs'], 'Acme'), '');
+  assert.equal(companyDomain(['not a url', undefined], 'Acme'), '');
+  assert.equal(cleanLogo('https://cdn.example.com/acme.png'), 'https://cdn.example.com/acme.png');
+  assert.equal(cleanLogo('http://cdn.example.com/acme.png'), undefined);
+  assert.equal(cleanLogo('javascript:alert(1)'), undefined);
+  assert.equal(cleanLogo('https://x.com/a b.png'), undefined);
+  assert.equal(cleanLogo(42), undefined);
 });

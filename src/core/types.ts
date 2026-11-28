@@ -46,6 +46,8 @@ export interface RawJob {
   salary?: RawSalary;
   /** For two-step sources: the posting needs a second request for its description. */
   detailRef?: string;
+  /** The company's logo, when a job feed gives one. */
+  logo?: string;
 }
 
 export interface Place {
@@ -104,6 +106,8 @@ export interface Job {
   also?: string[];
   /** Normalizer version that produced this job. Older jobs are re-read after an upgrade. */
   nv?: number;
+  /** The company's logo, when a job feed gives one. */
+  logo?: string;
 }
 
 export const FLAG = {

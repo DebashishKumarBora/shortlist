@@ -3,7 +3,7 @@ import { emptyFilters, type Filters } from '../core/filters.ts';
 import type { CvReport, CvSummary } from '../ats/index.ts';
 
 const P = 'shortlist.';
-const WIPE_KEYS = ['filters', 'sets', 'activeSet', 'saved', 'hidden', 'hiddenCo', 'cv', 'theme', 'lastVisit', 'work'];
+const WIPE_KEYS = ['filters', 'sets', 'activeSet', 'saved', 'hidden', 'hiddenCo', 'cv', 'theme', 'lastVisit', 'work', 'logos'];
 
 /** Other modules register their own keys so "Delete everything" really deletes everything. */
 export function registerKeys(...keys: string[]): void {
@@ -59,11 +59,23 @@ export interface WorkPrefs {
   at: number;
 }
 
+/** Where a job stands in your search. Saved jobs from earlier versions have no stage and count as saved. */
+export type Stage = 'saved' | 'applied' | 'interview' | 'offer' | 'closed';
+
 export interface SavedJob {
   id: string;
   title: string;
   company: string;
   at: number;
+  stage?: Stage;
+  /** When it last moved to its stage. */
+  moved?: number;
+  loc?: string;
+  note?: string;
+  /** Your match when you saved it. */
+  match?: number;
+  /** A link to the posting, for jobs added by hand. */
+  url?: string;
 }
 
 export const store = {
@@ -89,7 +101,13 @@ export const store = {
     return get<SavedJob[]>('saved', []);
   },
   setSaved(s: SavedJob[]) {
-    set('saved', s);
+    set('saved', s.slice(0, 500));
+  },
+  logos(): boolean {
+    return get<boolean>('logos', true);
+  },
+  setLogos(on: boolean) {
+    set('logos', on);
   },
   hidden(): string[] {
     return get<string[]>('hidden', []);

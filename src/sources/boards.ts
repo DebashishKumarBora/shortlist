@@ -25,6 +25,7 @@ export const remotive: Adapter = {
       dept: str(j.category) || undefined,
       employmentType: str(j.job_type).replace(/_/g, '-') || undefined,
       salary: j.salary ? { text: str(j.salary) } : undefined,
+      logo: str(j.company_logo) || str(j.company_logo_url) || undefined,
     }));
     return { jobs, complete: false };
   },
@@ -103,6 +104,7 @@ export const himalayas: Adapter = {
           employmentType: str(j.employmentType) || undefined,
           levelHint: Array.isArray(j.seniority) ? str(j.seniority[0]) || undefined : undefined,
           salary: sal,
+          logo: str(j.companyLogo) || undefined,
         });
       }
       if (list.length < 20) break;
@@ -148,6 +150,7 @@ export const remotejobs: Adapter = {
           dept: str(j.category?.name) || undefined,
           employmentType: str(j.type) || undefined,
           salary: sal,
+          logo: str(j.company?.logo) || str(j.company?.logo_url) || undefined,
         });
       }
       if (!list.length || data?.pagination?.has_more === false) break;
@@ -202,6 +205,7 @@ export const jobicy: Adapter = {
       employmentType: Array.isArray(j.jobType) ? j.jobType.map(str).join(', ') : str(j.jobType) || undefined,
       levelHint: str(j.jobLevel) || undefined,
       salary: j.salaryMin || j.salaryMax ? { min: Number(j.salaryMin) || undefined, max: Number(j.salaryMax) || undefined, currency: str(j.salaryCurrency), period: str(j.salaryPeriod) } : undefined,
+      logo: str(j.companyLogo) || undefined,
     }));
     return { jobs, complete: false };
   },
@@ -227,6 +231,7 @@ export const remoteok: Adapter = {
       posted: isoTime(j.epoch) || isoTime(j.date),
       descHtml: str(j.description),
       salary: Number(j.salary_min) || Number(j.salary_max) ? { min: Number(j.salary_min) || undefined, max: Number(j.salary_max) || undefined, currency: 'USD', period: 'year' } : undefined,
+      logo: str(j.company_logo) || str(j.logo) || undefined,
     }));
     return { jobs, complete: false };
   },

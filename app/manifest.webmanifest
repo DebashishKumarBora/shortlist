@@ -1,7 +1,7 @@
 {
   "name": "Shortlist",
   "short_name": "Shortlist",
-  "description": "Job Radar and ATS check",
+  "description": "Your job agent: every job ranked for you, a tracker and one-tap apply kits",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

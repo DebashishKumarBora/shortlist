@@ -1,6 +1,6 @@
 # Shortlist
 
-**An AI job agent, built in phases. Phase 2 is live: a Job Radar that shows the jobs you can actually apply to, an ATS check that reads your CV the way applicant tracking systems do, and a CV studio that tailors a truthful CV and cover letter for each job.**
+**An AI job agent, built in phases. Version 0.3 is live: add your CV once and every job you can apply to is ranked for you with the reason it fits, today's top 10 waits on the first screen, a tracker follows every application, and one tap makes a truthful tailored CV, cover letter and recruiter email for any job.**
 
 Free to run: the crawler runs on GitHub Actions and the dashboard is hosted on GitHub Pages. Your CV, your facts and your tailored CVs never leave your browser.
 
@@ -9,6 +9,27 @@ Live dashboard: https://debashishkumarbora.github.io/shortlist/
 ---
 
 ## What it does
+
+### For you (new in 0.3)
+- **Your CV, read in seconds, step by step:** the file, then your roles, skills and years, then the jobs you can apply to, then every job scored. Each step ticks when its work is really done.
+- **A match on every job, with the reason:** "4 of 5 key skills on your CV. Missing Tableau." or "You have all 3 key skills they ask for." The score weighs the job's key skills first, the other tools it mentions, your titles, your years against the years it asks (or the usual years for its level) and your degree. Internships and first jobs score lower when you have real experience. A weak match is grey, never red.
+- **Today's top 10 for you:** the best jobs posted in the last day when ten of them fit, otherwise your best ten overall with the new ones marked. The same job posted for several cities folds into one card.
+- **Strong, good and new at a glance,** your CV's scores, your applications by stage, your saved searches and the companies with the most good matches for you, all on the first screen.
+
+### Job cards and company pages (new in 0.3)
+- Every card shows the company mark, title, company, place, pay and years up front, your match ring and the one-line reason, and tags for new, remote reach, visa sponsorship and reposts.
+- **Company marks:** the company's logo when its own website is known (read from its job links, never from a job board or an applicant tracking system), otherwise its initials on one of eight soft colours. Logos load from Google's free site icon service; one switch in Profile turns them off.
+- **Wide screens show the list and the selected job side by side,** the way LinkedIn does. Phones open a job as a full-screen sheet.
+- **Company pages:** every open job there with your match, its fields as filters, where it hires, and Follow, which keeps a saved search for it so its new jobs show on For you.
+
+### Tracker (new in 0.3)
+- Saved, Applied, Interview, Offer and Closed. Drag a card between columns on a computer, or pick a stage and use Move on a phone.
+- A private note on any card, and jobs from anywhere else (LinkedIn, Naukri, a referral) added by hand with a link.
+- Marking an apply kit applied puts the job on the tracker by itself, and never moves a job back from interview or offer.
+
+### One-tap apply kit (new in 0.3)
+- **Apply kit** on any job opens a CV tailored to it, a cover letter and a short email to the recruiter, side by side on a computer and as tabs on a phone. The first time, your facts come straight from your CV in the same tap, with a note to check them once.
+- Everything in the kit goes through the CV studio's truth check below, and the files are read back by three ATS readers before you get them.
 
 ### Job Radar
 - Crawls **4,696 company career boards** every one to six hours, reading the official open job feeds that companies publish for their own career pages:
@@ -89,7 +110,7 @@ Your browser: filters run locally, your CV is read with pdf.js, the CV studio bu
 ```
 
 - **Polite crawling:** an honest user agent, a few requests at a time per site, retries with back-off, robots.txt for plain websites, and only official public job feeds.
-- **Not scraped:** LinkedIn, Indeed and Naukri. They come in Phase 3, through your own browser.
+- **Not scraped:** LinkedIn, Indeed and Naukri. Their jobs can go on the tracker by hand, and the CV studio tailors for any description you paste.
 
 ## Run it yourself
 
@@ -105,7 +126,7 @@ Then open http://localhost:4173 for sample data from made-up companies.
 | Command | What it does |
 |---|---|
 | npm test | Core engine, crawler, remote reach, ATS and CV studio tests |
-| npm run e2e | Browser test of every screen and flow, 360 to 1440 pixels wide, light and dark |
+| npm run e2e | Browser test of every screen and flow, 360 to 1440 pixels wide, light and dark, including For you, the tracker, company pages and the apply kit |
 | npm run eval | ATS field-by-field accuracy on the test CVs |
 | npm run eval:studio | CV studio: 560 tailored CVs, truth, letters, match and file round trips |
 | npm run radar | A real crawl into dist/site/data (needs internet) |
@@ -121,15 +142,17 @@ Then open http://localhost:4173 for sample data from made-up companies.
 
 1. **Phase 1, done:** Job Radar, filters and saved searches, ATS check.
 2. **Phase 2, done:** jobs you can apply to, India-first sources, and the CV studio with truth check, diff, cover letters and verified files.
-3. **Phase 3:** apply with approval. A browser extension fills applications; you approve batches on your phone with a passkey; each application keeps a screenshot as proof. LinkedIn, Indeed and Naukri jobs come in here, from your own browser.
-4. **Phase 4:** recruiter outreach. A few personal emails from your own Gmail, each approved, with a shared do-not-contact list.
-5. **Phase 5:** interview prep and insights showing what actually wins interviews.
+3. **Version 0.3, done:** For you with a reason on every match, today's top 10, rich job cards with company marks, company pages, the tracker and the one-tap apply kit.
+4. **Phase 3:** apply with approval. A browser extension fills applications on company career sites such as Workday, Greenhouse and Lever; you approve each one, and each keeps a screenshot as proof. LinkedIn and Naukri stay manual: those sites ban automated applying.
+5. **Phase 4:** recruiter outreach. A few personal emails from your own Gmail, each approved, with a shared do-not-contact list.
+6. **Phase 5:** interview prep and insights showing what actually wins interviews.
 
 ## Credits
 
 - [pdf.js](https://mozilla.github.io/pdf.js/) by Mozilla (Apache-2.0) and [fflate](https://github.com/101arrowz/fflate) (MIT).
 - Character widths of the standard PDF fonts from Adobe's AFM metrics, as shipped with pdfkit.
 - Plus Jakarta Sans font (SIL Open Font License).
+- Company logos from Google's public site icon service, or from the logo links job boards publish, shown only when a crisp one loads.
 - Company boards from public job links in the SimplifyJobs New-Grad-Positions and Summer2026-Internships lists, and India boards from public postings in Riley-Dorrington/job-board-data, all on GitHub.
 - Remote listings from Himalayas, RemoteJobs.org, Remotive, Working Nomads, Jobicy, Remote OK, 4 Day Week and Arbeitnow, each credited with a link to the original.
 - Job listings belong to the companies and boards that publish them. Shortlist links back to every original.

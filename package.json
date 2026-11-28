@@ -1,11 +1,11 @@
 {
   "name": "shortlist",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "Debashish Kumar Bora",
-  "description": "Shortlist, Phase 2: Job Radar finds jobs across thousands of company career sites every hour and shows the ones you can apply to; the ATS check reads your CV like strict, standard and smart parsers; the CV studio tailors a truthful CV and cover letter for each job. Free on GitHub Actions and GitHub Pages.",
+  "description": "Shortlist 0.3: Job Radar finds jobs across thousands of company career sites every hour and shows the ones you can apply to; For you ranks every job against your CV with the reason it fits; the tracker follows every application; the CV studio makes a truthful tailored CV, cover letter and recruiter email for each job in one tap. Free on GitHub Actions and GitHub Pages.",
   "homepage": "https://debashishkumarbora.github.io/shortlist/",
   "repository": {
     "type": "git",

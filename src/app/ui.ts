@@ -76,6 +76,14 @@ const PATHS: Record<string, string> = {
   up: 'M12 19V5M6 11l6-6 6 6',
   down: 'M12 5v14M6 13l6 6 6-6',
   undo: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
+  board: 'M4 4h4.5v16H4zM9.75 4h4.5v10h-4.5zM15.5 4H20v7h-4.5z',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  case: 'M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16',
+  send: 'M21 3 10 14M21 3l-7 18-4-7-7-4z',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  dots: 'M5 12h.01M12 12h.01M19 12h.01',
+  target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 12h.01',
+  grad: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5',
 };
 
 export function icon(name: string, cls = 'ico'): SVGSVGElement {
@@ -126,10 +134,16 @@ export function fmtInt(n: number): string {
   return Math.round(n).toLocaleString('en-IN');
 }
 
-export function ring(score: number, size = 44, label?: string): HTMLElement {
+/** How strong a job match is, in words: strong from 80, good from 65. */
+export function matchWord(score: number): 'Strong match' | 'Good match' | 'Fair match' {
+  return score >= 80 ? 'Strong match' : score >= 65 ? 'Good match' : 'Fair match';
+}
+
+/** A score ring. Job matches never show red: a weak match is grey, not an error. */
+export function ring(score: number, size = 44, label?: string, kind: 'score' | 'match' = 'score'): HTMLElement {
   const r = (size - 6) / 2;
   const c = 2 * Math.PI * r;
-  const tone = score >= 75 ? 'ok' : score >= 55 ? 'warn' : 'bad';
+  const tone = kind === 'match' ? (score >= 80 ? 'strong' : score >= 65 ? 'good' : 'fair') : score >= 75 ? 'ok' : score >= 55 ? 'warn' : 'bad';
   const svg = '<svg viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" height="' + size + '" aria-hidden="true"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" class="ring-bg"/><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" class="ring-fg" stroke-dasharray="' + ((c * score) / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/></svg>';
   const fs = Math.max(11, Math.min(22, Math.round(size * 0.3)));
   return h('div', { class: 'ring tone-' + tone, style: { width: size + 'px', height: size + 'px' }, role: 'img', 'aria-label': (label || 'Score') + ' ' + score + ' out of 100', html: svg + '<b style="font-size:' + fs + 'px">' + score + '</b>' });
@@ -186,4 +200,63 @@ export function chip(text: string, on: boolean, onclick: () => void, extra = '')
 
 export function empty(title: string, text: string, action?: HTMLElement): HTMLElement {
   return h('div', { class: 'empty' }, h('div', { class: 'empty-mark' }, icon('search')), h('h3', null, title), h('p', null, text), action || null);
+}
+
+/** Years as a short label: "3+ yrs", "No minimum". */
+export function yearsLabel(y: number): string {
+  if (y < 0) return '';
+  if (y === 0) return 'No minimum';
+  return y + '+ yrs';
+}
+
+const AV_STOP = new Set(['the', 'and', 'of', '&', 'co', 'inc', 'ltd', 'llc', 'llp', 'plc', 'pvt', 'private', 'limited', 'corp', 'company', 'technologies', 'technology', 'tech', 'solutions', 'labs', 'ai', 'group', 'global', 'india', 'services', 'software', 'systems', 'remote', 'gmbh', 'ok', '4dw']);
+
+/** One or two letters for a company's mark: "Atlas Mobility" -> AM, "Nimbus AI" -> N. */
+export function initials(name: string): string {
+  const words = name.replace(/[^\p{L}\p{N}\s&]/gu, ' ').split(/\s+/).filter(Boolean);
+  const keep = words.filter((w) => !AV_STOP.has(w.toLowerCase()));
+  const use = keep.length ? keep : words.slice(0, 1);
+  const letters = use.slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('');
+  return letters || '?';
+}
+
+/** A stable small number from a string, for colours. */
+export function hashOf(s: string): number {
+  let x = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    x ^= s.charCodeAt(i);
+    x = Math.imul(x, 16777619);
+  }
+  return x >>> 0;
+}
+
+// Logos that loaded well, or failed, this session: a failed one is never asked for again.
+const logoState = new Map<string, boolean>();
+
+/**
+ * A company's mark: its initials on a soft colour, replaced by its logo once a crisp one loads.
+ * logoUrl is a direct link; minWidth keeps out tiny fallback icons.
+ */
+export function mark(company: string, size = 44, logoUrl = '', minWidth = 48): HTMLElement {
+  const text = initials(company);
+  const el = h('span', { class: 'av av-' + (hashOf(company.toLowerCase()) % 8), style: { width: size + 'px', height: size + 'px', fontSize: Math.round(size * (text.length > 1 ? 0.36 : 0.44)) + 'px' }, 'aria-hidden': 'true' }, text);
+  if (logoUrl && logoState.get(logoUrl) !== false) {
+    const img = new Image();
+    img.alt = '';
+    img.className = 'av-img';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    const show = () => {
+      el.classList.add('has-logo');
+      el.appendChild(img);
+    };
+    img.onload = () => {
+      const ok = img.naturalWidth >= minWidth || (img.naturalWidth >= 32 && img.naturalWidth === img.naturalHeight && minWidth <= 32);
+      logoState.set(logoUrl, ok);
+      if (ok) show();
+    };
+    img.onerror = () => logoState.set(logoUrl, false);
+    img.src = logoUrl;
+  }
+  return el;
 }

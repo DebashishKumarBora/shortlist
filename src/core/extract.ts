@@ -225,7 +225,25 @@ export interface TitleInfo {
 
 const LEVEL_TOKEN = /^(i{1,3}|iv|v|[1-5]|l[1-9]|e[1-9]|p[1-9]|ic[1-9]|m[1-9]|t[1-9])$/i;
 
+// Titles repeat across thousands of jobs, and matching asks about the same few CV titles each time.
+const infoCache = new Map<string, TitleInfo>();
+const synCache = new Map<string, Set<string>>();
+
+/** What a job title says: its core words, level, field and role. Remembered per title; callers only read it. */
 export function titleInfo(title: string): TitleInfo {
+  let hit = infoCache.get(title);
+  if (!hit) {
+    if (infoCache.size > 40000) {
+      infoCache.clear();
+      synCache.clear();
+    }
+    hit = readTitle(title);
+    infoCache.set(title, hit);
+  }
+  return hit;
+}
+
+function readTitle(title: string): TitleInfo {
   const K = kb();
   const base = normKey(title.replace(/\([^)]*\)/g, ' ').replace(/\s[-,|/:]\s.*$/, (m) => (m.length > 30 ? '' : m)));
   const raw = base.split(' ').filter(Boolean);
@@ -302,8 +320,8 @@ export function titleSimilarity(a: string, b: string): number {
   const A = titleInfo(a);
   const B = titleInfo(b);
   if (!A.core.length || !B.core.length) return 0;
-  const sa = synset(A.core);
-  const sb = synset(B.core);
+  const sa = synCache.get(a) || synCache.set(a, synset(A.core)).get(a)!;
+  const sb = synCache.get(b) || synCache.set(b, synset(B.core)).get(b)!;
   let inter = 0;
   for (const w of sa) if (sb.has(w)) inter++;
   const jac = inter / (sa.size + sb.size - inter);

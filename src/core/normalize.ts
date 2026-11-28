@@ -1,4 +1,5 @@
 // Turns a raw posting from any source into one clean Job.
+import { cleanLogo } from './company.ts';
 import { htmlToText, tidy, clip, normKey } from './text.ts';
 import { parseLocation } from './location.ts';
 import { titleInfo, salaryFromRaw, salaryFromText, jobType, seniorityFromYears } from './extract.ts';
@@ -166,6 +167,8 @@ export function normalizeJob(r: RawJob, now: number): Job {
     flags,
     nv: NORM_VERSION,
   };
+  const logo = cleanLogo(r.logo);
+  if (logo) job.logo = logo;
   return job;
 }
 
