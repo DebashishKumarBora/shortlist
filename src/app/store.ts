@@ -10,8 +10,49 @@ export function registerKeys(...keys: string[]): void {
   for (const k of keys) if (!WIPE_KEYS.includes(k)) WIPE_KEYS.push(k);
 }
 
-export const raw = { get, set, del };
+export const raw = { get, set, del, text };
 const memory = new Map<string, string>();
+
+/** Hears every change to a stored value, as JSON text before and after (null when absent). Sync uses it. */
+type Listener = (key: string, before: string | null, after: string | null) => void;
+const listeners: Listener[] = [];
+let quiet = 0;
+
+export function onStoreChange(fn: Listener): void {
+  listeners.push(fn);
+}
+
+/** Runs fn without telling the listeners: for changes that came from the server. */
+export function quietly<T>(fn: () => T): T {
+  quiet++;
+  try {
+    return fn();
+  } finally {
+    quiet--;
+  }
+}
+
+/** A stored value as its JSON text, or null. */
+function text(key: string): string | null {
+  try {
+    const v = localStorage.getItem(P + key);
+    if (v !== null) return v;
+  } catch {
+    /* blocked storage: fall back to memory */
+  }
+  return memory.has(key) ? memory.get(key)! : null;
+}
+
+function tell(key: string, before: string | null, after: string | null): void {
+  if (quiet || !listeners.length || before === after) return;
+  for (const l of listeners) {
+    try {
+      l(key, before, after);
+    } catch {
+      /* a listener must never break saving */
+    }
+  }
+}
 
 function get<T>(key: string, fallback: T): T {
   try {
@@ -29,21 +70,25 @@ function get<T>(key: string, fallback: T): T {
 
 function set(key: string, value: unknown): void {
   const s = JSON.stringify(value);
+  const before = listeners.length && !quiet ? text(key) : null;
   memory.set(key, s);
   try {
     localStorage.setItem(P + key, s);
   } catch {
     /* storage full or blocked: memory copy keeps the session working */
   }
+  tell(key, before, s);
 }
 
 function del(key: string): void {
+  const before = listeners.length && !quiet ? text(key) : null;
   memory.delete(key);
   try {
     localStorage.removeItem(P + key);
   } catch {
     /* ignore */
   }
+  if (before !== null) tell(key, before, null);
 }
 
 export interface FilterSet {

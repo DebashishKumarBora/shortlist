@@ -1,7 +1,7 @@
 {
   "name": "Shortlist",
   "short_name": "Shortlist",
-  "description": "Your job agent: every job ranked for you, a tracker and one-tap apply kits",
+  "description": "Your job agent: every job ranked for you, tailored apply kits you approve, and a tracker that syncs with your computer",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,0 +1,18 @@
+# The Shortlist accounts server on Cloudflare's free plan: one Worker and one Durable Object with SQLite storage.
+# Deployed by the "Accounts server" GitHub Action. See docs/ACCOUNTS.md.
+name = "shortlist-accounts"
+main = "src/worker.ts"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "ACCOUNTS"
+class_name = "Accounts"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Accounts"]
+
+[vars]
+# Sites that may use this server. Localhost is always allowed, for development.
+ALLOWED_ORIGINS = "https://debashishkumarbora.github.io"

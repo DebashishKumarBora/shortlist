@@ -78,6 +78,14 @@ const PATHS: Record<string, string> = {
   undo: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
   board: 'M4 4h4.5v16H4zM9.75 4h4.5v10h-4.5zM15.5 4H20v7h-4.5z',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  eye: 'M2.5 12C4 8.5 7.6 5 12 5s8 3.5 9.5 7c-1.5 3.5-5.1 7-9.5 7s-8-3.5-9.5-7zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z',
+  users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6',
+  key: 'M14.5 3a6.5 6.5 0 1 1-4.2 11.5L8 16.8V19H5.8v2.2H3v-3l6.5-6.5A6.5 6.5 0 0 1 14.5 3zM16.5 7.5h.01',
+  logout: 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4',
+  phone: 'M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2',
+  cloud: 'M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.6a4 4 0 0 1-.5 9.9H7z',
+  puzzle: 'M10 3.5a2 2 0 0 1 4 0V6h4v4h-2.5a2 2 0 0 0 0 4H18v4h-4v-2.5a2 2 0 0 0-4 0V18H6v-4h2.5a2 2 0 0 0 0-4H6V6h4V3.5z',
+  share: 'M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
   case: 'M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16',
   send: 'M21 3 10 14M21 3l-7 18-4-7-7-4z',
   arrow: 'M5 12h14M13 6l6 6-6 6',
@@ -162,11 +170,19 @@ export function toast(msg: string): void {
   toastTimer = window.setTimeout(() => el!.classList.remove('on'), 2600);
 }
 
+const openSheets = new Set<() => void>();
+
+/** Closes every open sheet, for example when you go to another page or swipe back. */
+export function closeSheets(): void {
+  for (const close of Array.from(openSheets)) close();
+}
+
 /** A sheet: full screen on phones, a side panel on desktop. Returns the body to fill and a close function. */
 export function sheet(title: string, opts: { wide?: boolean; onClose?: () => void; footer?: HTMLElement } = {}): { body: HTMLElement; close: () => void; root: HTMLElement } {
   const prevFocus = document.activeElement as HTMLElement | null;
   const body = h('div', { class: 'sheet-body' });
   const close = () => {
+    if (!openSheets.delete(close)) return;
     root.classList.remove('on');
     document.removeEventListener('keydown', onKey);
     window.setTimeout(() => root.remove(), 260);
@@ -187,6 +203,7 @@ export function sheet(title: string, opts: { wide?: boolean; onClose?: () => voi
   document.body.appendChild(root);
   document.body.classList.add('locked');
   document.addEventListener('keydown', onKey);
+  openSheets.add(close);
   requestAnimationFrame(() => {
     root.classList.add('on');
     closeBtn.focus();

@@ -1,0 +1,12 @@
+{
+  "name": "shortlist-accounts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Accounts and sync for Shortlist: a Cloudflare Worker with one SQLite Durable Object.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}

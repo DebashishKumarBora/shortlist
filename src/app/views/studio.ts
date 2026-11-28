@@ -20,6 +20,10 @@ import type { JobRow } from '../../core/row.ts';
 import { rowById, detailOf, allLoadedRows } from '../data.ts';
 import { loadPdfjs } from '../cv.ts';
 import { companyMark } from './cards.ts';
+import { buildKit } from '../../studio/kit.ts';
+import { helperVersion } from '../helper.ts';
+import { proofs } from '../apply.ts';
+import { applyNow, helperCapable } from './apply.ts';
 
 interface Result {
   t: Tailored;
@@ -69,6 +73,13 @@ export function ensureFacts(): Facts | null {
   return nf;
 }
 
+/** Called when your data changed on another device: the open kit and facts are read again. */
+export function studioReload(): void {
+  ST.facts = null;
+  ST.result = null;
+  if (ST.v) ST.v = studioStore.variants().find((x) => x.id === ST.v!.id) || null;
+}
+
 /** Called when the facts change elsewhere (a new CV in the ATS check). */
 export function studioFactsChanged(): void {
   ST.facts = null;
@@ -86,10 +97,7 @@ function compute(): Result | null {
   const f = facts();
   const v = ST.v;
   if (!f || !v) return null;
-  const t = tailor(f, v.job, v.opts);
-  const doc = toDoc(t, f);
-  const ctx = { jobTitle: v.job.title, company: v.job.company, allowJobTitle: t.headline.mode === 'target' };
-  const truth = checkTruth(doc.blocks, f, ctx);
+  const { t, doc, truth, letter, letterTruth, email } = buildKit(f, v);
   const changes = changesOf(t, f);
   // Before: your CV as the ATS check read it, when these facts came from it. After: the tailored text, read the same way.
   let before: number;
@@ -100,9 +108,6 @@ function compute(): Result | null {
   }
   const tailored = analyze(readTxt(docText(doc), 'tailored.txt', 1));
   const after = Math.max(before, matchJob(tailored.profile, tailored.readability.score, v.job).score);
-  const letter = v.opts.edits?.letter?.trim() || coverLetter(f, t, v.tone).text;
-  const letterTruth = checkText(letter, f, { ...ctx, allowJobTitle: true });
-  const email = recruiterEmail(f, t);
   if (!v.score || v.score.before !== before || v.score.after !== after) {
     v.score = { before, after };
     studioStore.saveVariant(v);
@@ -238,7 +243,6 @@ async function downloadCv(kind: 'pdf' | 'docx' | 'txt'): Promise<void> {
     }
     ST.verify[kind] = check;
     v.verified = { ...(v.verified || {}), [kind]: check.score, at: Math.floor(Date.now() / 1000) };
-    if (v.status === 'draft') v.status = 'ready';
     studioStore.saveVariant(v);
     download(bytes, fileName(f, v.job.company, 'CV', kind), kind === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     toast(check.ok ? 'Downloaded. ATS readers got every field: ' + check.score + ' of 100.' : 'Downloaded, but a reader missed something. See the file check.');
@@ -411,19 +415,26 @@ function renderPicker(body: HTMLElement, f: Facts): void {
   const title = h('input', { class: 'input', placeholder: 'For example: Performance Marketing Manager', value: S.params.get('title') || '', 'aria-label': 'Job title' }) as HTMLInputElement;
   const company = h('input', { class: 'input', placeholder: 'Company name', value: S.params.get('company') || '', 'aria-label': 'Company' }) as HTMLInputElement;
   const text = h('textarea', { class: 'input area', rows: '10', placeholder: 'Paste the full job description, including the requirements', 'aria-label': 'Job description' }) as HTMLTextAreaElement;
+  const link = h('input', { class: 'input', type: 'url', inputmode: 'url', placeholder: 'https://', value: S.params.get('url') || '', 'aria-label': 'Link to the job' }) as HTMLInputElement;
   body.append(h('section', { class: 'card' },
     h('div', { class: 'card-head' }, h('h2', null, 'Paste a job'), h('button', { class: 'link', onclick: () => nav('studio?tab=tailor') }, 'Back')),
     h('label', { class: 'field' }, h('span', null, 'Job title'), title),
     h('label', { class: 'field' }, h('span', null, 'Company'), company),
+    h('label', { class: 'field' }, h('span', null, 'Link to the job (optional)'), link, h('small', { class: 'muted' }, 'With a link, the Shortlist helper can open the application and fill it for you.')),
     h('label', { class: 'field' }, h('span', null, 'Job description'), text),
     h('div', { class: 'row-end' }, h('button', { class: 'btn primary', onclick: () => {
       if (text.value.trim().length < 80) {
         toast('Paste the full job description first');
         return;
       }
+      const url = jobLink(link.value);
+      if (link.value.trim() && !url) {
+        toast('That link does not look like a web address. Check it, or leave it empty.');
+        return;
+      }
       const v: Variant = {
         id: newId('v'),
-        job: { title: title.value.trim() || 'This job', company: company.value.trim(), text: text.value.trim() },
+        job: { title: title.value.trim() || 'This job', company: company.value.trim(), text: text.value.trim(), url: url || undefined },
         createdAt: Math.floor(Date.now() / 1000),
         updatedAt: Math.floor(Date.now() / 1000),
         status: 'draft',
@@ -508,6 +519,41 @@ function renderResult(body: HTMLElement): void {
   body.append(kit);
 }
 
+/** A web address someone typed or pasted, cleaned up, or '' when it is not one. */
+function jobLink(raw: string): string {
+  const t = raw.trim();
+  if (!t) return '';
+  try {
+    const u = new URL(/^https?:\/\//i.test(t) ? t : 'https://' + t);
+    return (u.protocol === 'https:' || u.protocol === 'http:') && u.hostname.includes('.') ? u.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function linkSheet(v: Variant): void {
+  const s = sheet('Add the job link');
+  const input = h('input', { class: 'input', type: 'url', inputmode: 'url', placeholder: 'https://', 'aria-label': 'Link to the job' }) as HTMLInputElement;
+  s.body.append(
+    h('p', { class: 'muted' }, 'Paste the address of the job posting or its application page. The Shortlist helper opens it and fills the form.'),
+    h('label', { class: 'field' }, h('span', null, 'Link to the job'), input),
+    h('div', { class: 'row-end' },
+      h('button', { class: 'btn ghost', onclick: () => s.close() }, 'Cancel'),
+      h('button', { class: 'btn primary', onclick: () => {
+        const url = jobLink(input.value);
+        if (!url) {
+          toast('That does not look like a web address');
+          return;
+        }
+        updateVariant((x) => { x.job.url = url; });
+        s.close();
+        toast('Link added');
+      } }, 'Save link'),
+    ),
+  );
+  input.focus();
+}
+
 /** Marks the kit's status. Applied puts the job on your tracker too. */
 function setStatus(s: Variant['status']): void {
   const v = ST.v;
@@ -523,6 +569,11 @@ function setStatus(s: Variant['status']): void {
 
 function kitHead(v: Variant): HTMLElement {
   const status = (s: Variant['status'], label: string) => chip(label, v.status === s, () => setStatus(s));
+  const proof = v.status === 'applied' ? proofs().find((p) => p.kitId === v.id) : undefined;
+  const send = v.status !== 'ready' ? null
+    : helperVersion() ? h('button', { class: 'btn small primary', onclick: () => applyNow(v) }, icon('send', 'ico ico-xs'), 'Apply with the helper')
+    : helperCapable() ? h('button', { class: 'btn small', onclick: () => nav('apply') }, icon('puzzle', 'ico ico-xs'), 'Add the helper to send it')
+    : null;
   return h('section', { class: 'card st-job kit-head' },
     companyMark(v.job.company || v.job.title, 52),
     h('div', { class: 'grow' },
@@ -531,9 +582,12 @@ function kitHead(v: Variant): HTMLElement {
       h('p', { class: 'muted' }, [v.job.company, v.job.location].filter(Boolean).join(', ')),
     ),
     h('div', { class: 'st-job-actions' },
-      h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Status' }, status('draft', 'Draft'), status('ready', 'Ready'), status('applied', 'Applied')),
+      h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Status' }, status('draft', 'Draft'), status('ready', 'Approved'), status('applied', 'Applied')),
+      v.status === 'ready' && !send ? h('p', { class: 'muted small' }, 'Approved. Send it from Shortlist on your computer, where the helper fills the form.') : null,
+      proof ? h('p', { class: 'proof-text small' }, icon('check', 'ico ico-xs'), h('span', null, 'The site confirmed it ' + timeAgo(Math.floor(proof.at / 1000)) + (proof.text ? ': "' + proof.text + '"' : '.'))) : null,
       h('div', { class: 'row-wrap' },
-        v.job.url ? h('a', { class: 'btn small', href: v.job.url, target: '_blank', rel: 'noopener' }, icon('link', 'ico ico-xs'), 'Job posting') : null,
+        send,
+        v.job.url ? h('a', { class: 'btn small', href: v.job.url, target: '_blank', rel: 'noopener' }, icon('link', 'ico ico-xs'), 'Job posting') : h('button', { class: 'btn small', onclick: () => linkSheet(v) }, icon('link', 'ico ico-xs'), 'Add the job link'),
         h('button', { class: 'btn small ghost', onclick: () => { ST.v = null; ST.result = null; ST.pane = 'cv'; nav('studio?tab=tailor'); } }, 'Another job'),
       ),
     ),
@@ -914,7 +968,7 @@ function renderSaved(body: HTMLElement): void {
     h('p', { class: 'muted' }, all.length + ' tailored CVs: ' + counts.applied + ' applied, ' + counts.ready + ' ready, ' + counts.draft + ' drafts.'),
     h('div', { class: 'saved-list' }, ...all.map((v) => h('article', { class: 'card saved-item' },
       h('div', { class: 'grow' },
-        h('div', { class: 'row-wrap' }, h('span', { class: 'tag ' + (v.status === 'applied' ? 'good' : v.status === 'ready' ? 'new' : '') }, v.status === 'applied' ? 'Applied' : v.status === 'ready' ? 'Ready' : 'Draft'), v.verified?.pdf ? h('span', { class: 'tag' }, 'PDF checked ' + v.verified.pdf) : null),
+        h('div', { class: 'row-wrap' }, h('span', { class: 'tag ' + (v.status === 'applied' ? 'good' : v.status === 'ready' ? 'new' : '') }, v.status === 'applied' ? 'Applied' : v.status === 'ready' ? 'Approved' : 'Draft'), v.verified?.pdf ? h('span', { class: 'tag' }, 'PDF checked ' + v.verified.pdf) : null),
         h('h3', null, v.job.title),
         h('p', { class: 'muted small' }, [v.job.company, 'updated ' + timeAgo(v.updatedAt)].filter(Boolean).join(', ')),
       ),

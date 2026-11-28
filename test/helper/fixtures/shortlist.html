@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shortlist (helper test page)</title></head>
+<body>
+<p>Stands in for Shortlist: it talks to the helper exactly like the app does.</p>
+<script>
+  const PAGE = 'shortlist-app';
+  const EXT = 'shortlist-helper';
+  window.PUSHES = [];
+  window.HELLO = null;
+  let seq = 0;
+  const waiting = new Map();
+  addEventListener('message', (e) => {
+    if (e.source !== window || !e.data || e.data.from !== EXT) return;
+    const d = e.data;
+    if (d.hello) window.HELLO = d.hello;
+    if (d.id && waiting.has(d.id)) {
+      waiting.get(d.id)(d.reply);
+      waiting.delete(d.id);
+    }
+    if (d.push) window.PUSHES.push(d.push);
+  });
+  window.ask = (msg, ms) => new Promise((resolve) => {
+    const id = ++seq;
+    const t = setTimeout(() => { waiting.delete(id); resolve(null); }, ms || 8000);
+    waiting.set(id, (v) => { clearTimeout(t); resolve(v); });
+    postMessage({ from: PAGE, id, msg }, location.origin);
+  });
+</script>
+</body>
+</html>

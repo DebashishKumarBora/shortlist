@@ -1,5 +1,5 @@
 // Shortlist dashboard: the app shell, shared state and navigation.
-import { h, icon, clear, toast } from './ui.ts';
+import { h, icon, clear, toast, closeSheets } from './ui.ts';
 import { store, type FilterSet, type SavedJob, type Stage, type WorkPrefs } from './store.ts';
 import { loadMeta, loadStats, loadLatest, loadFit, shardsFor, loadShards, rowsFor, type Meta, type Stats } from './data.ts';
 import { fitOf, type FitResult, type FitSummary } from '../core/fit.ts';
@@ -14,9 +14,17 @@ import { renderSettings, applyTheme } from './views/settings.ts';
 import { renderStudio } from './views/studio.ts';
 import { renderTracker } from './views/tracker.ts';
 import { renderCompany } from './views/company.ts';
+import { renderAdmin } from './views/admin.ts';
+import { renderApply } from './views/apply.ts';
+import { startHelper } from './helper.ts';
+import { renderAuth, renderWaiting, renderLoading } from './views/auth.ts';
 import { studioStore } from './studio-store.ts';
+import { studioReload } from './views/studio.ts';
+import { loadCloudConfig, session, setSession, isAdmin, me } from './cloud/api.ts';
+import { refreshMe } from './cloud/auth.ts';
+import { startSync, knownHere, onSync, syncState } from './cloud/sync.ts';
 
-export type RouteName = 'home' | 'jobs' | 'tracker' | 'studio' | 'ats' | 'company' | 'sources' | 'settings';
+export type RouteName = 'home' | 'jobs' | 'tracker' | 'apply' | 'studio' | 'ats' | 'company' | 'sources' | 'settings' | 'admin';
 
 export interface AppState {
   route: RouteName;
@@ -79,18 +87,27 @@ const TABS: { id: RouteName; label: string; short: string; icon: string; phone: 
   { id: 'home', label: 'For you', short: 'For you', icon: 'spark', phone: true },
   { id: 'jobs', label: 'Jobs', short: 'Jobs', icon: 'jobs', phone: true },
   { id: 'tracker', label: 'Tracker', short: 'Tracker', icon: 'board', phone: true },
+  { id: 'apply', label: 'Apply', short: 'Apply', icon: 'send', phone: false },
   { id: 'studio', label: 'CV studio', short: 'Studio', icon: 'studio', phone: true },
   { id: 'ats', label: 'My CV', short: 'My CV', icon: 'ats', phone: false },
   { id: 'sources', label: 'Sources', short: 'Sources', icon: 'sources', phone: false },
   { id: 'settings', label: 'Profile', short: 'Profile', icon: 'user', phone: true },
+  { id: 'admin', label: 'Admin', short: 'Admin', icon: 'users', phone: false },
 ];
 // Routes that are not tabs, and the tab that stays lit for them.
 const PARENT: Partial<Record<RouteName, RouteName>> = { company: 'jobs' };
+
+/** Whether this copy of Shortlist has accounts (a server address in cloud.json). */
+let cloudOn = false;
+export function cloudMode(): boolean {
+  return cloudOn;
+}
 
 let mainEl: HTMLElement;
 let sideEl: HTMLElement;
 let navEl: HTMLElement;
 let topSub: HTMLElement;
+let accountEl: HTMLElement | null = null;
 
 export function nav(to: string): void {
   if (location.hash !== '#/' + to) location.hash = '#/' + to;
@@ -100,7 +117,8 @@ export function nav(to: string): void {
 function parseHash(): { name: RouteName; params: URLSearchParams } {
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, query] = raw.split('?');
-  const name = (TABS.find((t) => t.id === path)?.id || (path === 'company' ? 'company' : 'home')) as RouteName;
+  let name = (TABS.find((t) => t.id === path)?.id || (path === 'company' ? 'company' : 'home')) as RouteName;
+  if (name === 'admin' && !isAdmin()) name = 'home';
   return { name, params: new URLSearchParams(query || '') };
 }
 
@@ -301,31 +319,86 @@ function frame(): void {
     );
   sideEl = h('nav', { class: 'side', 'aria-label': 'Main' },
     brand('Your job agent'),
-    ...TABS.map((t) => h('button', { class: 'side-tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), h('span', null, t.label), h('i', { class: 'side-count', 'data-count': t.id }))),
+    ...TABS.filter((t) => t.id !== 'admin' || isAdmin()).map((t) => h('button', { class: 'side-tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), h('span', null, t.label), h('i', { class: 'side-count', 'data-count': t.id }))),
     h('div', { class: 'side-foot' },
-      h('p', null, 'Your CV, facts and searches stay in this browser.'),
+      (accountEl = h('p', { class: 'side-account' })),
       h('a', { class: 'credit', href: 'https://debashishkumarbora.github.io/', target: '_blank', rel: 'noopener' }, 'Made by Debashish Kumar Bora'),
     ),
   );
+  paintAccount();
   const top = h('header', { class: 'top' }, brand('Your job agent'));
   mainEl = h('main', { class: 'main', id: 'main', tabindex: '-1' });
+  // A change that arrived from another device while you were typing shows once you leave the field.
+  mainEl.addEventListener('focusout', () => window.setTimeout(() => pendingPaint && softRender(), 60));
   navEl = h('nav', { class: 'nav', 'aria-label': 'Main' }, ...TABS.filter((t) => t.phone).map((t) => h('button', { class: 'tab', 'data-tab': t.id, onclick: () => nav(t.id) }, icon(t.icon), h('span', null, t.short))));
   app.appendChild(h('div', { class: 'frame' }, sideEl, h('div', { class: 'col' }, top, mainEl), navEl));
 }
 
-/** The count beside Tracker in the side bar: applications still in progress. */
+/** Who is signed in and whether everything has synced, at the foot of the side bar. */
+export function paintAccount(): void {
+  if (!accountEl) return;
+  if (!cloudOn) {
+    accountEl.textContent = 'Your CV, facts and searches stay in this browser.';
+    return;
+  }
+  const u = me();
+  const st = syncState();
+  const sync = st.status === 'offline' ? 'Offline, will sync later' : st.status === 'error' ? 'Sync paused' : st.status === 'syncing' || st.waiting ? 'Syncing' : st.lastSync ? 'Synced' : 'Connecting';
+  accountEl.replaceChildren(icon(st.status === 'offline' || st.status === 'error' ? 'alert' : 'cloud', 'ico ico-xs'), h('span', null, (u ? u.name + '. ' : '') + sync));
+  accountEl.className = 'side-account' + (st.status === 'offline' || st.status === 'error' ? ' warn' : '');
+}
+
+let pendingPaint = false;
+
+/** Repaints for changes from another device, unless you are typing or a sheet is open. */
+export function softRender(): void {
+  if (!mainEl) return;
+  const a = document.activeElement as HTMLElement | null;
+  if ((a && mainEl?.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || document.querySelector('.sheet-wrap')) {
+    pendingPaint = true;
+    return;
+  }
+  pendingPaint = false;
+  rerender();
+}
+
+/** Reads everything again after changes came from another device. */
+export function reloadFromStore(): void {
+  const workBefore = JSON.stringify(S.work);
+  S.filters = store.filters();
+  S.sets = store.sets();
+  S.activeSet = store.activeSet();
+  S.saved = store.saved();
+  S.hidden = new Set(store.hidden());
+  S.hiddenCo = new Set(store.hiddenCompanies());
+  S.work = store.work();
+  const cv = store.cv();
+  if ((cv?.at || 0) !== (S.cv?.at || 0)) {
+    S.cv = cv;
+    S.matchCache.clear();
+  }
+  studioReload();
+  if (!mainEl) return;
+  if (JSON.stringify(S.work) !== workBefore) refreshJobs(softRender);
+  else softRender();
+}
+
+/** The counts in the side bar: applications still in progress, and approved kits waiting to be sent. */
 function paintCounts(): void {
   const active = S.saved.filter((x) => x.stage === 'applied' || x.stage === 'interview' || x.stage === 'offer').length;
   const c = sideEl?.querySelector('[data-count="tracker"]');
   if (c) c.textContent = active ? String(active) : '';
+  const ready = studioStore.variants().filter((v) => v.status === 'ready').length;
+  const a = sideEl?.querySelector('[data-count="apply"]');
+  if (a) a.textContent = ready ? String(ready) : '';
 }
 
 export function rerender(): void {
   const lit = PARENT[S.route] || S.route;
   for (const el of [...Array.from(sideEl.querySelectorAll('[data-tab]')), ...Array.from(navEl.querySelectorAll('[data-tab]'))]) {
     const tab = (el as HTMLElement).dataset.tab;
-    // My CV and Sources live under Profile on phones.
-    const phoneParent = el.classList.contains('tab') && (S.route === 'sources' || S.route === 'ats') && tab === 'settings';
+    // My CV, Sources and Admin live under Profile on phones, and Apply under Tracker.
+    const phoneParent = el.classList.contains('tab') && (((S.route === 'sources' || S.route === 'ats' || S.route === 'admin') && tab === 'settings') || (S.route === 'apply' && tab === 'tracker'));
     if (tab === lit || phoneParent) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   }
@@ -345,10 +418,14 @@ export function rerender(): void {
   else if (S.route === 'company') renderCompany(view);
   else if (S.route === 'ats') renderAts(view);
   else if (S.route === 'sources') renderSources(view);
+  else if (S.route === 'admin') renderAdmin(view);
+  else if (S.route === 'apply') renderApply(view);
   else renderSettings(view);
 }
 
 function route(): void {
+  // A sheet belongs to the page it was opened on: going elsewhere, or swiping back, closes it.
+  closeSheets();
   const r = parseHash();
   const changed = r.name !== S.route;
   S.route = r.name;
@@ -360,9 +437,74 @@ function route(): void {
   }
 }
 
+/** With accounts: sign in first, wait for approval, or load your data on a new device. False when the app must not open. */
+async function gate(app: HTMLElement): Promise<boolean> {
+  if (!(await loadCloudConfig())) return true;
+  cloudOn = true;
+  const s = session();
+  if (!s || /^#\/reset\?/.test(location.hash)) {
+    await renderAuth(app);
+    return false;
+  }
+  const ended = (why: string) => {
+    if (why === 'blocked' || why === 'pending') renderWaiting(app, why);
+    else {
+      // The session ended (for example after 60 days away). Your data stays here until you sign in again.
+      setSession(null);
+      location.reload();
+    }
+  };
+  onSync({ remote: reloadFromStore, status: paintAccount, ended });
+  if (!knownHere()) {
+    renderLoading(app, 'Loading your data');
+    let status = s.user.status;
+    try {
+      const u = await refreshMe();
+      if (!u) {
+        setSession(null);
+        await renderAuth(app);
+        return false;
+      }
+      status = u.status;
+    } catch {
+      /* offline: the first sync will try again */
+    }
+    if (status !== 'active') {
+      renderWaiting(app, status === 'blocked' ? 'blocked' : 'pending');
+      return false;
+    }
+    await startSync();
+    return true;
+  }
+  if (s.user.status !== 'active') {
+    try {
+      const u = await refreshMe();
+      if (!u || u.status !== 'active') {
+        if (!u) {
+          setSession(null);
+          await renderAuth(app);
+        } else renderWaiting(app, u.status === 'blocked' ? 'blocked' : 'pending');
+        return false;
+      }
+    } catch {
+      renderWaiting(app, s.user.status === 'blocked' ? 'blocked' : 'pending');
+      return false;
+    }
+  }
+  // Known device: open straight away, check the account and sync in the background.
+  refreshMe()
+    .then((u) => {
+      if (!u) ended('signin');
+      else if (u.status !== 'active') ended(u.status);
+      else paintAccount();
+    })
+    .catch(() => {});
+  startSync();
+  return true;
+}
+
 async function boot(): Promise<void> {
   applyTheme(store.theme());
-  syncApplied();
   try {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(store.theme()));
   } catch {
@@ -371,9 +513,21 @@ async function boot(): Promise<void> {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
+  if (!(await gate(document.getElementById('app')!))) return;
+  reloadFromStore();
+  syncApplied();
   frame();
   window.addEventListener('hashchange', route);
   route();
+  // The Shortlist helper (browser extension), when it is installed in this browser.
+  startHelper({
+    change: () => (S.route === 'apply' || S.route === 'studio') && softRender(),
+    result: (r, isNew) => {
+      if (!isNew) return;
+      toast('Applied' + (r.company ? ' to ' + r.company : '') + '. The site confirmed it, and it is on your tracker.');
+      softRender();
+    },
+  });
   try {
     S.meta = await loadMeta();
     const [stats, fit] = await Promise.all([loadStats(), loadFit(), loadLatest()]);

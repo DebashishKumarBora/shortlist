@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply: Data Analyst | Northwind Careers</title>
+<meta property="og:site_name" content="Northwind">
+<style>
+  body { font-family: Georgia, serif; margin: 0; }
+  header { padding: 12px 24px; border-bottom: 1px solid #ddd; }
+  main { max-width: 680px; margin: 0 auto; padding: 24px; }
+  p.q { margin: 14px 0 4px; }
+  input, textarea, select { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+  .trap { position: absolute; left: -10000px; }
+</style>
+</head>
+<body>
+<header><form action="/jobs/search"><input name="keywords" placeholder="Keywords"> <input name="where" placeholder="Location"></form></header>
+<main>
+  <h1>Apply for Data Analyst</h1>
+  <p>Thank you for your interest in applying to Northwind. Please fill in the form below.</p>
+  <form method="GET" action="/generic/thanks" id="form">
+    <p class="q">Your name</p><input name="applicant_name" required>
+    <p class="q">E-mail address</p><input name="contact" type="email" required>
+    <p class="q">Mobile number</p><input name="mob">
+    <p class="q">City of residence</p><input name="town">
+    <p class="q">Total experience (in years)</p><input name="exp" type="number">
+    <p class="q">Current CTC</p><input name="cctc">
+    <p class="q">Expected CTC</p><input name="ectc">
+    <p class="q">Upload your CV</p><input name="cv" type="file">
+    <div class="trap"><label>Leave this field empty <input name="hp_field" tabindex="-1"></label></div>
+    <p class="q">Anything else?</p><textarea name="extra" rows="3"></textarea>
+    <button type="submit">Send application</button>
+  </form>
+</main>
+<script src="/fixtures/kit.js"></script>
+<script>
+  for (const n of ['applicant_name', 'contact', 'mob', 'town', 'exp', 'cctc', 'ectc', 'hp_field', 'extra', 'keywords', 'where']) bindValue(document.querySelector('[name="' + n + '"]'), n);
+  bindFile(document.querySelector('[name="cv"]'), 'cv');
+</script>
+</body>
+</html>

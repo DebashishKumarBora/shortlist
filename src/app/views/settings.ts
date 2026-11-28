@@ -1,10 +1,16 @@
 // Profile: your CV, where you work, how the app looks, your data and what is coming next.
 import { h, icon, toast, sheet, ring, timeAgo } from '../ui.ts';
-import { S, rerender, refreshJobs, nav, setCv } from '../main.ts';
+import { S, rerender, refreshJobs, nav, setCv, cloudMode, paintAccount } from '../main.ts';
+import { me, setSession, CloudError } from '../cloud/api.ts';
+import { changePassword, deleteAccount, renameMe, checkPassword } from '../cloud/auth.ts';
+import { syncState, flush, wipePersonal } from '../cloud/sync.ts';
+import { signOut } from './auth.ts';
 import { store } from '../store.ts';
 import { openWorkSheet, countryName } from './work.ts';
 import { cvJob, importCv } from '../cv.ts';
 import { uploadZone, progressCard } from './upload.ts';
+import { installCard } from '../install.ts';
+import { helperVersion } from '../helper.ts';
 
 export function applyTheme(t: string): void {
   const dark = t === 'dark' || (t === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
@@ -40,12 +46,131 @@ function cvSection(): HTMLElement {
   );
 }
 
+function accountCard(): HTMLElement | null {
+  const u = me();
+  if (!cloudMode() || !u) return null;
+  const st = syncState();
+  const syncText = st.status === 'offline'
+    ? 'Offline. ' + (st.waiting ? st.waiting + (st.waiting === 1 ? ' change waits' : ' changes wait') + ' to sync.' : 'Changes sync when you are back online.')
+    : st.status === 'error' ? st.message || 'Sync paused for a moment.'
+      : st.waiting ? st.waiting + (st.waiting === 1 ? ' change' : ' changes') + ' syncing now.'
+        : st.lastSync ? 'Everything synced ' + timeAgo(Math.floor(st.lastSync / 1000)) + '.' : 'Connecting to your account.';
+  const nameIn = h('input', { class: 'input', value: u.name, maxlength: '60', 'aria-label': 'Your name', onchange: async () => {
+    const v = nameIn.value.trim();
+    if (!v || v === u.name) return;
+    try {
+      await renameMe(v);
+      paintAccount();
+      toast('Name saved');
+    } catch (e) {
+      toast(e instanceof CloudError ? e.message : 'The name could not be saved.');
+    }
+  } }) as HTMLInputElement;
+  return h('section', { class: 'card account-card' },
+    h('div', { class: 'card-head' }, h('h2', null, 'Account'), u.role === 'admin' ? h('span', { class: 'tag good' }, 'Admin') : null),
+    h('div', { class: 'acct-row' },
+      h('span', { class: 'admin-av lg' }, u.name.split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() || '').join('')),
+      h('div', { class: 'grow' }, h('b', null, u.name), h('span', { class: 'muted small break' }, u.email)),
+    ),
+    h('p', { class: 'sync-line' + (st.status === 'offline' || st.status === 'error' ? ' warn' : '') }, icon(st.status === 'offline' || st.status === 'error' ? 'alert' : 'cloud', 'ico ico-sm'), h('span', null, syncText + ' Your data is the same on every device you sign in on.')),
+    h('label', { class: 'field' }, h('span', null, 'Your name'), nameIn),
+    h('div', { class: 'row-wrap' },
+      u.role === 'admin' ? h('button', { class: 'btn primary', onclick: () => nav('admin') }, icon('users'), 'Admin') : null,
+      h('button', { class: 'btn', onclick: passwordSheet }, icon('key'), 'Change password'),
+      h('button', { class: 'btn', onclick: signOutFlow }, icon('logout'), 'Sign out'),
+      u.role === 'admin' ? null : h('button', { class: 'btn ghost', onclick: deleteSheet }, icon('trash'), 'Delete account'),
+    ),
+  );
+}
+
+async function signOutFlow(): Promise<void> {
+  toast('Saving your last changes');
+  if (await flush()) return signOut();
+  const n = syncState().waiting;
+  const s = sheet('Sign out with changes unsynced?');
+  s.body.append(
+    h('p', null, n + (n === 1 ? ' change has' : ' changes have') + ' not reached your account yet, probably because you are offline. If you sign out now, ' + (n === 1 ? 'it is' : 'they are') + ' lost.'),
+    h('div', { class: 'row-end' },
+      h('button', { class: 'btn primary', onclick: () => s.close() }, 'Stay signed in'),
+      h('button', { class: 'btn ghost', onclick: () => signOut() }, 'Sign out anyway'),
+    ),
+  );
+}
+
+function passwordSheet(): void {
+  const s = sheet('Change password');
+  const cur = h('input', { class: 'input', type: 'password', autocomplete: 'current-password', 'aria-label': 'Current password' }) as HTMLInputElement;
+  const next = h('input', { class: 'input', type: 'password', autocomplete: 'new-password', 'aria-label': 'New password' }) as HTMLInputElement;
+  const again = h('input', { class: 'input', type: 'password', autocomplete: 'new-password', 'aria-label': 'New password again' }) as HTMLInputElement;
+  const err = h('p', { class: 'form-error', role: 'alert' });
+  const btn = h('button', { class: 'btn primary', onclick: async () => {
+    err.textContent = '';
+    const bad = checkPassword(next.value);
+    if (bad) return void (err.textContent = bad);
+    if (next.value !== again.value) return void (err.textContent = 'The two new passwords are not the same.');
+    (btn as HTMLButtonElement).disabled = true;
+    btn.textContent = 'Saving';
+    try {
+      await changePassword(cur.value, next.value);
+      s.close();
+      toast('Password changed. Your other devices sign in again.');
+    } catch (e) {
+      err.textContent = e instanceof CloudError ? e.message : 'The password could not be changed.';
+      (btn as HTMLButtonElement).disabled = false;
+      btn.textContent = 'Save new password';
+    }
+  } }, 'Save new password');
+  s.body.append(
+    h('label', { class: 'field' }, h('span', null, 'Current password'), cur),
+    h('label', { class: 'field' }, h('span', null, 'New password'), next, h('small', { class: 'muted' }, 'At least 8 characters.')),
+    h('label', { class: 'field' }, h('span', null, 'New password again'), again),
+    err,
+    h('div', { class: 'row-end' }, h('button', { class: 'btn ghost', onclick: () => s.close() }, 'Cancel'), btn),
+  );
+  cur.focus();
+}
+
+function deleteSheet(): void {
+  const s = sheet('Delete your account?');
+  const pw = h('input', { class: 'input', type: 'password', autocomplete: 'current-password', 'aria-label': 'Your password' }) as HTMLInputElement;
+  const err = h('p', { class: 'form-error', role: 'alert' });
+  s.body.append(
+    h('p', null, 'This deletes your account and everything in it, on every device: CV results, facts, tailored CVs and tracker. It cannot be undone. Download your data first if you want a copy.'),
+    h('label', { class: 'field' }, h('span', null, 'Your password'), pw),
+    err,
+    h('div', { class: 'row-end' },
+      h('button', { class: 'btn ghost', onclick: () => s.close() }, 'Keep my account'),
+      h('button', { class: 'btn danger', onclick: async () => {
+        err.textContent = '';
+        try {
+          await deleteAccount(pw.value);
+          wipePersonal();
+          setSession(null);
+          location.reload();
+        } catch (e) {
+          err.textContent = e instanceof CloudError ? e.message : 'The account could not be deleted.';
+        }
+      } }, icon('trash'), 'Delete account'),
+    ),
+  );
+  pw.focus();
+}
+
 export function renderSettings(view: HTMLElement): void {
   const theme = store.theme();
   const seg = (v: string, label: string, ico: string) => h('button', { class: 'seg' + (theme === v ? ' on' : ''), 'aria-pressed': theme === v ? 'true' : 'false', onclick: () => { store.setTheme(v); applyTheme(v); rerender(); } }, icon(ico, 'ico ico-xs'), label);
   view.append(
-    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Profile'), h('p', { class: 'muted' }, 'Your CV, where you work and how Shortlist looks. Everything stays in this browser.'))),
+    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Profile'), h('p', { class: 'muted' }, cloudMode() ? 'Your account, your CV, where you work and how Shortlist looks.' : 'Your CV, where you work and how Shortlist looks. Everything stays in this browser.'))),
+    accountCard() || h('span', { hidden: true }),
+    installCard() || h('span', { hidden: true }),
     cvSection(),
+    h('section', { class: 'card' },
+      h('div', { class: 'card-head' }, h('h2', null, 'Apply with the helper'), helperVersion() ? h('span', { class: 'tag good' }, 'Connected') : null),
+      h('p', { class: 'muted' }, helperVersion()
+        ? 'The Shortlist helper is in this browser. It fills application forms from your approved kits, and you press Submit.'
+        : 'Approve kits on any device. The free Shortlist helper for Chrome or Edge on your computer fills each application form from your kit, and you press Submit.'),
+      h('div', { class: 'row-wrap' }, h('button', { class: 'btn', onclick: () => nav('apply') }, icon('send'), 'Open Apply')),
+    ),
     h('section', { class: 'card' },
       h('h2', null, 'Where you can work'),
       h('p', { class: 'muted' }, S.work?.countries.length
@@ -74,7 +199,9 @@ export function renderSettings(view: HTMLElement): void {
     ),
     h('section', { class: 'card' },
       h('h2', null, 'Your data'),
-      h('p', { class: 'muted' }, 'Your CV results, facts, tailored CVs, tracker, searches and hidden jobs live only in this browser. There is no account and no server copy. To move them to another phone or computer, download your data here and import it there. Your CV file itself is not in the backup: add it again on the new device.'),
+      h('p', { class: 'muted' }, cloudMode()
+        ? 'Your CV results, facts, tailored CVs, tracker, searches and hidden jobs are saved to your account and sync to every device you sign in on. The admin sees your name, email and how many items you saved, never what is in them. Download a copy any time.'
+        : 'Your CV results, facts, tailored CVs, tracker, searches and hidden jobs live only in this browser. There is no account and no server copy. To move them to another phone or computer, download your data here and import it there. Your CV file itself is not in the backup: add it again on the new device.'),
       h('div', { class: 'row-wrap' },
         h('button', { class: 'btn', onclick: () => {
           const blob = new Blob([JSON.stringify(store.exportAll(), null, 2)], { type: 'application/json' });
@@ -94,7 +221,7 @@ export function renderSettings(view: HTMLElement): void {
             toast((err as Error).message || 'That file could not be read.');
           }
         } })),
-        h('button', { class: 'btn danger', onclick: () => {
+        cloudMode() ? null : h('button', { class: 'btn danger', onclick: () => {
           const s = sheet('Delete everything?');
           s.body.append(
             h('p', null, 'This removes your CV results, facts, tailored CVs, tracker, saved searches and hidden jobs from this browser. It cannot be undone.'),
@@ -112,7 +239,8 @@ export function renderSettings(view: HTMLElement): void {
         step(true, 'Phase 1: Job Radar and ATS check', 'Hourly search across company career sites, filters, saved searches, and a CV check that reads like strict, standard and smart parsers.'),
         step(true, 'Phase 2: CV studio', 'A tailored CV and cover letter for each job, written only from facts you confirm, with a truth check, a visible diff and files proven to read cleanly.'),
         step(true, 'For you', 'Your match on every job with the reason, today’s top 10, company pages, a tracker for every application and a one-tap apply kit.'),
-        step(false, 'Phase 3: Apply with approval', 'A browser extension fills applications on company career sites such as Workday, Greenhouse and Lever. You approve each one, and every application keeps a screenshot as proof. LinkedIn and Naukri jobs stay manual: those sites ban automated applying.'),
+        step(true, 'Phase 3: Apply with approval', 'You approve each kit on any device. The Shortlist helper fills the form on Greenhouse, Lever, Ashby, Workable, Workday and most company career sites, you press Submit, and the site’s confirmation is kept as proof. LinkedIn and Naukri jobs stay manual: those sites ban automated applying.'),
+        step(true, 'Accounts and sync', 'Your own sign-in, the same data on your phone and computer, invite-only for friends, and a Home Screen app on iPhone.'),
         step(false, 'Phase 4: Recruiter outreach', 'A few personal emails from your own Gmail, approved one by one, with a shared do-not-contact list.'),
         step(false, 'Phase 5: Interviews and insights', 'Interview prep packs, and which CV versions and sites actually win interviews.'),
       ),
@@ -120,7 +248,7 @@ export function renderSettings(view: HTMLElement): void {
     h('section', { class: 'card' },
       h('h2', null, 'About'),
       h('p', null, 'Shortlist reads public job feeds that companies publish for their own career pages, and links back to the original posting. Listings from job boards are credited with a link to each original.'),
-      h('p', { class: 'muted' }, 'Version 0.3. ', h('a', { href: 'https://debashishkumarbora.github.io/', target: '_blank', rel: 'noopener' }, 'Made by Debashish Kumar Bora'), '.'),
+      h('p', { class: 'muted' }, 'Version 0.4. ', h('a', { href: 'https://debashishkumarbora.github.io/', target: '_blank', rel: 'noopener' }, 'Made by Debashish Kumar Bora'), '.'),
     ),
   );
 }

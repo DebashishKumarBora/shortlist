@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Labs Careers</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px; }
+  [data-automation-id^="formField"] { display: grid; gap: 4px; margin: 12px 0; }
+  button[aria-haspopup="listbox"] { text-align: left; padding: 6px 8px; border: 1px solid #999; border-radius: 4px; background: #fff; font: inherit; min-width: 240px; }
+  .popup { position: fixed; left: 40px; top: 120px; background: #fff; border: 1px solid #999; z-index: 9; min-width: 260px; }
+  .popup [role="option"] { padding: 6px 10px; cursor: pointer; }
+  input, select { font: inherit; padding: 6px 8px; }
+  .steps { color: #666; }
+</style>
+</head>
+<body>
+<main id="root"></main>
+<script src="/fixtures/kit.js"></script>
+<script>
+  const root = document.getElementById('root');
+  const field = (id, label, control) => '<div data-automation-id="formField-' + id + '"><label for="' + id + '">' + label + '</label>' + control + '</div>';
+  const STEPS = {
+    start: () => '<h2>Start Your Application</h2><p>Senior Analyst, Bengaluru, India</p><button type="button" data-automation-id="autofillWithResume">Autofill with Resume</button> <button type="button" data-automation-id="applyManually" onclick="go(\'signin\')">Apply Manually</button>',
+    signin: () => '<h2>Sign In</h2><form id="f" onsubmit="event.preventDefault(); go(\'info\')">' +
+      field('signin-email', 'Email Address*', '<input id="signin-email" type="text" data-automation-id="email">') +
+      field('signin-password', 'Password*', '<input id="signin-password" type="password" data-automation-id="password">') +
+      '<button type="submit" data-automation-id="signInSubmitButton">Sign In</button></form>',
+    info: () => '<p class="steps">My Information</p><h2>My Information</h2><form id="f" onsubmit="event.preventDefault(); go(\'experience\')">' +
+      field('source', 'How Did You Hear About Us?*', '<button id="source" data-automation-id="source"></button>') +
+      '<fieldset data-automation-id="formField-previousWorker"><legend>Have you previously worked for Acme Labs?*</legend><label><input type="radio" name="previousWorker" value="Yes"> Yes</label> <label><input type="radio" name="previousWorker" value="No"> No</label></fieldset>' +
+      field('country', 'Country*', '<button id="country" data-automation-id="countryDropdown"></button>') +
+      field('legalNameSection_firstName', 'First Name*', '<input id="legalNameSection_firstName" data-automation-id="legalNameSection_firstName" aria-required="true">') +
+      field('legalNameSection_lastName', 'Last Name*', '<input id="legalNameSection_lastName" data-automation-id="legalNameSection_lastName" aria-required="true">') +
+      field('addressSection_city', 'City*', '<input id="addressSection_city" data-automation-id="addressSection_city" aria-required="true">') +
+      field('email', 'Email', '<input id="email" data-automation-id="email">') +
+      field('phone-device-type', 'Phone Device Type*', '<button id="phone-device-type" data-automation-id="phone-device-type"></button>') +
+      field('countryPhoneCode', 'Country Phone Code*', '<button id="countryPhoneCode" data-automation-id="countryPhoneCode"></button>') +
+      field('phone-number', 'Phone Number*', '<input id="phone-number" data-automation-id="phone-number" aria-required="true">') +
+      '<button type="submit" data-automation-id="bottom-navigation-next-button">Save and Continue</button></form>',
+    experience: () => '<p class="steps">My Experience</p><h2>My Experience</h2><form id="f" onsubmit="event.preventDefault(); go(\'questions\')">' +
+      '<section><h3>Resume/CV</h3><div data-automation-id="file-upload-drop-zone"><p>Drop file here</p><button type="button">Select files</button><input type="file" id="resume" data-automation-id="file-upload-input-ref" style="display:none"></div></section>' +
+      field('linkedin', 'LinkedIn', '<input id="linkedin" data-automation-id="linkedinQuestion">') +
+      '<button type="submit" data-automation-id="bottom-navigation-next-button">Save and Continue</button></form>',
+    questions: () => '<p class="steps">Application Questions</p><h2>Application Questions</h2><form id="f" onsubmit="event.preventDefault(); go(\'voluntary\')">' +
+      field('qa1', 'Are you legally authorized to work in the country where this job is located?*', '<button id="qa1"></button>') +
+      field('qa2', 'Will you now, or in the future, require sponsorship for employment visa status?*', '<button id="qa2"></button>') +
+      field('qa3', 'What are your salary expectations?*', '<input id="qa3">') +
+      field('qa4', 'Phone Device Type', '<button id="qa4"></button>') +
+      '<button type="submit" data-automation-id="bottom-navigation-next-button">Save and Continue</button></form>',
+    voluntary: () => '<p class="steps">Voluntary Disclosures</p><h2>Voluntary Disclosures</h2><form id="f" onsubmit="event.preventDefault(); go(\'review\')">' +
+      field('gender', 'Gender', '<button id="gender"></button>') +
+      field('ethnicity', 'Ethnicity', '<button id="ethnicity"></button>') +
+      field('veteran', 'Veteran Status', '<button id="veteran"></button>') +
+      '<div data-automation-id="formField-agreementCheckbox"><label><input type="checkbox" id="terms"> Yes, I have read and consent to the terms and conditions*</label></div>' +
+      '<button type="submit" data-automation-id="bottom-navigation-next-button">Save and Continue</button></form>',
+    review: () => '<p class="steps">Review</p><h2>Review</h2><p>Check your application before you submit it.</p><button type="button" data-automation-id="bottom-navigation-next-button" onclick="go(\'done\')">Submit</button>',
+    done: () => '<h2>Application Submitted</h2><p>Thank you for applying. You can track your application in your candidate home.</p>',
+  };
+  function go(step) {
+    window.STEP = step;
+    root.innerHTML = STEPS[step]();
+    const $ = (id) => document.getElementById(id);
+    if (step === 'info') {
+      listbox($('source'), 'source', ['Company Website', 'LinkedIn', 'Referral', 'Job Board']);
+      listbox($('country'), 'country', ['India', 'United Kingdom', 'United States of America']);
+      listbox($('phone-device-type'), 'deviceType', ['Mobile', 'Home', 'Work']);
+      listbox($('countryPhoneCode'), 'phoneCode', ['India (+91)', 'Indonesia (+62)', 'United Kingdom (+44)', 'United States of America (+1)']);
+      bindRadios('previousWorker', 'previousWorker');
+      for (const id of ['legalNameSection_firstName', 'legalNameSection_lastName', 'addressSection_city', 'email', 'phone-number']) bindValue($(id), id);
+    } else if (step === 'experience') {
+      bindFile($('resume'), 'resume');
+      bindValue($('linkedin'), 'linkedin');
+    } else if (step === 'questions') {
+      listbox($('qa1'), 'qa1', ['Yes', 'No']);
+      listbox($('qa2'), 'qa2', ['Yes', 'No']);
+      listbox($('qa4'), 'qa4', ['Mobile', 'Home', 'Work']);
+      bindValue($('qa3'), 'qa3');
+    } else if (step === 'voluntary') {
+      listbox($('gender'), 'gender', ['Male', 'Female', 'I do not wish to answer']);
+      listbox($('ethnicity'), 'ethnicity', ['Asian', 'White', 'I do not wish to answer']);
+      listbox($('veteran'), 'veteran', ['I am not a veteran', 'I am a veteran', 'I do not wish to answer']);
+      bindCheck($('terms'), 'terms');
+    }
+  }
+  go('start');
+</script>
+</body>
+</html>

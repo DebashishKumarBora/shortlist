@@ -7,6 +7,7 @@ import { rowById, detailOf } from '../data.ts';
 import { openJob } from './detail.ts';
 import { companyMark } from './cards.ts';
 import { studioStore } from '../studio-store.ts';
+import { applyStrip } from './apply.ts';
 
 export const STAGES: { id: Stage; label: string; hint: string; verb: string }[] = [
   { id: 'saved', label: 'Saved', hint: 'Jobs you bookmarked', verb: 'Saved' },
@@ -41,6 +42,8 @@ export function renderTracker(view: HTMLElement): void {
       h('button', { class: 'btn', onclick: addSheet }, icon('plus'), 'Add a job'),
     ),
   );
+  const strip = applyStrip();
+  if (strip) view.append(strip);
   if (!all.length) {
     view.append(h('section', { class: 'card track-empty' },
       h('div', { class: 'cta-icon' }, icon('board')),

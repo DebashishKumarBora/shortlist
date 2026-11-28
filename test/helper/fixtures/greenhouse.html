@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Application for Data Analyst at Acme Labs</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+  header { padding: 10px 24px; background: #f4f4f4; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px; }
+  .field { display: grid; gap: 4px; margin: 14px 0; }
+  .select__control { position: relative; border: 1px solid #bbb; border-radius: 6px; padding: 6px 8px; display: flex; gap: 6px; align-items: center; min-height: 22px; }
+  .select__control input { border: 0; outline: 0; font: inherit; flex: 1; min-width: 2px; }
+  .menu { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #bbb; z-index: 5; }
+  .select__option { padding: 6px 8px; cursor: pointer; }
+  input, textarea, select { font: inherit; padding: 6px 8px; }
+  .eeo { border-top: 1px solid #ddd; margin-top: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <form role="search" action="/search"><input name="q" placeholder="Search jobs" aria-label="Search jobs"> <input name="location" aria-label="Location" placeholder="Location"></form>
+  </nav>
+</header>
+<main id="app">
+  <h1>Data Analyst</h1>
+  <p>Acme Labs. Bengaluru, India.</p>
+  <form id="application-form" novalidate>
+    <div class="field"><label id="first_name-label" for="first_name">First Name<span aria-hidden="true">*</span></label><input id="first_name" name="first_name" aria-required="true" autocomplete="off"></div>
+    <div class="field"><label for="last_name">Last Name*</label><input id="last_name" name="last_name" aria-required="true"></div>
+    <div class="field"><label for="preferred_name">Preferred First Name</label><input id="preferred_name" name="preferred_name"></div>
+    <div class="field"><label for="email">Email*</label><input id="email" name="email" type="email" aria-required="true"></div>
+    <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div>
+    <div class="field"><label id="country-label" for="country">Country*</label><div class="select__control"><div class="single-value"></div><input id="country" aria-labelledby="country-label"></div></div>
+    <div class="field"><label id="loc-label" for="candidate-location">Location (City)*</label><div class="select__control"><div class="single-value"></div><input id="candidate-location" aria-labelledby="loc-label"></div></div>
+    <div class="field"><label id="resume-label">Resume/CV*</label><div class="upload"><button type="button" onclick="document.getElementById('resume').click()">Attach</button><input type="file" id="resume" accept=".pdf,.doc,.docx,.txt,.rtf" style="display:none" aria-labelledby="resume-label"></div></div>
+    <div class="field"><label id="cover-label">Cover Letter</label><div class="upload"><button type="button">Attach</button><input type="file" id="cover_letter" accept=".pdf,.doc,.docx,.txt,.rtf" style="display:none" aria-labelledby="cover-label"></div></div>
+    <div class="field"><label for="q_linkedin">LinkedIn Profile</label><input id="q_linkedin" name="question_1"></div>
+    <div class="field"><label for="q_web">Website</label><input id="q_web" name="question_2"></div>
+    <div class="field"><label id="q3-label" for="q3">Are you legally authorized to work in India?*</label><div class="select__control"><div class="single-value"></div><input id="q3" aria-labelledby="q3-label"></div></div>
+    <div class="field"><label id="q4-label" for="q4">Will you now or in the future require sponsorship for employment visa status?*</label><div class="select__control"><div class="single-value"></div><input id="q4" aria-labelledby="q4-label"></div></div>
+    <div class="field"><label id="q4b-label" for="q4b">Are you legally authorized to work in the United States?</label><div class="select__control"><div class="single-value"></div><input id="q4b" aria-labelledby="q4b-label"></div></div>
+    <div class="field"><label for="q5">What is your notice period?*</label><input id="q5" name="question_5"></div>
+    <div class="field"><label for="q6">Expected annual compensation*</label><input id="q6" name="question_6"></div>
+    <div class="field"><label for="q7">How did you hear about this job?</label><select id="q7"><option value="">Select...</option><option>LinkedIn</option><option>Company website</option><option>Referral</option><option>Other</option></select></div>
+    <div class="field"><label for="q8">Why do you want to work at Acme Labs?*</label><textarea id="q8" rows="4"></textarea></div>
+    <div class="field"><label for="q9">How many years of experience do you have with SQL?*</label><input id="q9"></div>
+    <div class="field"><label for="q10">Passport number</label><input id="q10"></div>
+    <div class="field"><label for="q11">Employee ID at your current company</label><input id="q11"></div>
+    <section class="eeo">
+      <h2>Voluntary Self-Identification</h2>
+      <div class="field"><label for="gender">Gender</label><select id="gender"><option value="">Select...</option><option>Male</option><option>Female</option><option>Decline to self-identify</option></select></div>
+      <div class="field"><label for="hispanic">Are you Hispanic/Latino?</label><select id="hispanic"><option value="">Select...</option><option>Yes</option><option>No</option><option>Decline to self-identify</option></select></div>
+      <div class="field"><label for="veteran">Veteran Status</label><select id="veteran"><option value="">Select...</option><option>I am not a protected veteran</option><option>I identify as a protected veteran</option></select></div>
+      <div class="field"><label for="disability">Disability Status</label><select id="disability"><option value="">Select...</option><option>Yes, I have a disability</option><option>No, I do not have a disability</option></select></div>
+    </section>
+    <div class="field"><label><input type="checkbox" id="consent"> I consent to Acme Labs storing my data for this application.</label></div>
+    <p id="errors" role="alert"></p>
+    <button type="submit">Submit application</button>
+  </form>
+</main>
+<script src="/fixtures/kit.js"></script>
+<script>
+  for (const id of ['first_name', 'last_name', 'preferred_name', 'email', 'phone', 'q_linkedin', 'q_web', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'gender', 'hispanic', 'veteran', 'disability']) bindValue(document.getElementById(id), id);
+  for (const n of document.querySelectorAll('header input')) bindValue(n, 'search_' + n.name);
+  bindFile(document.getElementById('resume'), 'resume');
+  bindFile(document.getElementById('cover_letter'), 'cover_letter');
+  bindCheck(document.getElementById('consent'), 'consent');
+  const box = (id) => document.getElementById(id).closest('.select__control');
+  combo(box('country'), 'country', ['Canada', 'India', 'Indonesia', 'United Kingdom', 'United States']);
+  combo(box('candidate-location'), 'location', ['Bengaluru, Karnataka, India', 'Bengaluru Rural, Karnataka, India', 'Mumbai, Maharashtra, India'], { delay: 350, free: true });
+  combo(box('q3'), 'q3', ['Yes', 'No']);
+  combo(box('q4'), 'q4', ['Yes', 'No']);
+  combo(box('q4b'), 'q4b', ['Yes', 'No']);
+  submitWhen(document.getElementById('application-form'), ['first_name', 'last_name', 'email', 'country', 'location', 'resume', 'q3', 'q4', 'q5', 'q6', 'q8', 'q9', 'consent'], () => {
+    history.pushState(null, '', location.pathname.replace(/\/$/, '') + '/confirmation');
+    document.getElementById('app').innerHTML = '<div class="confirm"><h1>Thank you for applying.</h1><p>Your application to Acme Labs has been received. We will review it and get back to you.</p></div>';
+  });
+</script>
+</body>
+</html>

@@ -15,6 +15,7 @@ import { jobCard, companyMark } from './cards.ts';
 import { buildFeed, digest, feedReady, loadFeed, type Feed } from '../feed.ts';
 import { cvJob } from '../cv.ts';
 import { uploadZone, progressCard } from './upload.ts';
+import { installTip } from '../install.ts';
 
 let waiting = false;
 
@@ -31,6 +32,8 @@ export function renderHome(view: HTMLElement): void {
   if (meta.sample) {
     view.append(h('div', { class: 'notice info slim' }, icon('info'), h('div', null, h('b', null, 'Sample data. '), 'Made-up companies so you can try everything. The hourly crawl on GitHub replaces them with real jobs.')));
   }
+  const tip = installTip();
+  if (tip) view.append(tip);
   if (!S.work) view.append(workAsk());
   const ready = feedReady();
   if (!ready && !waiting) {
