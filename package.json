@@ -1,11 +1,11 @@
 {
   "name": "shortlist",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "Debashish Kumar Bora",
-  "description": "Shortlist 0.3: Job Radar finds jobs across thousands of company career sites every hour and shows the ones you can apply to; For you ranks every job against your CV with the reason it fits; the tracker follows every application; the CV studio makes a truthful tailored CV, cover letter and recruiter email for each job in one tap. Free on GitHub Actions and GitHub Pages.",
+  "description": "Shortlist 0.4: Job Radar finds jobs across thousands of company career sites every hour; For you ranks every job against your CV with the reason it fits; the CV studio makes a truthful tailored CV and cover letter for each job; the Shortlist helper fills the application on the company's site after you approve it, and saves proof when the site confirms; accounts sync your phone and computer. Free on GitHub Actions, GitHub Pages and Cloudflare's free plan.",
   "homepage": "https://debashishkumarbora.github.io/shortlist/",
   "repository": {
     "type": "git",
@@ -22,6 +22,9 @@
     "dev": "npm run build && npm run sample && node scripts/serve.mjs",
     "test": "node scripts/gen-kb.mjs && node scripts/run-tests.mjs",
     "e2e": "node test/e2e/app.e2e.mjs",
+    "e2e:apply": "node test/e2e/apply.e2e.mjs",
+    "e2e:accounts": "node test/e2e/accounts.e2e.mjs",
+    "test:helper": "node test/helper/helper.e2e.mjs",
     "eval": "node scripts/gen-kb.mjs && tsx scripts/ats-eval.ts",
     "test:cvs": "node scripts/make-test-cvs.mjs",
     "typecheck": "node scripts/gen-kb.mjs && tsc -p tsconfig.json",

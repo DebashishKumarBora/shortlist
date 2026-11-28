@@ -1,14 +1,31 @@
 # Shortlist
 
-**An AI job agent, built in phases. Version 0.3 is live: add your CV once and every job you can apply to is ranked for you with the reason it fits, today's top 10 waits on the first screen, a tracker follows every application, and one tap makes a truthful tailored CV, cover letter and recruiter email for any job.**
+**An AI job agent, built in phases. Version 0.4 is live: approve a tailored application on your phone, and the Shortlist helper fills the company's form on your computer while you check it and press Submit. Every confirmed application lands on your tracker with the site's own words as proof. Friends get their own sign-in, and Shortlist opens from your iPhone's Home Screen like an app.**
 
-Free to run: the crawler runs on GitHub Actions and the dashboard is hosted on GitHub Pages. Your CV, your facts and your tailored CVs never leave your browser.
+Free to run: the crawler runs on GitHub Actions, the dashboard is hosted on GitHub Pages, and the optional accounts server runs on Cloudflare's free plan. Without accounts, your CV, your facts and your tailored CVs never leave your browser.
 
 Live dashboard: https://debashishkumarbora.github.io/shortlist/
 
 ---
 
 ## What it does
+
+### Apply with approval (new in 0.4)
+- **You approve, the helper fills, you submit.** Approve a kit on any device. On your computer, the Shortlist helper (a free Chrome or Edge extension) opens the job's application form and fills it from that kit: your details, the tailored CV and cover letter as PDF files, and your saved answers. It never presses Submit.
+- **Works where applications actually happen:** Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee forms, Workday's step by step forms after you sign in there, forms embedded in a company's own careers page, and most plain company forms. "Fill this page" in the toolbar fills any other application with your details.
+- **Fills like a careful person would:** dropdowns that only accept a choice from their own list, yes or no buttons, city suggestions, phone country codes, salary and notice period questions, year ranges and degree levels. It reads each question's own label, so a box that asks for years with one tool is left for you instead of getting your total years.
+- **Never answers for you on what is yours:** gender, race, ethnicity, disability, veteran status and similar questions, consent boxes and passwords are always left to you. A work rights question about a country you did not answer for is left too, and so are hidden trap fields that spam filters use.
+- **A panel on the page says what happened:** what it filled, what to check (such as pay in the site's currency) and what only you can answer, with Go to buttons.
+- **Proof when the site confirms:** the helper waits for the site's own confirmation, saves its words, the page address, the time and a screenshot, then moves the job to Applied in Shortlist. A form that only "thanks you for your interest" before you submit never counts.
+- **It learns:** answer a new question once on any form and the helper fills it on the next form that asks the same.
+- **Make kits in bulk:** the Apply page makes kits for your top picks in one tap, truth checked, ready for you to approve.
+- LinkedIn and Naukri jobs stay manual: those sites ban automated applying.
+
+### Accounts and your phone (new in 0.4)
+- **Your own sign-in, synced:** an email and password, and the same CV results, facts, kits, tracker and searches on your phone and your computer.
+- **Invite only:** the admin sends invite links, or approves people who ask. The admin can pause or remove an account and make a password reset link, and sees counts only, never what anyone saved.
+- **Passwords never leave your device as typed:** the browser turns your password into a key with 600,000 rounds of PBKDF2 first, and the server stores only a salted hash of that.
+- **On your Home Screen:** add Shortlist from Safari on iPhone and it opens full screen from its own icon, signed in and in sync. Profile shows the three taps it takes.
 
 ### For you (new in 0.3)
 - **Your CV, read in seconds, step by step:** the file, then your roles, skills and years, then the jobs you can apply to, then every job scored. Each step ticks when its work is really done.
@@ -111,6 +128,8 @@ Your browser: filters run locally, your CV is read with pdf.js, the CV studio bu
 
 - **Polite crawling:** an honest user agent, a few requests at a time per site, retries with back-off, robots.txt for plain websites, and only official public job feeds.
 - **Not scraped:** LinkedIn, Indeed and Naukri. Their jobs can go on the tracker by hand, and the CV studio tailors for any description you paste.
+- **Accounts (optional):** one Cloudflare Worker with one SQLite Durable Object keeps each person's data apart and syncs their devices. The "Accounts server" GitHub Action deploys it and points the site at it. Setup: docs/ACCOUNTS.md.
+- **The helper:** a Manifest V3 extension in the extension folder, also offered as a download on the Apply page. It talks only to Shortlist and to the application tabs it opened. More: docs/HELPER.md.
 
 ## Run it yourself
 
@@ -129,6 +148,9 @@ Then open http://localhost:4173 for sample data from made-up companies.
 | npm run e2e | Browser test of every screen and flow, 360 to 1440 pixels wide, light and dark, including For you, the tracker, company pages and the apply kit |
 | npm run eval | ATS field-by-field accuracy on the test CVs |
 | npm run eval:studio | CV studio: 560 tailored CVs, truth, letters, match and file round trips |
+| npm run test:helper | The helper extension in Chromium on stand-ins for Greenhouse, Lever, Ashby, Workable, Workday, an embedded form and a plain form |
+| npm run e2e:apply | The app and the helper together: approve a kit, apply, submit, and Applied with proof on the tracker |
+| npm run e2e:accounts | Accounts in real browsers against the server code: invites, approval, sync between a laptop and a phone, pause, reset links |
 | npm run radar | A real crawl into dist/site/data (needs internet) |
 | npm run test:cvs | Rebuilds the test CVs (needs Playwright with Chromium) |
 
@@ -143,7 +165,7 @@ Then open http://localhost:4173 for sample data from made-up companies.
 1. **Phase 1, done:** Job Radar, filters and saved searches, ATS check.
 2. **Phase 2, done:** jobs you can apply to, India-first sources, and the CV studio with truth check, diff, cover letters and verified files.
 3. **Version 0.3, done:** For you with a reason on every match, today's top 10, rich job cards with company marks, company pages, the tracker and the one-tap apply kit.
-4. **Phase 3:** apply with approval. A browser extension fills applications on company career sites such as Workday, Greenhouse and Lever; you approve each one, and each keeps a screenshot as proof. LinkedIn and Naukri stay manual: those sites ban automated applying.
+4. **Phase 3, done in 0.4:** apply with approval through the Shortlist helper, with proof of every confirmed application, plus accounts, sync and the Home Screen app.
 5. **Phase 4:** recruiter outreach. A few personal emails from your own Gmail, each approved, with a shared do-not-contact list.
 6. **Phase 5:** interview prep and insights showing what actually wins interviews.
 

@@ -42,7 +42,7 @@ From then on it runs by itself at 17 minutes past every hour.
 
 ## 5. Update to a new version
 
-New versions come as an update zip that holds only the files that changed. The .github folder is not in it, because the workflows did not change.
+New versions come as an update zip that holds only the files that changed. Most updates leave out the .github folder, because the workflows did not change. When one does change a workflow, its notes say so.
 
 1. Unzip the update zip on your computer and open the **shortlist** folder inside it.
 2. On your repository page, click the **Add file** button (to the left of the green **Code** button), then **Upload files**.
@@ -54,12 +54,22 @@ The first crawl after an update can take the full 28 minutes: it reads new board
 
 ## 6. Install it on your iPhone
 
-1. Open the link in Safari.
-2. Tap **Share**, then **Add to Home Screen**.
+1. Open the link in **Safari**.
+2. Tap the **More** button (three dots) beside the address bar, then tap **Share**. On older iPhones, tap the **Share** button at the bottom of the screen.
+3. Scroll down and tap **Add to Home Screen**.
+4. Keep **Open as Web App** turned on, then tap **Add**.
+
+## 7. Accounts for you and your friends (optional)
+
+To give everyone their own email and password, with the same data on their phone and computer, follow **docs/ACCOUNTS.md**. It takes about ten minutes and runs on Cloudflare's free plan.
+
+## 8. Apply with the helper (optional)
+
+To have applications filled on company sites from your approved kits, add the Shortlist helper to Chrome or Edge on your computer. Follow **docs/HELPER.md**.
 
 ## Good to know
 
-- **Your data:** your CV, your facts, your tailored CVs, your tracker, saved searches and hidden jobs stay in each browser. Nothing is uploaded. Profile, Your data, Download my data keeps a copy, and Import a backup restores it on another phone or computer.
+- **Your data:** without accounts, your CV results, your facts, your tailored CVs, your tracker, saved searches and hidden jobs stay in each browser and nothing is uploaded. Profile, Your data, Download my data keeps a copy, and Import a backup restores it on another phone or computer. With accounts, they are kept in your account and sync to every device you sign in on.
 - **Company logos** load from Google's free site icon service. To keep every page free of outside requests, open Profile and switch off **Show company logos**: companies then show their initials.
 - **Auto-pause:** GitHub pauses scheduled workflows in a repository that has had no changes for 60 days. Adding a company through the Sources screen counts as a change. If the radar ever pauses, open Actions and click **Enable workflow**.
 - **Try it on your computer first (optional):**
