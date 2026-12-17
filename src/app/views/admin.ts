@@ -16,6 +16,7 @@ interface AdminUser {
   kits: number;
   jobs: number;
   proofs: number;
+  mails?: number;
   bytes: number;
   devices: number;
   you: boolean;
@@ -146,7 +147,7 @@ function personRow(u: AdminUser): HTMLElement {
     u.status === 'blocked' ? h('span', { class: 'tag warn' }, 'Paused') : u.status === 'pending' ? h('span', { class: 'tag' }, 'Waiting') : null,
     u.you ? h('span', { class: 'tag' }, 'You') : null,
   );
-  const stats = [fmtInt(u.kits) + (u.kits === 1 ? ' tailored CV' : ' tailored CVs'), fmtInt(u.jobs) + ' tracked', fmtInt(u.proofs) + ' applied with the helper'].join(', ');
+  const stats = [fmtInt(u.kits) + (u.kits === 1 ? ' tailored CV' : ' tailored CVs'), fmtInt(u.jobs) + ' tracked', fmtInt(u.proofs) + ' applied with the helper', ...(u.mails ? [fmtInt(u.mails) + (u.mails === 1 ? ' email' : ' emails')] : [])].join(', ');
   return h('div', { class: 'admin-row person' + (u.status === 'blocked' ? ' off' : '') },
     h('span', { class: 'admin-av' }, initials(u.name)),
     h('div', { class: 'grow' },

@@ -1,11 +1,11 @@
 {
   "name": "shortlist",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "Debashish Kumar Bora",
-  "description": "Shortlist 0.4: Job Radar finds jobs across thousands of company career sites every hour; For you ranks every job against your CV with the reason it fits; the CV studio makes a truthful tailored CV and cover letter for each job; the Shortlist helper fills the application on the company's site after you approve it, and saves proof when the site confirms; accounts sync your phone and computer. Free on GitHub Actions, GitHub Pages and Cloudflare's free plan.",
+  "description": "Shortlist 0.5: outreach from your own Gmail with follow-ups that stop on reply, Autopilot, a morning email, interview prep with spoken practice, and insights; Job Radar finds jobs across thousands of company career sites every hour; For you ranks every job against your CV with the reason it fits; the CV studio makes a truthful tailored CV and cover letter for each job; the Shortlist helper fills the application on the company's site after you approve it, and saves proof when the site confirms; accounts sync your phone and computer. Free on GitHub Actions, GitHub Pages and Cloudflare's free plan.",
   "homepage": "https://debashishkumarbora.github.io/shortlist/",
   "repository": {
     "type": "git",
@@ -24,6 +24,8 @@
     "e2e": "node test/e2e/app.e2e.mjs",
     "e2e:apply": "node test/e2e/apply.e2e.mjs",
     "e2e:accounts": "node test/e2e/accounts.e2e.mjs",
+    "e2e:outreach": "node test/e2e/outreach.e2e.mjs",
+    "mailer": "node scripts/build-mailer.mjs",
     "test:helper": "node test/helper/helper.e2e.mjs",
     "eval": "node scripts/gen-kb.mjs && tsx scripts/ats-eval.ts",
     "test:cvs": "node scripts/make-test-cvs.mjs",

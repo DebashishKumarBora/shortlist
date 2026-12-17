@@ -1,0 +1,246 @@
+# Interview questions Shortlist picks from for each job, and questions to ask the interviewer.
+# Sections: [motivation], [closing], [ask], [behavior: theme], [family: id], [level: id], [skill: name | name].
+# {company}, {title} and {skill} are filled in for the job. Written for Shortlist; MIT like the rest.
+
+[motivation]
+Tell me about yourself.
+Why do you want to work at {company}?
+Why this role, and why now?
+What do you know about {company} and what we do?
+What would you want to learn in your first year as {title}?
+Where do you want your career to be in three years?
+Why are you looking to leave your current role?
+What kind of team do you do your best work in?
+
+[closing]
+Do you have any questions for us?
+What is your notice period, and when could you start?
+What are your salary expectations?
+Is there anything we have not asked that you want us to know?
+
+[ask]
+What would success look like for the {title} after the first 90 days?
+What is the biggest problem this team needs the new person to solve?
+How does the team decide what to work on each quarter?
+What do the people who do best in this team have in common?
+How do you give feedback, and how often?
+What is something the team is proud of from the last year?
+What would you change about how the team works, if you could?
+How does this role grow over two or three years?
+What does a normal week look like in this job?
+Who would I work with most closely, day to day?
+What are the next steps after this conversation, and when should I expect to hear back?
+What made you join {company}, and what has kept you here?
+
+[behavior: impact]
+Tell me about the piece of work you are proudest of. What changed because of it?
+Tell me about a time you improved a number that mattered to your team.
+Describe a project where you had to deliver results with limited time or resources.
+
+[behavior: teamwork]
+Tell me about a time you worked with a difficult colleague. What did you do?
+Describe a time you helped a teammate succeed.
+Tell me about a project that needed people from several teams. How did you keep everyone aligned?
+
+[behavior: conflict]
+Tell me about a time you disagreed with your manager. How did it end?
+Describe a time you pushed back on a request. Why, and what happened?
+
+[behavior: failure]
+Tell me about a mistake you made at work. What did you learn?
+Describe a project that did not go to plan. What would you do differently?
+
+[behavior: priorities]
+Tell me about a time you had too much to do. How did you decide what came first?
+Describe a time you had to change direction quickly because the situation changed.
+
+[behavior: ambiguity]
+Tell me about a time you started a task with very little information. How did you get going?
+Describe a decision you made without all the data you wanted.
+
+[behavior: stakeholders]
+Tell me about a time you explained something complex to someone without your background.
+Describe a time you had to win someone over to your idea.
+
+[behavior: customers]
+Tell me about a time you went out of your way for a customer or user.
+Describe a time feedback from customers changed what you built or did.
+
+[behavior: learning]
+Tell me about something you taught yourself recently, and how you used it.
+Describe a time you had to get good at a new tool or area quickly.
+
+[behavior: leadership]
+Tell me about a time you led a project or a team. How did you set direction?
+Describe a time you had to give difficult feedback to someone on your team.
+Tell me about a time you grew someone's skills.
+
+[level: lead]
+How do you balance doing the work yourself with helping others do theirs?
+Tell me about a decision you made that the team disagreed with at first.
+
+[level: manager]
+How do you hire? What do you look for?
+Tell me about a time you managed someone who was struggling.
+How do you set goals for your team and check progress?
+
+[family: eng]
+Walk me through a system you built. What would you change about it now?
+How do you decide when code is good enough to ship?
+Tell me about a hard bug you tracked down.
+How do you review someone else's code?
+
+[family: data]
+Walk me through an analysis you did, from the question to the recommendation.
+How do you check that a number in a report is right?
+Tell me about a time your data told a different story than people expected.
+How would you measure whether a new feature is working?
+
+[family: design]
+Walk me through a project in your portfolio, from the brief to the result.
+How do you decide between two design directions?
+Tell me about a time research changed your design.
+
+[family: product]
+How do you decide what to build next?
+Tell me about a product decision you made with data, and one you made without it.
+How do you work with engineers and designers day to day?
+Pick a product you use often. What would you improve, and how would you know it worked?
+
+[family: pm]
+How do you keep a project with many people on schedule?
+Tell me about a project that slipped. How did you handle it?
+How do you report progress to senior people?
+
+[family: marketing]
+Walk me through a campaign you ran. How did you measure it?
+How do you decide where to spend a limited budget?
+Tell me about a campaign that did not work. What did you learn?
+How would you find out who our best customers are?
+
+[family: sales]
+Walk me through how you qualify a lead.
+Tell me about a deal you lost. What would you do differently?
+How do you build a pipeline when it runs dry?
+Sell me something you know well.
+
+[family: cs]
+Tell me about an unhappy customer you turned around.
+How do you spot a customer who is about to leave?
+How do you decide which customer problems to raise with the product team?
+
+[family: finance]
+Walk me through a model or forecast you built.
+Tell me about a time you found an error in the numbers. What did you do?
+How do you explain a variance to someone outside finance?
+
+[family: hr]
+Tell me about a hiring process you improved.
+How do you handle a sensitive conversation with an employee?
+How do you measure whether people are happy at work?
+
+[family: ops]
+Tell me about a process you made faster or cheaper.
+How do you decide what to measure in an operation?
+Tell me about a time something broke in production or delivery. What did you do first?
+
+[family: consult]
+Walk me through a problem you broke down for a client.
+How do you handle a client who disagrees with your recommendation?
+
+[family: research]
+Walk me through a study you designed. Why that method?
+Tell me about a result that surprised you.
+
+[family: edu]
+How do you adapt a lesson for learners at different levels?
+Tell me about a learner you helped through a hard patch.
+
+[family: health]
+Tell me about a time you had to act quickly for a patient or client.
+How do you keep good records when you are busy?
+
+[family: legal]
+Walk me through how you review a contract.
+How do you explain legal risk to someone who wants a quick yes?
+
+[skill: python]
+How do you structure a Python project so others can work on it?
+Tell me about something you automated with Python.
+
+[skill: sql]
+How would you find duplicate records in a large table?
+Explain the difference between a join that keeps everything and one that keeps only matches, with an example from your work.
+How do you make a slow query faster?
+
+[skill: excel | microsoft excel]
+What is the most useful spreadsheet you have built, and who used it?
+How do you keep a big spreadsheet from breaking when others edit it?
+
+[skill: power bi | tableau | looker | looker studio]
+Walk me through a dashboard you built. Who used it and what did they decide with it?
+How do you keep a dashboard simple when everyone wants their own chart?
+
+[skill: statistics | a/b testing]
+How would you tell whether a change in a metric is real or just noise?
+How would you set up an A/B test, and when would you stop it?
+
+[skill: machine learning | deep learning]
+Walk me through a model you took from idea to use. How did you know it was good enough?
+How do you explain a model's mistakes to people who rely on it?
+
+[skill: javascript | typescript | react]
+How do you keep a front end fast as it grows?
+Tell me about a hard state or data-flow problem you solved in the browser.
+
+[skill: java | spring | c# | .net | go | node.js]
+How do you design an API so it is easy to change later?
+How do you test a service that depends on other services?
+
+[skill: aws | azure | google cloud | gcp | kubernetes | docker]
+Walk me through how something you built is deployed and monitored.
+How do you keep cloud costs under control?
+
+[skill: google ads | ppc | sem]
+How do you decide bids and budgets across campaigns?
+Tell me about an account you improved. What did you change first?
+How do you know which keywords to pause?
+
+[skill: seo]
+How would you find out why traffic to a site dropped?
+What would you fix first on a site you had never seen?
+
+[skill: google analytics | ga4]
+How do you check that tracking is set up correctly?
+Which numbers would you watch weekly for a website like ours, and why?
+
+[skill: social media | content marketing]
+How do you decide what to post and where?
+Tell me about content you made that worked better than expected. Why did it?
+
+[skill: salesforce | hubspot | crm]
+How do you keep CRM data clean when many people use it?
+What report from the CRM did you use most, and what did it change?
+
+[skill: figma | ui design | ux design]
+Walk me through how you hand a design to engineers.
+How do you test whether a design works before it is built?
+
+[skill: project management | agile | scrum | jira]
+How do you plan a sprint, and what do you do when it slips?
+How do you keep everyone up to date without too many meetings?
+
+[skill: communication | stakeholder management]
+Tell me about a time a message was misunderstood. How did you fix it?
+
+[skill: recruitment | talent acquisition]
+How do you find good candidates for a hard role?
+How do you keep candidates warm during a long process?
+
+[skill: accounting | financial analysis | financial modeling]
+Walk me through the three main financial statements and how they connect.
+How do you build a forecast you can trust?
+
+[skill: customer service | customer support]
+How do you handle an angry customer on a call?
+How do you balance speed and quality when the queue is long?

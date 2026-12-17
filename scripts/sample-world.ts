@@ -213,6 +213,11 @@ export function sampleFetch(now: number): typeof fetch {
     const u = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
     const p = u.pathname.split('/').filter(Boolean);
     if (u.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /private', { status: 200 });
+    // Company sites: a careers page, with an inbox for every other company.
+    if (/^[a-z0-9-]+\.example$/.test(u.host) && u.pathname === '/careers') {
+      const name = u.host.split('.')[0];
+      return name.length % 2 ? html('<html><body><h1>Careers</h1><p>Send your CV to <a href="mailto:careers@' + u.host + '">careers@' + u.host + '</a>. Press: press@' + u.host + '</p></body></html>') : html('<html><body><h1>Careers</h1><p>See our open roles.</p></body></html>');
+    }
     if (u.host === 'boards-api.greenhouse.io') {
       const list = by(p[2]);
       if (!list.length) return new Response('not found', { status: 404 });

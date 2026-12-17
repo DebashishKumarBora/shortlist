@@ -15,7 +15,7 @@ export interface Letter {
   text: string;
 }
 
-function article(word: string): string {
+export function article(word: string): string {
   return /^[aeiou]/i.test(word) && !/^(uni|use|one|eu)/i.test(word) ? 'an' : 'a';
 }
 
@@ -31,7 +31,7 @@ export function plainCompany(name: string): string {
 }
 
 /** "At Northwind, I cut reporting time by 60%." when the bullet starts with a verb; a quoted example otherwise. */
-function proofSentence(company: string, text: string): string {
+export function proofSentence(company: string, text: string): string {
   const t = text.replace(/[.;]+$/, '');
   const first = t.split(/\s+/)[0] || '';
   const verbish = startsWithActionVerb(t) || TO_PAST.has(first.toLowerCase());

@@ -63,8 +63,12 @@ const MAX_PULL = 3_000_000;
 const MAX_USER_BYTES = 40_000_000;
 const MAX_PENDING = 50;
 const MAX_SESSIONS = 20;
-const KINDS = new Set(['k', 'kit', 'job', 'proof']);
+const KINDS = new Set(['k', 'kit', 'job', 'proof', 'mail']);
 const DEFAULT_ORIGINS = 'https://debashishkumarbora.github.io';
+/** How many other people may write to the same address in a week, so a recruiter never gets a pile of emails. */
+const OTHERS_CAP = 5;
+const OPTOUT_LIFE = 730 * DAY;
+const BOUNCE_LIFE = 120 * DAY;
 
 const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, role TEXT NOT NULL, status TEXT NOT NULL, created INTEGER NOT NULL, last_seen INTEGER NOT NULL, invite TEXT)',
@@ -76,6 +80,11 @@ const SCHEMA = [
   'CREATE INDEX IF NOT EXISTS records_seq ON records (user_id, seq)',
   'CREATE TABLE IF NOT EXISTS attempts (key TEXT PRIMARY KEY, n INTEGER NOT NULL, first INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)',
+  // The shared do-not-contact list keeps fingerprints only (SHA-256 of an address or "@domain"), never addresses.
+  'CREATE TABLE IF NOT EXISTS dnc (h TEXT PRIMARY KEY, kind TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS dnc_reports (h TEXT NOT NULL, user_id TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (h, user_id))',
+  'CREATE TABLE IF NOT EXISTS claims (h TEXT NOT NULL, user_id TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (h, user_id))',
+  'CREATE INDEX IF NOT EXISTS claims_at ON claims (at)',
 ];
 
 /** Creates the tables on first use. Safe to run every time. */
@@ -182,6 +191,9 @@ async function route(c: Ctx): Promise<unknown> {
   if (s.user.status !== 'active') fail(403, 'Your account is waiting for approval.', 'pending');
   if (m === 'GET' && p === '/sync') return pull(c, s);
   if (m === 'POST' && p === '/sync') return push(c, s);
+  if (m === 'POST' && p === '/outreach/check') return outreachCheck(c, s);
+  if (m === 'POST' && p === '/outreach/claim') return outreachClaim(c, s);
+  if (m === 'POST' && p === '/outreach/report') return outreachReport(c, s);
   if (p.startsWith('/admin/')) {
     if (s.user.role !== 'admin') fail(403, 'Only the admin can do that.', 'admin');
     return admin(c, s, m, p);
@@ -427,6 +439,8 @@ async function deleteMe(c: Ctx, s: Session) {
 function removeUser(c: Ctx, id: string): void {
   c.db.tx(() => {
     c.db.run('DELETE FROM records WHERE user_id = ?', id);
+    c.db.run('DELETE FROM claims WHERE user_id = ?', id);
+    c.db.run('DELETE FROM dnc_reports WHERE user_id = ?', id);
     c.db.run('DELETE FROM sessions WHERE user_id = ?', id);
     c.db.run('DELETE FROM resets WHERE user_id = ?', id);
     c.db.run('DELETE FROM users WHERE id = ?', id);
@@ -493,6 +507,84 @@ function push(c: Ctx, s: Session) {
   return { seq };
 }
 
+// ---------- outreach: the shared do-not-contact list ----------
+// When someone you wrote to asks not to be contacted, or the address bounces, Shortlist reports a fingerprint of the
+// address here, so nobody else using this server writes to it. A claim says you are about to write to an address, so
+// one recruiter never gets more than a handful of Shortlist emails in a week.
+
+function fingerprints(v: unknown, max: number): string[] {
+  if (!Array.isArray(v) || v.length > max) fail(400, 'The request could not be read.', 'outreach');
+  const out = v.map((x) => String(x || ''));
+  if (out.some((h) => !/^[0-9a-f]{64}$/.test(h))) fail(400, 'The request could not be read.', 'outreach');
+  return Array.from(new Set(out));
+}
+
+function blockedKinds(c: Ctx, hs: string[]): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!hs.length) return out;
+  const rows = c.db.all('SELECT h, kind, last FROM dnc WHERE h IN (' + hs.map(() => '?').join(',') + ')', ...hs);
+  for (const r of rows) {
+    const life = r.kind === 'optout' ? OPTOUT_LIFE : BOUNCE_LIFE;
+    if (c.now - num(r.last) < life) out.set(String(r.h), String(r.kind));
+  }
+  return out;
+}
+
+function othersOn(c: Ctx, h: string, userId: string): number {
+  return num(c.db.one('SELECT COUNT(*) AS n FROM claims WHERE h = ? AND user_id != ? AND at > ?', h, userId, c.now - 7 * DAY)?.n);
+}
+
+function outreachCheck(c: Ctx, s: Session) {
+  const hs = fingerprints(c.body.h, 50);
+  const blocked = blockedKinds(c, hs);
+  const others: Record<string, number> = {};
+  for (const h of hs) {
+    const n = othersOn(c, h, s.user.id);
+    if (n) others[h] = n;
+  }
+  return { blocked: Object.fromEntries(blocked), others, cap: OTHERS_CAP };
+}
+
+function outreachClaim(c: Ctx, s: Session) {
+  const hs = fingerprints(c.body.h, 2);
+  if (!hs.length) fail(400, 'The request could not be read.', 'outreach');
+  if (limited(c, 'claim:' + s.user.id, 300, DAY)) fail(429, 'That is a lot of emails for one day. Try again tomorrow.', 'limited');
+  const blocked = blockedKinds(c, hs);
+  if (blocked.size) return { ok: false, why: blocked.values().next().value };
+  // The first fingerprint is the address itself; the cap counts people writing to that address.
+  const others = othersOn(c, hs[0], s.user.id);
+  if (others >= OTHERS_CAP) return { ok: false, why: 'busy', others };
+  bump(c, 'claim:' + s.user.id, DAY);
+  c.db.run('INSERT INTO claims (h, user_id, at) VALUES (?, ?, ?) ON CONFLICT (h, user_id) DO UPDATE SET at = excluded.at', hs[0], s.user.id, c.now);
+  if (Math.random() < 0.05) c.db.run('DELETE FROM claims WHERE at < ?', c.now - 8 * DAY);
+  return { ok: true, others };
+}
+
+function outreachReport(c: Ctx, s: Session) {
+  const raw = c.body.items;
+  if (!Array.isArray(raw) || raw.length > 50) fail(400, 'The request could not be read.', 'outreach');
+  if (limited(c, 'report:' + s.user.id, 200, DAY)) fail(429, 'Too many reports today. Try again tomorrow.', 'limited');
+  let n = 0;
+  c.db.tx(() => {
+    for (const it of raw) {
+      const o = (it && typeof it === 'object' ? it : {}) as Record<string, unknown>;
+      const h = String(o.h || '');
+      const kind = o.kind === 'optout' ? 'optout' : o.kind === 'bounce' ? 'bounce' : '';
+      if (!/^[0-9a-f]{64}$/.test(h) || !kind) continue;
+      c.db.run('INSERT INTO dnc_reports (h, user_id, kind, at) VALUES (?, ?, ?, ?) ON CONFLICT (h, user_id) DO UPDATE SET kind = excluded.kind, at = excluded.at', h, s.user.id, kind, c.now);
+      const people = num(c.db.one('SELECT COUNT(*) AS n FROM dnc_reports WHERE h = ?', h)?.n);
+      const optout = num(c.db.one("SELECT COUNT(*) AS n FROM dnc_reports WHERE h = ? AND kind = 'optout'", h)?.n) > 0;
+      c.db.run(
+        'INSERT INTO dnc (h, kind, n, first, last) VALUES (?, ?, ?, ?, ?) ON CONFLICT (h) DO UPDATE SET kind = excluded.kind, n = excluded.n, last = excluded.last',
+        h, optout ? 'optout' : 'bounce', people, c.now, c.now,
+      );
+      n++;
+    }
+  });
+  bump(c, 'report:' + s.user.id, DAY);
+  return { ok: true, saved: n };
+}
+
 // ---------- the admin ----------
 
 async function admin(c: Ctx, s: Session, m: string, p: string): Promise<unknown> {
@@ -502,6 +594,7 @@ async function admin(c: Ctx, s: Session, m: string, p: string): Promise<unknown>
         "(SELECT COUNT(*) FROM records r WHERE r.user_id = u.id AND r.kind = 'kit' AND r.deleted = 0) AS kits, " +
         "(SELECT COUNT(*) FROM records r WHERE r.user_id = u.id AND r.kind = 'job' AND r.deleted = 0) AS jobs, " +
         "(SELECT COUNT(*) FROM records r WHERE r.user_id = u.id AND r.kind = 'proof' AND r.deleted = 0) AS proofs, " +
+        "(SELECT COUNT(*) FROM records r WHERE r.user_id = u.id AND r.kind = 'mail' AND r.deleted = 0) AS mails, " +
         '(SELECT COALESCE(SUM(LENGTH(r.json)), 0) FROM records r WHERE r.user_id = u.id) AS bytes, ' +
         '(SELECT COUNT(*) FROM sessions x WHERE x.user_id = u.id) AS devices ' +
         'FROM users u ORDER BY u.created',
@@ -509,7 +602,7 @@ async function admin(c: Ctx, s: Session, m: string, p: string): Promise<unknown>
     return {
       users: rows.map((r) => ({
         id: String(r.id), email: String(r.email), name: String(r.name), role: String(r.role), status: String(r.status),
-        created: num(r.created), lastSeen: num(r.last_seen), invited: !!r.invite, kits: num(r.kits), jobs: num(r.jobs), proofs: num(r.proofs), bytes: num(r.bytes), devices: num(r.devices),
+        created: num(r.created), lastSeen: num(r.last_seen), invited: !!r.invite, kits: num(r.kits), jobs: num(r.jobs), proofs: num(r.proofs), mails: num(r.mails), bytes: num(r.bytes), devices: num(r.devices),
         you: r.id === s.user.id,
       })),
     };

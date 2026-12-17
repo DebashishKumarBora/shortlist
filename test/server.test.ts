@@ -275,3 +275,66 @@ test('server: too many waiting requests and too many new accounts from one place
   s.tick(61 * 60000);
   assert.equal((await s.call('POST', '/auth/signup', { email: 'p10@example.com', name: 'P', key: key('b') }, undefined, { ip: '5.5.5.5' })).status, 200);
 });
+
+test('server: the shared do-not-contact list keeps fingerprints, and caps how many people write to one address', async () => {
+  const s = server();
+  const admin = (await s.call('POST', '/auth/signup', { email: 'deb@example.com', name: 'Deb', key: key('a') })).data.token;
+  const people: string[] = [admin];
+  for (let i = 0; i < 6; i++) {
+    const inv = (await s.call('POST', '/admin/invites', { email: 'p' + i + '@example.com' }, admin)).data.invite.code;
+    people.push((await s.call('POST', '/auth/signup', { email: 'p' + i + '@example.com', name: 'P' + i, key: key('b'), invite: inv })).data.token);
+  }
+  const fp = (c: string) => c.repeat(64).slice(0, 64);
+  const asha = fp('a1');
+  const domain = fp('d2');
+  // Only fingerprints are accepted, and only signed in.
+  assert.equal((await s.call('POST', '/outreach/check', { h: [asha] })).status, 401);
+  assert.equal((await s.call('POST', '/outreach/check', { h: ['asha@acme.example'] }, people[1])).status, 400);
+  assert.deepEqual((await s.call('POST', '/outreach/check', { h: [asha, domain] }, people[1])).data, { blocked: {}, others: {}, cap: 5 });
+
+  // Five people may write to one address in a week; the sixth is told it is busy.
+  for (let i = 0; i < 5; i++) assert.equal((await s.call('POST', '/outreach/claim', { h: [asha, domain] }, people[i])).data.ok, true);
+  assert.equal((await s.call('POST', '/outreach/claim', { h: [asha, domain] }, people[0])).data.ok, true, 'writing again yourself does not count twice');
+  const busy = await s.call('POST', '/outreach/claim', { h: [asha, domain] }, people[5]);
+  assert.deepEqual(busy.data, { ok: false, why: 'busy', others: 5 });
+  assert.equal((await s.call('POST', '/outreach/check', { h: [asha] }, people[5])).data.others[asha], 5);
+  s.tick(8 * 86400000);
+  assert.equal((await s.call('POST', '/outreach/claim', { h: [asha, domain] }, people[5])).data.ok, true, 'a week later it is open again');
+
+  // One "please remove me" blocks the address for everyone; a bounce does too, for a while.
+  const bounced = fp('b3');
+  const r = await s.call('POST', '/outreach/report', { items: [{ h: asha, kind: 'optout' }, { h: bounced, kind: 'bounce' }, { h: 'nope', kind: 'optout' }, { h: domain, kind: 'spam' }] }, people[2]);
+  assert.deepEqual(r.data, { ok: true, saved: 2 });
+  const check = await s.call('POST', '/outreach/check', { h: [asha, bounced, domain] }, people[3]);
+  assert.deepEqual(check.data.blocked, { [asha]: 'optout', [bounced]: 'bounce' });
+  assert.deepEqual((await s.call('POST', '/outreach/claim', { h: [bounced] }, people[4])).data, { ok: false, why: 'bounce' });
+  // The domain fingerprint blocks the whole company when someone there asked.
+  await s.call('POST', '/outreach/report', { items: [{ h: domain, kind: 'optout' }] }, people[1]);
+  assert.deepEqual((await s.call('POST', '/outreach/claim', { h: [fp('c4'), domain] }, people[4])).data, { ok: false, why: 'optout' });
+  // A later bounce report never weakens an opt-out.
+  await s.call('POST', '/outreach/report', { items: [{ h: asha, kind: 'bounce' }] }, people[6]);
+  assert.equal((await s.call('POST', '/outreach/check', { h: [asha] }, people[3])).data.blocked[asha], 'optout');
+  // Bounces fade after four months; opt-outs stay.
+  s.tick(130 * 86400000);
+  const again = (await s.call('POST', '/auth/login', { email: 'p2@example.com', key: key('b') })).data.token;
+  assert.deepEqual((await s.call('POST', '/outreach/check', { h: [asha, bounced] }, again)).data.blocked, { [asha]: 'optout' });
+  // The table keeps no addresses at all.
+  const rows = s.db.all('SELECT h FROM dnc');
+  assert.ok(rows.every((x) => /^[0-9a-f]{64}$/.test(String(x.h))));
+  // Deleting a person removes their claims and reports, but the list itself stays.
+  const boss = (await s.call('POST', '/auth/login', { email: 'deb@example.com', key: key('a') })).data.token;
+  const users = (await s.call('GET', '/admin/users', undefined, boss)).data.users;
+  await s.call('DELETE', '/admin/users/' + users[3].id, {}, boss);
+  assert.equal(Number(s.db.one('SELECT COUNT(*) AS n FROM dnc_reports WHERE user_id = ?', users[3].id)?.n), 0);
+  assert.ok(Number(s.db.one('SELECT COUNT(*) AS n FROM dnc')?.n) >= 3);
+});
+
+test('server: emails sync between devices as their own kind, and the admin sees only a count', async () => {
+  const s = server();
+  const t = (await s.call('POST', '/auth/signup', { email: 'deb@example.com', name: 'Deb', key: key('a') })).data.token;
+  const pushed = await s.call('POST', '/sync', { changes: [{ kind: 'mail', id: 'm1abc', json: JSON.stringify({ id: 'm1abc', to: 'asha@acme.example', status: 'sent' }) }] }, t);
+  assert.equal(pushed.status, 200);
+  const users = (await s.call('GET', '/admin/users', undefined, t)).data.users;
+  assert.equal(users[0].mails, 1);
+  assert.equal(JSON.stringify(users).includes('asha@acme.example'), false);
+});

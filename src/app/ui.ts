@@ -92,6 +92,13 @@ const PATHS: Record<string, string> = {
   dots: 'M5 12h.01M12 12h.01M19 12h.01',
   target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 12h.01',
   grad: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5',
+  outreach: 'M3 6h13v10H3zM3 7l6.5 4.5L16 7M16 11h5M18.5 8.5 21 11l-2.5 2.5',
+  prep: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  reply: 'M10 8 5 13l5 5M5 13h9a5 5 0 0 1 5 5v1',
+  pause: 'M8 5v14M16 5v14',
+  play: 'M7 4v16l13-8z',
 };
 
 export function icon(name: string, cls = 'ico'): SVGSVGElement {

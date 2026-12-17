@@ -21,6 +21,8 @@ import { rowById, detailOf, allLoadedRows } from '../data.ts';
 import { loadPdfjs } from '../cv.ts';
 import { companyMark } from './cards.ts';
 import { buildKit } from '../../studio/kit.ts';
+import { openCompose } from './compose.ts';
+import { jobRef } from '../mailer.ts';
 import { helperVersion } from '../helper.ts';
 import { proofs } from '../apply.ts';
 import { applyNow, helperCapable } from './apply.ts';
@@ -917,6 +919,7 @@ function emailCard(r: Result): HTMLElement {
     h('p', { class: 'email-subject' }, h('span', { class: 'muted' }, 'Subject: '), r.email.subject),
     h('pre', { class: 'email-body' }, r.email.body),
     h('div', { class: 'row-wrap' },
+      ST.v ? h('button', { class: 'btn primary', onclick: () => { const v = ST.v!; openCompose(jobRef(v.jobId || v.id, { title: v.job.title, company: v.job.company || '', loc: v.job.location })); } }, icon('send'), 'Send from my Gmail') : null,
       h('button', { class: 'btn', onclick: () => copy(r.email.subject + '\n\n' + r.email.body, 'Email') }, icon('copy'), 'Copy'),
       h('a', { class: 'btn', href: mail }, icon('mail'), 'Open in my email app'),
     ),

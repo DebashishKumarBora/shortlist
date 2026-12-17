@@ -5,7 +5,7 @@
 import { raw, onStoreChange, quietly } from '../store.ts';
 import { call, session, cloudUrl, CloudError } from './api.ts';
 
-type Kind = 'k' | 'kit' | 'job' | 'proof';
+type Kind = 'k' | 'kit' | 'job' | 'proof' | 'mail';
 
 interface Change {
   kind: Kind;
@@ -24,17 +24,18 @@ interface Remote {
 type Item = { id?: unknown; updatedAt?: number; moved?: number; at?: number };
 
 /** Whole values, one record each. */
-export const KEYS = ['cv', 'facts', 'studioPrefs', 'sets', 'hidden', 'hiddenCo', 'work', 'answers', 'applyProfile'];
+export const KEYS = ['cv', 'facts', 'studioPrefs', 'sets', 'hidden', 'hiddenCo', 'work', 'answers', 'applyProfile', 'mailer', 'outreach', 'contacts', 'dnc', 'stories', 'practice'];
 
 /** Lists kept as one record per item. */
 const LISTS: { key: string; kind: Kind; order: (a: Item, b: Item) => number }[] = [
   { key: 'variants', kind: 'kit', order: (a, b) => (b.updatedAt || 0) - (a.updatedAt || 0) },
   { key: 'saved', kind: 'job', order: (a, b) => (b.moved || b.at || 0) - (a.moved || a.at || 0) },
   { key: 'proofs', kind: 'proof', order: (a, b) => (b.at || 0) - (a.at || 0) },
+  { key: 'mails', kind: 'mail', order: (a, b) => (b.updatedAt || 0) - (a.updatedAt || 0) },
 ];
 
 /** Everything personal, wiped from this browser when you sign out. Theme and logo choices stay. */
-export const PERSONAL = [...KEYS, ...LISTS.map((l) => l.key), 'filters', 'activeSet', 'lastVisit', 'cloud.owner', 'cloud.seq', 'cloud.dirty'];
+export const PERSONAL = [...KEYS, ...LISTS.map((l) => l.key), 'filters', 'activeSet', 'lastVisit', 'cloud.owner', 'cloud.seq', 'cloud.dirty', 'mailer.seq', 'mailer.device', 'outreach.local'];
 
 const MAX_ITEM = 1_450_000;
 const SAFE_ID = /^[A-Za-z0-9_.:-]{1,80}$/;

@@ -2,7 +2,7 @@
 import { h, icon, ring, mark, matchWord, timeAgo, payRange, yearsLabel, toast } from '../ui.ts';
 import { S, infoOf, stageOf, toggleSaved, hideJob, nav } from '../main.ts';
 import { logoOf, getMeta } from '../data.ts';
-import { skillName } from '../../core/kb.ts';
+import { reasonText } from '../../core/reason.ts';
 import { fitTag } from './work.ts';
 import { MODE_LABEL, TYPE_LABEL } from '../labels.ts';
 import type { JobRow } from '../../core/row.ts';
@@ -24,20 +24,7 @@ export function companyMark(company: string, size = 44): HTMLElement {
   return mark(company, size, url, min);
 }
 
-const names = (ids: number[], n = 2) => ids.slice(0, n).map(skillName).join(', ') + (ids.length > n ? ' and ' + (ids.length - n) + ' more' : '');
-
-/** Why a job fits, in one short line: skills first, then level. */
-export function reasonText(m: QuickMatch): string {
-  const total = m.have.length + m.missing.length;
-  let s = '';
-  if (!total) s = m.title >= 0.6 ? 'Your titles match this role.' : 'This job lists no clear key skills.';
-  else if (!m.missing.length) s = total === 1 ? 'You have the key skill they ask for.' : 'You have all ' + total + ' key skills they ask for.';
-  else if (m.have.length) s = m.have.length + ' of ' + total + ' key skills on your CV. Missing ' + names(m.missing) + '.';
-  else s = 'None of their key skills are on your CV: ' + names(m.missing, 3) + '.';
-  if (m.level === 'over') s += ' Below your experience.';
-  else if (m.level === 'under' && m.need > 0) s += ' Asks ' + m.need + '+ years' + (m.needStated ? '' : ' for this level') + '.';
-  return s;
-}
+export { reasonText };
 
 export function reasonLine(m: QuickMatch): HTMLElement {
   const total = m.have.length + m.missing.length;

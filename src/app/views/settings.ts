@@ -248,7 +248,7 @@ export function renderSettings(view: HTMLElement): void {
     h('section', { class: 'card' },
       h('h2', null, 'About'),
       h('p', null, 'Shortlist reads public job feeds that companies publish for their own career pages, and links back to the original posting. Listings from job boards are credited with a link to each original.'),
-      h('p', { class: 'muted' }, 'Version 0.4. ', h('a', { href: 'https://debashishkumarbora.github.io/', target: '_blank', rel: 'noopener' }, 'Made by Debashish Kumar Bora'), '.'),
+      h('p', { class: 'muted' }, 'Version 0.5. ', h('a', { href: 'https://debashishkumarbora.github.io/', target: '_blank', rel: 'noopener' }, 'Made by Debashish Kumar Bora'), '.'),
     ),
   );
 }

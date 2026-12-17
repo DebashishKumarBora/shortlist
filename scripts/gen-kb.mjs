@@ -10,6 +10,7 @@ const out = [
   'export const SKILLS_TXT = ' + JSON.stringify(read('skills.txt')) + ';',
   'export const TITLES_TXT = ' + JSON.stringify(read('titles.txt')) + ';',
   'export const PLACES_TXT = ' + JSON.stringify(read('places.txt')) + ';',
+  'export const QUESTIONS_TXT = ' + JSON.stringify(read('questions.txt')) + ';',
   '',
 ].join('\n');
 const target = path.join(root, 'src', 'core', 'kb-data.ts');

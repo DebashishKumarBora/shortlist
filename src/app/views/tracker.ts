@@ -8,6 +8,7 @@ import { openJob } from './detail.ts';
 import { companyMark } from './cards.ts';
 import { studioStore } from '../studio-store.ts';
 import { applyStrip } from './apply.ts';
+import { outreachStrip, mailLine } from './outreach.ts';
 
 export const STAGES: { id: Stage; label: string; hint: string; verb: string }[] = [
   { id: 'saved', label: 'Saved', hint: 'Jobs you bookmarked', verb: 'Saved' },
@@ -42,8 +43,17 @@ export function renderTracker(view: HTMLElement): void {
       h('button', { class: 'btn', onclick: addSheet }, icon('plus'), 'Add a job'),
     ),
   );
+  // On phones these pages live under the tracker.
+  view.append(h('nav', { class: 'chip-row track-links', 'aria-label': 'More for your applications' },
+    h('button', { class: 'chip', onclick: () => nav('outreach') }, icon('outreach', 'ico ico-xs'), 'Outreach'),
+    h('button', { class: 'chip', onclick: () => nav('prep') }, icon('prep', 'ico ico-xs'), 'Interview prep'),
+    h('button', { class: 'chip', onclick: () => nav('insights') }, icon('chart', 'ico ico-xs'), 'Insights'),
+    h('button', { class: 'chip', onclick: () => nav('apply') }, icon('send', 'ico ico-xs'), 'Apply queue'),
+  ));
   const strip = applyStrip();
   if (strip) view.append(strip);
+  const reach = outreachStrip();
+  if (reach) view.append(reach);
   if (!all.length) {
     view.append(h('section', { class: 'card track-empty' },
       h('div', { class: 'cta-icon' }, icon('board')),
@@ -119,11 +129,12 @@ function tcard(t: SavedJob): HTMLElement {
     t.note ? h('p', { class: 'tc-note' }, t.note) : null,
     h('div', { class: 'tc-foot' },
       h('span', { class: 'muted small' }, stage.verb + ' ' + timeAgo(t.moved || t.at)),
-      v ? h('span', { class: 'tag' + (v.status === 'applied' ? ' good' : '') }, icon('studio', 'ico ico-xs'), v.status === 'applied' ? 'Kit sent' : 'Kit ready') : null,
+      mailLine(t.id) || (v ? h('span', { class: 'tag' + (v.status === 'applied' ? ' good' : '') }, icon('studio', 'ico ico-xs'), v.status === 'applied' ? 'Kit sent' : 'Kit ready') : null),
       score !== null ? ring(score, 32, 'Match', 'match') : null,
     ),
     h('div', { class: 'tc-actions' },
       moveSel,
+      st === 'interview' ? h('button', { class: 'icon-btn', 'aria-label': 'Prepare for the interview', title: 'Interview prep', onclick: (e: Event) => { e.stopPropagation(); nav('prep?job=' + encodeURIComponent(t.id)); } }, icon('prep')) : null,
       h('button', { class: 'icon-btn', 'aria-label': t.note ? 'Edit note' : 'Add a note', onclick: (e: Event) => { e.stopPropagation(); noteSheet(t); } }, icon('pen')),
       h('button', { class: 'icon-btn', 'aria-label': 'Remove from tracker', onclick: (e: Event) => { e.stopPropagation(); untrack(t.id); toast('Removed from your tracker'); rerender(); } }, icon('trash')),
     ),

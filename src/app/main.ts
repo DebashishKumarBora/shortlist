@@ -16,6 +16,10 @@ import { renderTracker } from './views/tracker.ts';
 import { renderCompany } from './views/company.ts';
 import { renderAdmin } from './views/admin.ts';
 import { renderApply } from './views/apply.ts';
+import { renderOutreach, outreachCounts } from './views/outreach.ts';
+import { renderPrep } from './views/prep.ts';
+import { renderInsights } from './views/insights.ts';
+import { mailerReady, startOutreachLoop } from './mailer.ts';
 import { startHelper } from './helper.ts';
 import { renderAuth, renderWaiting, renderLoading } from './views/auth.ts';
 import { studioStore } from './studio-store.ts';
@@ -24,7 +28,7 @@ import { loadCloudConfig, session, setSession, isAdmin, me } from './cloud/api.t
 import { refreshMe } from './cloud/auth.ts';
 import { startSync, knownHere, onSync, syncState } from './cloud/sync.ts';
 
-export type RouteName = 'home' | 'jobs' | 'tracker' | 'apply' | 'studio' | 'ats' | 'company' | 'sources' | 'settings' | 'admin';
+export type RouteName = 'home' | 'jobs' | 'tracker' | 'apply' | 'outreach' | 'prep' | 'insights' | 'studio' | 'ats' | 'company' | 'sources' | 'settings' | 'admin';
 
 export interface AppState {
   route: RouteName;
@@ -88,8 +92,11 @@ const TABS: { id: RouteName; label: string; short: string; icon: string; phone: 
   { id: 'jobs', label: 'Jobs', short: 'Jobs', icon: 'jobs', phone: true },
   { id: 'tracker', label: 'Tracker', short: 'Tracker', icon: 'board', phone: true },
   { id: 'apply', label: 'Apply', short: 'Apply', icon: 'send', phone: false },
+  { id: 'outreach', label: 'Outreach', short: 'Outreach', icon: 'outreach', phone: false },
+  { id: 'prep', label: 'Interview prep', short: 'Prep', icon: 'prep', phone: false },
   { id: 'studio', label: 'CV studio', short: 'Studio', icon: 'studio', phone: true },
   { id: 'ats', label: 'My CV', short: 'My CV', icon: 'ats', phone: false },
+  { id: 'insights', label: 'Insights', short: 'Insights', icon: 'chart', phone: false },
   { id: 'sources', label: 'Sources', short: 'Sources', icon: 'sources', phone: false },
   { id: 'settings', label: 'Profile', short: 'Profile', icon: 'user', phone: true },
   { id: 'admin', label: 'Admin', short: 'Admin', icon: 'users', phone: false },
@@ -182,7 +189,9 @@ export function stageOf(id: string): Stage | null {
   return t ? t.stage || 'saved' : null;
 }
 
-/** Puts a job on the tracker at a stage, or moves it there. */
+const RANK: Record<Stage, number> = { saved: 0, applied: 1, interview: 2, offer: 3, closed: -1 };
+
+/** Puts a job on the tracker at a stage, or moves it there. Remembers when you applied and how far it got. */
 export function track(r: { id: string; title: string; company: string; loc?: string }, stage: Stage): SavedJob {
   const now = Math.floor(Date.now() / 1000);
   let t = trackedOf(r.id);
@@ -193,9 +202,12 @@ export function track(r: { id: string; title: string; company: string; loc?: str
     }
   } else {
     const row = r as JobRow;
-    t = { id: r.id, title: r.title, company: r.company, loc: r.loc, at: now, stage, moved: now, match: row.req ? matchOf(row) ?? undefined : undefined };
+    const m = row.req ? matchOf(row) ?? undefined : undefined;
+    t = { id: r.id, title: r.title, company: r.company, loc: r.loc, at: now, stage, moved: now, match: m };
     S.saved.unshift(t);
   }
+  if (RANK[stage] >= 1 && !t.appliedAt) t.appliedAt = now;
+  if (RANK[stage] > RANK[t.reached || 'saved']) t.reached = stage;
   store.setSaved(S.saved);
   paintCounts();
   return t;
@@ -391,14 +403,19 @@ function paintCounts(): void {
   const ready = studioStore.variants().filter((v) => v.status === 'ready').length;
   const a = sideEl?.querySelector('[data-count="apply"]');
   if (a) a.textContent = ready ? String(ready) : '';
+  const o = sideEl?.querySelector('[data-count="outreach"]');
+  if (o) {
+    const oc = outreachCounts();
+    o.textContent = oc.replies ? String(oc.replies) : '';
+  }
 }
 
 export function rerender(): void {
   const lit = PARENT[S.route] || S.route;
   for (const el of [...Array.from(sideEl.querySelectorAll('[data-tab]')), ...Array.from(navEl.querySelectorAll('[data-tab]'))]) {
     const tab = (el as HTMLElement).dataset.tab;
-    // My CV, Sources and Admin live under Profile on phones, and Apply under Tracker.
-    const phoneParent = el.classList.contains('tab') && (((S.route === 'sources' || S.route === 'ats' || S.route === 'admin') && tab === 'settings') || (S.route === 'apply' && tab === 'tracker'));
+    // My CV, Sources and Admin live under Profile on phones; Apply, Outreach, Prep and Insights under Tracker.
+    const phoneParent = el.classList.contains('tab') && (((S.route === 'sources' || S.route === 'ats' || S.route === 'admin') && tab === 'settings') || ((S.route === 'apply' || S.route === 'outreach' || S.route === 'prep' || S.route === 'insights') && tab === 'tracker'));
     if (tab === lit || phoneParent) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   }
@@ -420,6 +437,9 @@ export function rerender(): void {
   else if (S.route === 'sources') renderSources(view);
   else if (S.route === 'admin') renderAdmin(view);
   else if (S.route === 'apply') renderApply(view);
+  else if (S.route === 'outreach') renderOutreach(view);
+  else if (S.route === 'prep') renderPrep(view);
+  else if (S.route === 'insights') renderInsights(view);
   else renderSettings(view);
 }
 
@@ -528,6 +548,8 @@ async function boot(): Promise<void> {
       softRender();
     },
   });
+  // Emails you approved go out, and replies come in, while Shortlist is open on a device connected to your mailer.
+  if (mailerReady()) startOutreachLoop();
   try {
     S.meta = await loadMeta();
     const [stats, fit] = await Promise.all([loadStats(), loadFit(), loadLatest()]);

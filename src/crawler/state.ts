@@ -43,6 +43,8 @@ export interface State {
   /** fingerprint -> when a job with it closed, to spot reposts */
   tomb: Record<string, number>;
   history: RunRecord[];
+  /** Company site -> careers inboxes found there, and when it was read. */
+  contacts?: Record<string, { e: string[]; at: number }>;
   jobs: Map<string, Stored>;
 }
 

@@ -121,6 +121,15 @@ export interface SavedJob {
   match?: number;
   /** A link to the posting, for jobs added by hand. */
   url?: string;
+  /** When you applied (seconds), and the furthest stage it reached, kept when it closes. For Insights. */
+  appliedAt?: number;
+  reached?: Stage;
+  /** Your interview: when (ms), who with, and their email for the thank-you note. */
+  interviewAt?: number;
+  interviewWith?: string;
+  interviewEmail?: string;
+  /** Notes from your interview, for the thank-you email: what you talked about. */
+  interviewTopic?: string;
 }
 
 export const store = {
@@ -209,6 +218,12 @@ export const store = {
       facts: get('facts', null),
       variants: get('variants', []),
       studioPrefs: get('studioPrefs', null),
+      mails: get('mails', []),
+      outreach: get('outreach', null),
+      dnc: get('dnc', []),
+      contacts: get('contacts', {}),
+      stories: get('stories', []),
+      practice: get('practice', {}),
       cv: this.cv() ? { file: this.cv()!.report.file, summary: this.cv()!.summary } : null,
     };
   },
@@ -231,6 +246,12 @@ export const store = {
     put('facts', data.facts, 'your facts', (v) => typeof v === 'object' && Array.isArray((v as { roles?: unknown }).roles));
     put('variants', data.variants, 'tailored CVs', Array.isArray);
     put('studioPrefs', data.studioPrefs, 'studio settings', (v) => typeof v === 'object');
+    put('mails', data.mails, 'emails', Array.isArray);
+    put('outreach', data.outreach, 'outreach settings', (v) => typeof v === 'object');
+    put('dnc', data.dnc, 'do-not-contact list', Array.isArray);
+    put('contacts', data.contacts, 'contacts', (v) => typeof v === 'object');
+    put('stories', data.stories, 'interview stories', Array.isArray);
+    put('practice', data.practice, 'practice scores', (v) => typeof v === 'object');
     return done;
   },
 };

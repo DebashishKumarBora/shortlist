@@ -10,6 +10,7 @@ import type { RawJob, SourceId } from '../core/types.ts';
 import { FLAG } from '../core/types.ts';
 import { boardKey, loadState, saveState, type State, type Stored } from './state.ts';
 import { buildIndex } from './indexer.ts';
+import { contactsPass, contactsFile } from './contacts.ts';
 
 export interface RadarConfig {
   userAgent: string;
@@ -31,6 +32,8 @@ export interface RadarConfig {
   /** countries to read in full first where a source can filter by country */
   focus?: string[];
   focusPages?: Partial<Record<SourceId, number>>;
+  /** Company sites to read for careers inboxes each run (default 40; 0 turns it off). */
+  contactsPerRun?: number;
 }
 
 /** A seed name that is only the board code ("alphagrepsecurities", "Uobgroup") needs a real one. */
@@ -312,6 +315,12 @@ export async function runRadar(o: RunOptions): Promise<RunReport> {
       user: userKeys.has(boardKey(b)) || undefined,
     };
   });
+  // Careers inboxes from company sites, for Outreach, with whatever time is left.
+  const perRun = cfg.contactsPerRun ?? 40;
+  if (perRun > 0 && Date.now() < deadline - 20000) {
+    const c = await contactsPass({ jobs: st.jobs.values(), known: st.contacts || {}, http, now, deadline: deadline - 10000, max: perRun, log });
+    st.contacts = c.contacts;
+  }
   report.seconds = Math.round((Date.now() - started) / 1000);
   st.history.push({ t: now, total: st.jobs.size, added: report.added, closed: report.closed, sec: report.seconds });
   st.history = st.history.slice(-96);
@@ -334,6 +343,7 @@ export async function runRadar(o: RunOptions): Promise<RunReport> {
     },
   });
   report.jobs = summary.jobs;
+  fs.writeFileSync(path.join(o.outDir, 'contacts.json'), JSON.stringify(contactsFile(st.contacts || {}, now)));
   saveState(o.stateFile, st);
   log('Index: ' + summary.jobs + ' jobs from ' + summary.companies + ' companies, ' + summary.shards + ' shards, ' + Math.round(summary.bytes / 1024) + ' KB');
   return report;

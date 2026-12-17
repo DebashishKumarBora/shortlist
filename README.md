@@ -1,6 +1,8 @@
 # Shortlist
 
-**An AI job agent, built in phases. Version 0.4 is live: approve a tailored application on your phone, and the Shortlist helper fills the company's form on your computer while you check it and press Submit. Every confirmed application lands on your tracker with the site's own words as proof. Friends get their own sign-in, and Shortlist opens from your iPhone's Home Screen like an app.**
+**An AI job agent, built in phases. Version 0.5 is live: after you apply, Shortlist writes to the recruiter from your own Gmail, in their working hours, with your tailored CV attached, follows up politely and stops the moment they reply. Interview replies move the job to Interview, and Interview prep gets you ready: likely questions, your stories, spoken practice with feedback and a thank-you that sends itself. Insights shows what is actually winning you interviews.**
+
+Version 0.4 brought apply with approval: approve a tailored application on your phone, and the Shortlist helper fills the company's form on your computer while you check it and press Submit.
 
 Free to run: the crawler runs on GitHub Actions, the dashboard is hosted on GitHub Pages, and the optional accounts server runs on Cloudflare's free plan. Without accounts, your CV, your facts and your tailored CVs never leave your browser.
 
@@ -9,6 +11,24 @@ Live dashboard: https://debashishkumarbora.github.io/shortlist/
 ---
 
 ## What it does
+
+### Outreach from your own Gmail (new in 0.5)
+- **Your Gmail, your account:** a small script runs in your own Google account and sends only what you approve. Setting it up takes about five minutes, with a Copy button for each file. Shortlist's server never sees your mail. Setup: docs/OUTREACH.md.
+- **Who to write to, for every job:** addresses in the posting (the one that takes applications first), careers inboxes from the company's own website, people you add, and the recruiter, hiring manager and someone in the team as LinkedIn searches you open yourself, with a connection note to copy. Shortlist never logs in to LinkedIn or scrapes it.
+- **Short, truthful emails:** an application by email, a note after you apply, a note to the hiring manager or a referral ask, written from your facts and run through the same truth check as your CV. Every email says "if this is not the right inbox, just let me know".
+- **In their working hours:** each email waits for 9 to 5 on a working day where the job is, goes out minutes apart, and stays within a daily limit you set (15 by default).
+- **Follow-ups that know when to stop:** up to two, as replies in the same thread. A reply, a bounce or "please remove me" stops them.
+- **Replies, sorted:** "wants to talk" moves the job to Interview, a polite no shows as such, out-of-office replies are ignored, and opt-outs go on your do-not-contact list. Three bounces in a day pause sending to protect your Gmail.
+- **Autopilot (off by default):** after each application, it emails the recruiter with your tailored CV, using only addresses from the posting or the company's site, never guesses. Each email waits two hours so you can read it and cancel.
+- **A morning email:** new strong matches, replies, today's follow-ups and this week's interviews, from your own mailer.
+- **A shared do-not-contact list** for everyone on your Shortlist server, kept as fingerprints only, and a cap of five Shortlist users writing to one address a week.
+
+### Interview prep and insights (new in 0.5)
+- **Likely questions for each job:** about you and why this company, your skills (yours first), "tell me about a time" questions for the themes its description stresses, questions for the field and level, and the usual closing ones.
+- **Your stories:** five or six true stories in situation, task, action and result, started from your strongest results. Shortlist never invents the situation.
+- **Spoken practice with feedback:** answer out loud (Chrome and Edge) or type. Feedback on length and pace, filler words, whether the story has all four parts, a number in the result, your own part, and the job's skills. Only the score is kept.
+- **The interview itself:** add it to your calendar, and schedule a thank-you that goes out a few hours afterwards in their working hours.
+- **Insights:** from saved to offer, your email reply rate and how fast replies come, your last eight weeks, and what works for you (tailored or not, emailed or not, strong matches, applying early, a named person or an inbox), shown only once both sides have enough behind them.
 
 ### Apply with approval (new in 0.4)
 - **You approve, the helper fills, you submit.** Approve a kit on any device. On your computer, the Shortlist helper (a free Chrome or Edge extension) opens the job's application form and fills it from that kit: your details, the tailored CV and cover letter as PDF files, and your saved answers. It never presses Submit.
@@ -130,6 +150,7 @@ Your browser: filters run locally, your CV is read with pdf.js, the CV studio bu
 - **Not scraped:** LinkedIn, Indeed and Naukri. Their jobs can go on the tracker by hand, and the CV studio tailors for any description you paste.
 - **Accounts (optional):** one Cloudflare Worker with one SQLite Durable Object keeps each person's data apart and syncs their devices. The "Accounts server" GitHub Action deploys it and points the site at it. Setup: docs/ACCOUNTS.md.
 - **The helper:** a Manifest V3 extension in the extension folder, also offered as a download on the Apply page. It talks only to Shortlist and to the application tabs it opened. More: docs/HELPER.md.
+- **The mailer:** an Apps Script web app in your own Google account (the mailer folder), with a ten-minute timer. Its engine is built from the same TypeScript the app runs, so both agree on working hours, replies and matches. More: docs/OUTREACH.md.
 
 ## Run it yourself
 
@@ -151,6 +172,7 @@ Then open http://localhost:4173 for sample data from made-up companies.
 | npm run test:helper | The helper extension in Chromium on stand-ins for Greenhouse, Lever, Ashby, Workable, Workday, an embedded form and a plain form |
 | npm run e2e:apply | The app and the helper together: approve a kit, apply, submit, and Applied with proof on the tracker |
 | npm run e2e:accounts | Accounts in real browsers against the server code: invites, approval, sync between a laptop and a phone, pause, reset links |
+| npm run e2e:outreach | Outreach, prep and insights in a real browser against the real mailer code in a pretend Google account: setup, sending, threads, replies, Autopilot, the calendar file and the thank-you |
 | npm run radar | A real crawl into dist/site/data (needs internet) |
 | npm run test:cvs | Rebuilds the test CVs (needs Playwright with Chromium) |
 
@@ -158,7 +180,8 @@ Then open http://localhost:4173 for sample data from made-up companies.
 
 - **config/radar.json** controls the crawl: how often each source is visited, pages and details per run, the posting window (45 days), the time budget, and **focus**, the countries read in full first (India).
 - **config/sources.txt** lists your own companies, one careers link per line. The Sources screen's "Track it every hour" button adds to it through a GitHub issue that only the owner can send.
-- **data/skills.txt, data/titles.txt and data/places.txt** are the plain-text knowledge files. Edit them to teach Shortlist new skills, titles or cities.
+- **data/skills.txt, data/titles.txt and data/places.txt** are the plain-text knowledge files. Edit them to teach Shortlist new skills, titles or cities. **data/questions.txt** holds the interview questions Interview prep picks from.
+- **contactsPerRun** in config/radar.json sets how many company websites each crawl reads for careers inboxes (40; 0 turns it off).
 
 ## Roadmap
 
@@ -166,8 +189,9 @@ Then open http://localhost:4173 for sample data from made-up companies.
 2. **Phase 2, done:** jobs you can apply to, India-first sources, and the CV studio with truth check, diff, cover letters and verified files.
 3. **Version 0.3, done:** For you with a reason on every match, today's top 10, rich job cards with company marks, company pages, the tracker and the one-tap apply kit.
 4. **Phase 3, done in 0.4:** apply with approval through the Shortlist helper, with proof of every confirmed application, plus accounts, sync and the Home Screen app.
-5. **Phase 4:** recruiter outreach. A few personal emails from your own Gmail, each approved, with a shared do-not-contact list.
-6. **Phase 5:** interview prep and insights showing what actually wins interviews.
+5. **Phase 4, done in 0.5:** recruiter outreach from your own Gmail, in their working hours, with follow-ups, replies sorted, Autopilot, a morning email and a shared do-not-contact list.
+6. **Phase 5, done in 0.5:** interview prep with spoken practice and feedback, the calendar file and the thank-you, and insights showing what actually wins interviews.
+7. **Next:** measuring on real CVs and real postings, and more company sites read for careers inboxes.
 
 ## Credits
 

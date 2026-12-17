@@ -7,6 +7,10 @@ import { companyMark, reasonText, STAGE_WORD } from './cards.ts';
 import { ensureFacts } from './studio.ts';
 import { SENIORITY_LABEL, FAMILY_LABEL, MODE_LABEL, TYPE_LABEL, SOURCE_LABEL, JOB_BOARDS, BOARD_HOME } from '../labels.ts';
 import { DEGREE_NAMES } from '../../core/types.ts';
+import { openCompose } from './compose.ts';
+import { mailLine } from './outreach.ts';
+import { contactsFor, jobRef } from '../mailer.ts';
+import { personas } from '../../outreach/contacts.ts';
 import type { JobRow } from '../../core/row.ts';
 import type { JobType, SourceId, WorkMode } from '../../core/types.ts';
 
@@ -143,6 +147,7 @@ export function jobDetail(r: JobRow, close?: () => void): HTMLElement {
           h('button', { class: 'btn primary small', onclick: () => { close?.(); nav('home'); } }, icon('upload', 'ico ico-xs'), 'Add my CV'),
           whoCanApply(r),
         ),
+    contactSec(r, close),
     h('section', { class: 'detail-sec' },
       h('h3', null, 'The role'),
       h('ul', { class: 'facts' },
@@ -171,6 +176,31 @@ export function jobDetail(r: JobRow, close?: () => void): HTMLElement {
   );
   fill(r, wrap, det, postLink);
   return wrap;
+}
+
+/** Who to write to about this job: addresses in the posting or on the company site, and people to find on LinkedIn. */
+function contactSec(r: JobRow, close?: () => void): HTMLElement {
+  const list = h('div', { class: 'dh-contacts' }, h('p', { class: 'muted small loading' }, 'Looking for who to contact'));
+  const status = mailLine(r.id);
+  const st = stageOf(r.id);
+  const sec = h('section', { class: 'detail-sec dh-reach' },
+    h('div', { class: 'card-head' }, h('h3', null, 'Who to contact'), status),
+    list,
+    h('div', { class: 'row-wrap' },
+      h('button', { class: 'btn', onclick: () => openCompose(jobRef(r.id, { title: r.title, company: r.company, country: r.countries[0], loc: r.loc })) }, icon('mail'), 'Write to them'),
+      st === 'interview' ? h('button', { class: 'btn ghost', onclick: () => { close?.(); nav('prep?job=' + encodeURIComponent(r.id)); } }, icon('prep'), 'Prepare for the interview') : null,
+    ),
+  );
+  contactsFor(r.id, r.company).then((cs) => {
+    const people = personas({ title: r.title, company: r.company, family: r.family });
+    list.replaceChildren(
+      cs.length
+        ? h('ul', { class: 'dh-emails' }, ...cs.slice(0, 4).map((c) => h('li', null, icon('mail', 'ico ico-xs'), h('span', null, c.email), h('span', { class: 'tag' + (c.apply ? ' good' : '') }, c.apply ? 'Takes applications' : c.src === 'site' ? 'Company site' : c.src === 'you' ? 'Added by you' : 'In the posting'))))
+        : h('p', { class: 'muted small' }, 'No email address in the posting. Find the recruiter or hiring manager by name:'),
+      h('div', { class: 'row-wrap' }, ...people.slice(0, 2).map((p) => h('a', { class: 'btn small ghost', href: p.linkedin, target: '_blank', rel: 'noopener' }, icon('users', 'ico ico-xs'), p.role === 'recruiter' ? 'Recruiters at ' + r.company : 'The hiring manager'))),
+    );
+  });
+  return sec;
 }
 
 async function fill(r: JobRow, wrap: HTMLElement, det: HTMLElement, postLink: HTMLElement): Promise<void> {
