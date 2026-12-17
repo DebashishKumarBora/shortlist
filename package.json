@@ -1,6 +1,6 @@
 {
   "name": "shortlist",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -25,6 +25,7 @@
     "e2e:apply": "node test/e2e/apply.e2e.mjs",
     "e2e:accounts": "node test/e2e/accounts.e2e.mjs",
     "e2e:outreach": "node test/e2e/outreach.e2e.mjs",
+    "guide:shots": "node --import tsx scripts/guide-shots.mjs",
     "mailer": "node scripts/build-mailer.mjs",
     "test:helper": "node test/helper/helper.e2e.mjs",
     "eval": "node scripts/gen-kb.mjs && tsx scripts/ats-eval.ts",

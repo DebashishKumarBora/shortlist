@@ -98,6 +98,7 @@ const PATHS: Record<string, string> = {
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
   reply: 'M10 8 5 13l5 5M5 13h9a5 5 0 0 1 5 5v1',
   pause: 'M8 5v14M16 5v14',
+  book: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 11h6',
   play: 'M7 4v16l13-8z',
 };
 

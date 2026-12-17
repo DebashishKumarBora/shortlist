@@ -19,6 +19,7 @@ import { renderApply } from './views/apply.ts';
 import { renderOutreach, outreachCounts } from './views/outreach.ts';
 import { renderPrep } from './views/prep.ts';
 import { renderInsights } from './views/insights.ts';
+import { renderGuide } from './views/guide.ts';
 import { mailerReady, startOutreachLoop } from './mailer.ts';
 import { startHelper } from './helper.ts';
 import { renderAuth, renderWaiting, renderLoading } from './views/auth.ts';
@@ -28,7 +29,7 @@ import { loadCloudConfig, session, setSession, isAdmin, me } from './cloud/api.t
 import { refreshMe } from './cloud/auth.ts';
 import { startSync, knownHere, onSync, syncState } from './cloud/sync.ts';
 
-export type RouteName = 'home' | 'jobs' | 'tracker' | 'apply' | 'outreach' | 'prep' | 'insights' | 'studio' | 'ats' | 'company' | 'sources' | 'settings' | 'admin';
+export type RouteName = 'home' | 'jobs' | 'tracker' | 'apply' | 'outreach' | 'prep' | 'insights' | 'studio' | 'ats' | 'company' | 'sources' | 'settings' | 'admin' | 'guide';
 
 export interface AppState {
   route: RouteName;
@@ -100,6 +101,7 @@ const TABS: { id: RouteName; label: string; short: string; icon: string; phone: 
   { id: 'sources', label: 'Sources', short: 'Sources', icon: 'sources', phone: false },
   { id: 'settings', label: 'Profile', short: 'Profile', icon: 'user', phone: true },
   { id: 'admin', label: 'Admin', short: 'Admin', icon: 'users', phone: false },
+  { id: 'guide', label: 'How to use Shortlist', short: 'Handbook', icon: 'book', phone: false },
 ];
 // Routes that are not tabs, and the tab that stays lit for them.
 const PARENT: Partial<Record<RouteName, RouteName>> = { company: 'jobs' };
@@ -414,8 +416,8 @@ export function rerender(): void {
   const lit = PARENT[S.route] || S.route;
   for (const el of [...Array.from(sideEl.querySelectorAll('[data-tab]')), ...Array.from(navEl.querySelectorAll('[data-tab]'))]) {
     const tab = (el as HTMLElement).dataset.tab;
-    // My CV, Sources and Admin live under Profile on phones; Apply, Outreach, Prep and Insights under Tracker.
-    const phoneParent = el.classList.contains('tab') && (((S.route === 'sources' || S.route === 'ats' || S.route === 'admin') && tab === 'settings') || ((S.route === 'apply' || S.route === 'outreach' || S.route === 'prep' || S.route === 'insights') && tab === 'tracker'));
+    // My CV, Sources, Admin and the handbook live under Profile on phones; Apply, Outreach, Prep and Insights under Tracker.
+    const phoneParent = el.classList.contains('tab') && (((S.route === 'sources' || S.route === 'ats' || S.route === 'admin' || S.route === 'guide') && tab === 'settings') || ((S.route === 'apply' || S.route === 'outreach' || S.route === 'prep' || S.route === 'insights') && tab === 'tracker'));
     if (tab === lit || phoneParent) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   }
@@ -436,6 +438,7 @@ export function rerender(): void {
   else if (S.route === 'ats') renderAts(view);
   else if (S.route === 'sources') renderSources(view);
   else if (S.route === 'admin') renderAdmin(view);
+  else if (S.route === 'guide') renderGuide(view);
   else if (S.route === 'apply') renderApply(view);
   else if (S.route === 'outreach') renderOutreach(view);
   else if (S.route === 'prep') renderPrep(view);

@@ -61,7 +61,7 @@ function sitesCard(): HTMLElement {
     h('div', { class: 'site-grid' },
       ...COMPANY_SITES.map((s) => siteTile(s, 'Company career site')),
       ...JOB_BOARDS.map((s) => siteTile(s, 'Job board, credited with a link back')),
-      ...LATER_BOARDS.map((n) => h('div', { class: 'site-tile later' }, h('b', null, n), h('span', { class: 'muted small' }, 'Phase 3: read from your own browser, never scraped'))),
+      ...LATER_BOARDS.map((n) => h('div', { class: 'site-tile later' }, h('b', null, n), h('span', { class: 'muted small' }, 'Not read by Shortlist: the site bans it. Paste its jobs into the CV studio.'))),
     ),
     h('p', { class: 'muted small' }, 'Switch sites on or off for your searches in Jobs, Filters, Sites.'),
   );

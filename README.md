@@ -12,6 +12,12 @@ Live dashboard: https://debashishkumarbora.github.io/shortlist/
 
 ## What it does
 
+### How to use Shortlist, the handbook (new in 0.5.1)
+- **A guide to every page:** the last item in the side list (under Profile on a phone) opens a handbook of 19 chapters, from adding your first CV to sending recruiter emails and practising for the interview.
+- **Real pictures with numbered arrows:** each picture is taken from the app itself, on a computer and on a phone. Numbered rings point at each part, and the notes below say what it means and what you can do there. Point at a note to light up its part.
+- **Search, tips and a glossary:** search the whole handbook, follow step-by-step how-tos, and look up words like "ATS", "truth check" and "Autopilot".
+- **Fits your screen:** phone pictures on a phone, computer pictures on a computer, and a chapter list that follows you on both.
+
 ### Outreach from your own Gmail (new in 0.5)
 - **Your Gmail, your account:** a small script runs in your own Google account and sends only what you approve. Setting it up takes about five minutes, with a Copy button for each file. Shortlist's server never sees your mail. Setup: docs/OUTREACH.md.
 - **Who to write to, for every job:** addresses in the posting (the one that takes applications first), careers inboxes from the company's own website, people you add, and the recruiter, hiring manager and someone in the team as LinkedIn searches you open yourself, with a connection note to copy. Shortlist never logs in to LinkedIn or scrapes it.
@@ -173,6 +179,7 @@ Then open http://localhost:4173 for sample data from made-up companies.
 | npm run e2e:apply | The app and the helper together: approve a kit, apply, submit, and Applied with proof on the tracker |
 | npm run e2e:accounts | Accounts in real browsers against the server code: invites, approval, sync between a laptop and a phone, pause, reset links |
 | npm run e2e:outreach | Outreach, prep and insights in a real browser against the real mailer code in a pretend Google account: setup, sending, threads, replies, Autopilot, the calendar file and the thank-you |
+| npm run guide:shots | Retakes the handbook's pictures from the app, on a computer and on a phone (after npm run build) |
 | npm run radar | A real crawl into dist/site/data (needs internet) |
 | npm run test:cvs | Rebuilds the test CVs (needs Playwright with Chromium) |
 
@@ -191,7 +198,8 @@ Then open http://localhost:4173 for sample data from made-up companies.
 4. **Phase 3, done in 0.4:** apply with approval through the Shortlist helper, with proof of every confirmed application, plus accounts, sync and the Home Screen app.
 5. **Phase 4, done in 0.5:** recruiter outreach from your own Gmail, in their working hours, with follow-ups, replies sorted, Autopilot, a morning email and a shared do-not-contact list.
 6. **Phase 5, done in 0.5:** interview prep with spoken practice and feedback, the calendar file and the thank-you, and insights showing what actually wins interviews.
-7. **Next:** measuring on real CVs and real postings, and more company sites read for careers inboxes.
+7. **Version 0.5.1, done:** the in-app handbook, How to use Shortlist.
+8. **Next:** a Save to Shortlist button in the helper for job pages you open yourself on LinkedIn, Indeed, Naukri, Glassdoor, Foundit and Wellfound, measuring on real CVs and real postings, and more company sites read for careers inboxes.
 
 ## Credits
 

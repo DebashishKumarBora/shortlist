@@ -270,13 +270,41 @@ try {
   const ins = await text('.view-insights');
   check('insights count applications, interviews and replies', /Interviews/.test(ins) && /Replies/.test(ins) && /1\s*Replies/.test(ins.replace(/\s+/g, ' ')), ins.slice(0, 300));
 
+  console.log('The handbook');
+  {
+    const tabs = await page.$$eval('.side-tab[data-tab]', (e) => e.map((x) => x.dataset.tab));
+    check('the handbook is the last page in the side list', tabs[tabs.length - 1] === 'guide' && tabs.indexOf('settings') === tabs.length - 2, tabs);
+    const label = await text('.side-tab[data-tab="guide"]');
+    check('its name says what it is', /How to use Shortlist/.test(label), label);
+    await page.goto(BASE + '#/guide');
+    await page.waitForSelector('.gd-hero', { timeout: 8000 });
+    const cards = await page.$$eval('.gd-card', (e) => e.map((x) => x.textContent || ''));
+    check('the index lists every chapter, without Admin for a normal user', cards.length >= 18 && !cards.some((t) => /Admin/.test(t)), cards.length);
+    await page.goto(BASE + '#/guide?c=jobs');
+    await page.waitForSelector('.gd-frame img', { timeout: 8000 });
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('.gd-frame img')).every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 10000 });
+    await page.waitForTimeout(500);
+    const figs = await page.$$eval('.gd-fig', (f) => f.map((x) => [x.querySelectorAll('.gd-badge').length, x.querySelectorAll('.gd-legend li[data-n]').length]));
+    check('pictures load with a numbered arrow for every note', figs.length >= 2 && figs.every(([a, b]) => a > 0 && a === b), figs);
+    await page.hover('.gd-legend li[data-n="1"]');
+    const lit = await page.$$eval('.gd-mk.on', (e) => e.length);
+    check('pointing at a note lights up its part of the picture', lit >= 1, lit);
+    await page.fill('input.gd-search', 'follow-up');
+    await page.waitForTimeout(500);
+    const hits = await page.$$eval('.gd-hit', (e) => e.length);
+    check('searching the handbook finds places', hits > 0, hits);
+    await page.click('.gd-hit');
+    await page.waitForSelector('.gd-sec', { timeout: 8000 });
+    check('a search result opens its chapter', /guide\?c=/.test(page.url()), page.url());
+  }
+
   console.log('Phones, light and dark');
   for (const theme of ['light', 'dark']) {
     const p2 = await ctx.newPage();
     await p2.setViewportSize({ width: 375, height: 800 });
     await p2.emulateMedia({ colorScheme: theme });
     const bad = [];
-    for (const route of ['outreach', 'prep', 'insights', 'tracker']) {
+    for (const route of ['outreach', 'prep', 'insights', 'tracker', 'guide']) {
       await p2.goto(BASE + '#/' + route);
       await p2.waitForSelector('.view-' + route, { timeout: 8000 });
       await p2.waitForTimeout(700);
@@ -284,6 +312,16 @@ try {
       if (ov > 0) bad.push(route + ' +' + ov);
       if (SHOTS) await p2.screenshot({ path: path.join(SHOTS, 'phone-' + route + '-' + theme + '.png'), fullPage: true });
     }
+    await p2.goto(BASE + '#/guide?c=outreach');
+    await p2.waitForSelector('.gd-frame img', { timeout: 8000 });
+    await p2.waitForTimeout(900);
+    const gov = await p2.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (gov > 0) bad.push('guide chapter +' + gov);
+    const phoneShots = await p2.$$eval('.gd-frame img', (e) => e.every((i) => /-m\.webp/.test(i.getAttribute('src') || '')));
+    check('the handbook shows phone pictures on a phone, ' + theme, phoneShots);
+    const profileLit = await p2.$$eval('nav.nav .tab.on, nav.nav .tab[aria-current="page"]', (e) => e.map((x) => x.textContent || ''));
+    check('on a phone the handbook sits under Profile, ' + theme, profileLit.some((t) => /Profile/.test(t)), profileLit);
+    if (SHOTS) await p2.screenshot({ path: path.join(SHOTS, 'phone-guide-' + theme + '.png') });
     await p2.goto(BASE + '#/studio?v=' + vid);
     await p2.waitForSelector('.kit-tabs', { timeout: 10000 });
     await p2.click('.kit-tabs button:has-text("Email")');
